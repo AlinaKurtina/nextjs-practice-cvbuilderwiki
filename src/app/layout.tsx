@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
+import { ApolloWrapper } from "@/lib/ApolloWrapper";
 import { cn } from "@/lib/utils";
 
 const roboto = Roboto({
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={cn(roboto.className)}>
       <body className="mt-auto flex items-center justify-center">
-        {children}
+        <ApolloWrapper>{children}</ApolloWrapper>
       </body>
     </html>
   );

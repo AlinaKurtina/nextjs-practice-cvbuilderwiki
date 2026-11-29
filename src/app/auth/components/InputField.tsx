@@ -18,7 +18,7 @@ function InputField({
 }: Props) {
   return (
     <Input
-      className="rounded-none h-10 text-(--main-gray) max-w-140"
+      className="rounded-none h-10 max-w-140"
       placeholder={placeholder}
       type={type}
       onChange={onChange}

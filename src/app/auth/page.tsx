@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import FlexWrapper from "@/components/ui/common/FlexWrapper";
+import FlexWrapper from "@/components/common/FlexWrapper";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import SignIn from "./signin";
-import SignUp from "./signup";
+import SignIn from "./SignIn.tsx";
+import SignUp from "./SignUp.tsx";
 
 function AuthPage() {
   const [tabValue, setTabValue] = useState("signIn");

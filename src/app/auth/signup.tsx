@@ -1,16 +1,50 @@
 "use client";
 
+import { gql } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 import { useState } from "react";
+import CommonButton from "@/components/common/CommonButton";
+import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
-import FlexWrapper from "@/components/ui/common/FlexWrapper";
 import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
 import InputField from "./components/InputField";
-import CommonButton from "@/components/ui/common/CommonButton";
+
+const SIGNUP = gql`
+  mutation signup($input: SignupInput!) {
+  signup(auth: $input) {
+    user {
+      id
+    }
+    access_token
+    refresh_token
+  }
+} 
+`;
+
+// FIXME: TURN WHOLE THING INTO A !FORM! LATER
 
 function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [signup, { loading, error }] = useMutation(SIGNUP);
+
+  async function handleSignUp() {
+    try {
+      const { data } = await signup({
+        variables: {
+          input: {
+            email: email,
+            password: password,
+            confirmPassword: confirmPassword,
+          },
+        },
+      });
+      console.log(data);
+    } catch (err) {
+      console.error(err);
+    }
+  }
 
   return (
     <FlexWrapper className="items-center justify-center mt-[25dvh] flex-col min-w-full">
@@ -40,7 +74,7 @@ function SignUp() {
           onChange={(e) => setConfirmPassword(e.currentTarget.value)}
         />
         <FlexWrapper className="flex-col items-center gap-3">
-          <CommonButton>SIGN UP</CommonButton>
+          <CommonButton handleClick={handleSignUp}>SIGN UP</CommonButton>
           <Button className="text-xs p-0" variant="ghost">
             I HAVE AN ACCOUNT
           </Button>
