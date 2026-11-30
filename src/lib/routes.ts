@@ -6,6 +6,12 @@ export const ROUTES = {
     resetPassword: "/reset-password",
     verifyEmail: "/verify-email",
   },
+  main: {
+    employees: "/employees",
+    skills: "/skills",
+    languages: "/languages",
+    cvs: "/cvs"
+  }
 } as const;
 
 export default { ROUTES };

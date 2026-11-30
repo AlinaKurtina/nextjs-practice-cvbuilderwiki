@@ -6,7 +6,7 @@ function FlexWrapper({
   ...props
 }: React.ComponentProps<"div">) {
   return (
-    <div className={cn("flex container", className)} {...props}>
+    <div className={cn("flex", className)} {...props}>
       {children}
     </div>
   );

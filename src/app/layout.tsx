@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={cn(roboto.className)}>
-      <body className="mt-auto flex items-center justify-center">
+      <body>
         <ApolloWrapper>{children}</ApolloWrapper>
       </body>
     </html>
