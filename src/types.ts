@@ -6,8 +6,7 @@ interface User {
   id: string
 }
 
-interface UserData {
-  id: string,
+interface UserData extends User{
   access_token: string,
   refresh_token: string
 }

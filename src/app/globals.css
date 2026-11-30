@@ -8,6 +8,7 @@
   --main-red: #c63031;
   --main-white: #f5f5f7;
   --main-gray: #C4C4C6;
+  --main-gray-dark: #626262;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
