@@ -2,12 +2,15 @@
 
 import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
-import InputField from "./components/InputField";
+import { ROUTES } from "@/lib/routes";
+import InputField from "../../components/InputField";
+import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 
 const SIGNUP = gql`
   mutation signup($input: SignupInput!) {
@@ -28,6 +31,8 @@ function SignUp() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [signup, { loading, error }] = useMutation(SIGNUP);
+  const router = useRouter();
+  const { setNewItem } = useLocalStorage();
 
   async function handleSignUp() {
     try {
@@ -41,13 +46,23 @@ function SignUp() {
         },
       });
       console.log(data);
+      const userData = await data.signup;
+      setNewItem("userData", {
+        id: userData.user.id,
+        access_token: userData.access_token,
+        refresh_token: userData.refresh_token,
+      });
     } catch (err) {
       console.error(err);
     }
   }
 
+  function handleRedirect() {
+    return router.push(ROUTES.auth.signIn);
+  }
+
   return (
-    <FlexWrapper className="items-center justify-center mt-[25dvh] flex-col min-w-full">
+    <FlexWrapper className="items-center justify-center mt-[20dvh] flex-col min-w-full">
       <FieldSet className="w-full items-center">
         <FieldLegend className="text-center text-[34px]!">
           Sign up now
@@ -60,22 +75,31 @@ function SignUp() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.currentTarget.value)}
+          error={error}
         />
         <InputField
           placeholder="Password"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.currentTarget.value)}
+          error={error}
         />
         <InputField
           placeholder="Confirm Password"
           type="password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.currentTarget.value)}
+          error={error}
         />
         <FlexWrapper className="flex-col items-center gap-3">
-          <CommonButton handleClick={handleSignUp}>SIGN UP</CommonButton>
-          <Button className="text-xs p-0" variant="ghost">
+          <CommonButton handleClick={handleSignUp} disabled={loading}>
+            {loading ? "SIGNING UP..." : "SIGN UP"}
+          </CommonButton>
+          <Button
+            className="text-xs p-0"
+            variant="ghost"
+            onClick={handleRedirect}
+          >
             I HAVE AN ACCOUNT
           </Button>
         </FlexWrapper>
