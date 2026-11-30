@@ -1,0 +1,90 @@
+"use client";
+
+import { gql } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
+import CommonButton from "@/components/common/CommonButton";
+import FlexWrapper from "@/components/common/FlexWrapper";
+import { Button } from "@/components/ui/button";
+import { FieldDescription, FieldLabel, FieldSet } from "@/components/ui/field";
+import { ROUTES } from "@/lib/routes";
+import InputField from "../../components/InputField";
+
+const RESET_PASSWORD = gql`
+mutation resetPassword($input: ResetPasswordInput!) {
+  resetPassword(auth: $input)
+}
+`;
+
+function ResetPasswordPage() {
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [resetPassword, { loading, error }] = useMutation(RESET_PASSWORD);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const token = searchParams.get("token");
+
+  async function handleReset() {
+    try {
+      return resetPassword({
+        variables: {
+          input: {
+            newPassword: password,
+            confirmPassword: confirmPassword,
+          },
+        },
+        context: {
+          headers: {
+            Authorization: token ? `Bearer ${token}` : "",
+          },
+        },
+      });
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+  function handleRedirect() {
+    return router.push(ROUTES.auth.signIn);
+  }
+
+  return (
+    <Suspense fallback={<span>Loading...</span>}>
+      <FlexWrapper className="h-full w-full justify-center items-center mt-[25dvh]">
+        <FieldSet className="items-center">
+          <FieldLabel className="text-[34px]!">Reset password</FieldLabel>
+          <FieldDescription className="text-[16px]!">
+            Here you should write a new password and confirm it
+          </FieldDescription>
+          <InputField
+            type="password"
+            placeholder="New password"
+            onChange={(e) => setPassword(e.currentTarget.value)}
+            value={password}
+            error={error}
+          />
+          <InputField
+            type="password"
+            placeholder="Confirm password"
+            onChange={(e) => setConfirmPassword(e.currentTarget.value)}
+            value={confirmPassword}
+            error={error}
+          />
+          <FlexWrapper className="items-center flex-col gap-2">
+            <CommonButton handleClick={handleReset} disabled={loading}>{loading ? "SUBMITTING..." : "SUBMIT"}</CommonButton>
+            <Button
+              variant="ghost"
+              className="text-xs"
+              onClick={handleRedirect}
+            >
+              GO TO SIGN IN
+            </Button>
+          </FlexWrapper>
+        </FieldSet>
+      </FlexWrapper>
+    </Suspense>
+  );
+}
+
+export default ResetPasswordPage;
