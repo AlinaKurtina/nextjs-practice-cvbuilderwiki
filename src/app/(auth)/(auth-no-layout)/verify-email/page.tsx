@@ -5,6 +5,7 @@ import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
@@ -13,9 +14,9 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
-import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import { ROUTES } from "@/lib/routes";
-import type { UserData } from "@/types";
+import { AUTH_ERROR_MESSAGES } from "../../errors";
+import { catchError } from "@/lib/utils";
 
 const VERIFY_EMAIL = gql`
   mutation verifyEmail($input: VerifyMailInput!) {
@@ -27,29 +28,22 @@ function VerifyEmailPage() {
   const [otp, setOtp] = useState("");
   const router = useRouter();
   const [verifyEmail, { loading, error }] = useMutation(VERIFY_EMAIL);
-  const { getNewItem } = useLocalStorage();
-  const userData: UserData | null = getNewItem("userData");
-  const token = userData?.access_token;
 
   function handleLater() {
-    return router.push(ROUTES.auth.signIn);
+    return router.push(ROUTES.main.employees);
   }
 
   async function handleConfirm() {
-    console.log(token);
     try {
-      return await verifyEmail({
+      const data = await verifyEmail({
         variables: {
           input: {
             otp: otp,
           },
         },
-        context: {
-          headers: {
-            Authorization: token ? `Bearer ${token}` : "",
-          },
-        },
       });
+      console.log(data);
+      router.push(ROUTES.main.employees);
     } catch (err) {
       console.log(err);
     }
@@ -75,7 +69,14 @@ function VerifyEmailPage() {
           </InputOTPGroup>
         </InputOTP>
         <FlexWrapper className="items-center flex-col gap-2">
-          <CommonButton handleClick={handleConfirm}>CONFIRM</CommonButton>
+          {error && (
+            <ErrorSpan
+              errorMessage={catchError(error.message, AUTH_ERROR_MESSAGES)}
+            />
+          )}
+          <CommonButton handleClick={handleConfirm} disabled={loading}>
+            {loading ? "CONFIRMING..." : "CONFIRM"}
+          </CommonButton>
           <Button variant="ghost" className="text-xs" onClick={handleLater}>
             LATER
           </Button>
