@@ -76,7 +76,7 @@ function EmployeeTable() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {data?.users.items.map((emp: EmployeeData) => (
+          {data ? data.users.items.map((emp: EmployeeData) => (
             <EmployeeTableRow
               key={emp.profile.id}
               firstName={emp.profile.first_name}
@@ -86,7 +86,7 @@ function EmployeeTable() {
               position={emp.position?.name}
               avatar={emp.profile.avatar}
             />
-          ))}
+          )) : <FlexWrapper className="items-center justify-center w-full h-full">No results</FlexWrapper>}
         </TableBody>
       </Table>
       <MyPagination />
