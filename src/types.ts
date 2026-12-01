@@ -3,14 +3,44 @@ interface PropsWithPlaceholder {
 }
 
 interface User {
-  id: string
+  id?: string;
 }
 
-interface UserData extends User{
-  access_token: string,
-  refresh_token: string
+interface UserData extends User {
+  access_token: string;
+  refresh_token: string;
 }
 
-type AuthRoute = 'signIn' | 'signUp';
+interface EmployeeDataProps extends User {
+  firstName: string;
+  lastName: string;
+  email: string;
+  department: string;
+  position: string;
+  avatar: string;
+}
 
-export type { PropsWithPlaceholder, AuthRoute, UserData };
+interface Profile extends User {
+  first_name: string;
+  last_name: string;
+  avatar: string;
+}
+
+interface Department {
+  name: string
+}
+
+interface Position {
+  name: string
+}
+
+interface EmployeeData {
+  profile: Profile,
+  email: string,
+  department: Department,
+  position: Position
+}
+
+type AuthRoute = "signIn" | "signUp";
+
+export type { PropsWithPlaceholder, AuthRoute, UserData, EmployeeDataProps, EmployeeData };
