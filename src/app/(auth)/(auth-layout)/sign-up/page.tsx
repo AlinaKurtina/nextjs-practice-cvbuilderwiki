@@ -5,12 +5,15 @@ import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
-import { ROUTES } from "@/lib/routes";
-import InputField from "../../components/InputField";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
+import { ROUTES } from "@/lib/routes";
+import { catchError } from "@/lib/utils";
+import InputField from "../../components/InputField";
+import { AUTH_ERROR_MESSAGES } from "../../errors";
 
 const SIGNUP = gql`
   mutation signup($input: SignupInput!) {
@@ -52,6 +55,7 @@ function SignUp() {
         access_token: userData.access_token,
         refresh_token: userData.refresh_token,
       });
+      router.push(ROUTES.main.employees);
     } catch (err) {
       console.error(err);
     }
@@ -92,6 +96,11 @@ function SignUp() {
           error={error}
         />
         <FlexWrapper className="flex-col items-center gap-3">
+          {error && (
+            <ErrorSpan
+              errorMessage={catchError(error.message, AUTH_ERROR_MESSAGES)}
+            />
+          )}
           <CommonButton handleClick={handleSignUp} disabled={loading}>
             {loading ? "SIGNING UP..." : "SIGN UP"}
           </CommonButton>
