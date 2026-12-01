@@ -49,6 +49,7 @@ function SignIn() {
         access_token: userData.access_token,
         refresh_token: userData.refresh_token,
       });
+      router.push(ROUTES.main.employees);
     } catch (err) {
       console.log(err);
     }

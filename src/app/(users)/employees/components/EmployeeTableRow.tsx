@@ -1,18 +1,33 @@
-import { Avatar } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { TableCell, TableRow } from "@/components/ui/table";
+import type { EmployeeDataProps } from "@/types";
+import { ChevronRight } from "lucide-react";
 
-
-function EmployeeTableRow() {
+function EmployeeTableRow({
+  firstName,
+  lastName,
+  email,
+  department,
+  position,
+  avatar,
+}: EmployeeDataProps) {
   return (
     <TableRow className="cursor-pointer relative border-(--main-gray)">
       <TableCell className="text-foreground">
-        <Avatar></Avatar>
+        <Avatar>
+          {avatar ? (
+            <AvatarImage src={avatar} />
+          ) : (
+            <AvatarFallback>{firstName?.split("")[0]}</AvatarFallback>
+          )}
+        </Avatar>
       </TableCell>
-      <TableCell>Name</TableCell>
-      <TableCell>Surname</TableCell>
-      <TableCell>testmail@gmail.com</TableCell>
-      <TableCell>Department 1</TableCell>
-      <TableCell>Employee</TableCell>
+      <TableCell>{firstName}</TableCell>
+      <TableCell>{lastName}</TableCell>
+      <TableCell>{email}</TableCell>
+      <TableCell>{department ?? ""}</TableCell>
+      <TableCell>{position ?? ""}</TableCell>
+      <TableCell><ChevronRight className="text-(--main-gray-dark) size-4"/></TableCell>
     </TableRow>
   );
 }

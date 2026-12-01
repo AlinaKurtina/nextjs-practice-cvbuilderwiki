@@ -8,8 +8,8 @@ import sadMonitor from "/public/sadMonitor.svg";
 function NetworkError() {
   return (
     <html lang="en">
-      <body className="flex-col items-center mt-[25dvh] gap-5">
-        <FlexWrapper>
+      <body>
+        <FlexWrapper className="flex-col items-center mt-[25dvh] gap-5">
           <Image src={sadMonitor} alt="sadMonitor" />
           <h2 className="text-3xl">Oops</h2>
           <p>

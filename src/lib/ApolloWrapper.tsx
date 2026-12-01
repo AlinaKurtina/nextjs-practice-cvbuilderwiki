@@ -1,6 +1,7 @@
 "use client";
 
-import { HttpLink } from "@apollo/client";
+import { ApolloLink, HttpLink } from "@apollo/client";
+import { SetContextLink } from "@apollo/client/link/context";
 import {
   ApolloClient,
   ApolloNextAppProvider,
@@ -9,17 +10,29 @@ import {
 
 function makeClient() {
   const httpLink = new HttpLink({
-    // Use an absolute URL for SSR
     uri: process.env.NEXT_PUBLIC_GRAPHQL_URL,
     fetchOptions: {
-      // Optional: Next.js-specific fetch options
-      // Note: This doesn't work with `export const dynamic = "force-static"`
+      // for future overriding
     },
+  });
+
+  const authLink = new SetContextLink(({ headers }) => {
+    const token =
+      typeof window !== "undefined"
+        ? JSON.parse(localStorage.getItem("userData")!)?.access_token
+        : null;
+
+    return {
+      headers: {
+        ...headers,
+        authorization: token ? `Bearer ${token}` : "",
+      },
+    };
   });
 
   return new ApolloClient({
     cache: new InMemoryCache(),
-    link: httpLink,
+    link: ApolloLink.from([authLink, httpLink]),
   });
 }
 
