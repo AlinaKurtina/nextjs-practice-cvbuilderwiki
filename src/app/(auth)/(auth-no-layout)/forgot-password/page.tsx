@@ -5,6 +5,7 @@ import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
@@ -12,7 +13,6 @@ import { ROUTES } from "@/lib/routes";
 import { catchError } from "@/lib/utils";
 import InputField from "../../components/InputField";
 import { AUTH_ERROR_MESSAGES } from "../../errors";
-import ErrorSpan from "@/components/common/ErrorSpan";
 
 const FORGOT_PASSWORD = gql`
 mutation forgotPassword($input: ForgotPasswordInput!) {
