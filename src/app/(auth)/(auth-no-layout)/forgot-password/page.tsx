@@ -5,11 +5,14 @@ import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
 import { ROUTES } from "@/lib/routes";
-import InputField from "../components/InputField";
+import { catchError } from "@/lib/utils";
+import InputField from "../../components/InputField";
+import { AUTH_ERROR_MESSAGES } from "../../errors";
 
 const FORGOT_PASSWORD = gql`
 mutation forgotPassword($input: ForgotPasswordInput!) {
@@ -55,6 +58,11 @@ function ForgotPasswordPage() {
           />
         </FlexWrapper>
         <FlexWrapper className="items-center flex-col gap-2">
+          {error && (
+            <ErrorSpan
+              errorMessage={catchError(error.message, AUTH_ERROR_MESSAGES)}
+            />
+          )}
           <CommonButton handleClick={handleSendEmail} disabled={loading}>
             {loading ? "CHECKING YOUR EMAIL..." : "RESET PASSWORD"}
           </CommonButton>

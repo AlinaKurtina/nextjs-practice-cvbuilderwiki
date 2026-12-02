@@ -5,12 +5,15 @@ import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import { ROUTES } from "@/lib/routes";
+import { catchError } from "@/lib/utils";
 import InputField from "../../components/InputField";
+import { AUTH_ERROR_MESSAGES } from "../../errors";
 
 const LOGIN = gql`
 mutation login($input: AuthInput!) {
@@ -83,6 +86,11 @@ function SignIn() {
           error={error}
         />
         <FlexWrapper className="flex-col items-center gap-3">
+          {error && (
+            <ErrorSpan
+              errorMessage={catchError(error.message, AUTH_ERROR_MESSAGES)}
+            />
+          )}
           <CommonButton handleClick={handleSignIn} disabled={loading}>
             {loading ? "SIGNING IN..." : "SIGN IN"}
           </CommonButton>
