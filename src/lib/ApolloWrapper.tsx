@@ -97,7 +97,6 @@ function makeClient() {
               Authorization: `Bearer ${newAccessToken}`,
             },
           }));
-
           forward(operation).subscribe(observer);
         })
         .catch(() => {
