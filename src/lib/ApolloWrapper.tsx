@@ -69,7 +69,7 @@ function makeClient() {
   const authLink = new SetContextLink(({ headers }) => {
     const token =
       typeof window !== "undefined"
-        ? JSON.parse(localStorage.getItem("userData") ?? "")?.access_token
+        ? JSON.parse(localStorage.getItem("userData") ?? "{}")?.access_token
         : null;
 
     return {

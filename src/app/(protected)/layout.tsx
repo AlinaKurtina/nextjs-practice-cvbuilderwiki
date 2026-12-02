@@ -1,5 +1,7 @@
 "use client";
 
+export const instant = false;
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type PropsWithChildren, useEffect, useState } from "react";
