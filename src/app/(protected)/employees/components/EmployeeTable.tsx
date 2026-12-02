@@ -1,65 +1,41 @@
-"use client";
-
-import { gql } from "@apollo/client";
-import { useQuery } from "@apollo/client/react";
+import type { ErrorLike } from "@apollo/client";
+import type { Dispatch, SetStateAction } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
-import Loader from "@/components/common/Loader";
 import {
   Table,
   TableBody,
+  TableCell,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
 import type { EmployeeData } from "@/types";
+import type { UsersQueryData } from "../page";
 import EmployeeTableRow from "./EmployeeTableRow";
 import MyPagination from "./Pagination";
+import SortableTableHead from "./SortableTableHead";
 
-const USERS = gql`
-query users($input: SearchPaginationInput) {
-  users(params: $input) {
-    items {
-      profile {
-        id
-        first_name
-        last_name
-        avatar
-      }
-      email
-      department {
-        name
-      }
-      position {
-        name
-      }
-    }
-    total
-    page
-    total_pages
-  }
-}
-`;
-
-interface UsersQueryData {
-  users: {
-    items: EmployeeData[];
-  };
+interface Props {
+  data: UsersQueryData | undefined;
+  loading: boolean;
+  error: ErrorLike | undefined;
+  orderValue: "asc" | "desc";
+  setSortBy: Dispatch<SetStateAction<string>>;
+  setSortOrder: Dispatch<SetStateAction<"asc" | "desc">>;
+  cols: string[];
+  sortBy: string;
 }
 
-function EmployeeTable() {
-  const { data, loading, error } = useQuery<UsersQueryData>(USERS, {
-    variables: {
-      input: {
-        search: "",
-        sort_order: "",
-        sort_by: "",
-        page: 1,
-        limit: 10,
-      },
-    },
-  });
-
-  if (loading) return <Loader />;
+function EmployeeTable({
+  data,
+  // loading,
+  error,
+  orderValue,
+  setSortBy,
+  setSortOrder,
+  cols,
+  sortBy,
+}: Props) {
   if (error) return <div>Error</div>;
 
   return (
@@ -68,25 +44,40 @@ function EmployeeTable() {
         <TableHeader className="sticky top-0 bg-muted z-2 font-extrabold">
           <TableRow className=" border-(--main-gray)">
             <TableHead></TableHead>
-            <TableHead>First Name</TableHead>
-            <TableHead>Last Name</TableHead>
-            <TableHead>Email</TableHead>
-            <TableHead>Department</TableHead>
-            <TableHead>Position</TableHead>
+            {cols.map((col) => (
+              <SortableTableHead
+                key={col}
+                sortValue={col}
+                orderValue={orderValue}
+                setSortBy={setSortBy}
+                setSortOrder={setSortOrder}
+                isVisible={sortBy === col}
+              />
+            ))}
           </TableRow>
         </TableHeader>
         <TableBody>
-          {data ? data.users.items.map((emp: EmployeeData) => (
-            <EmployeeTableRow
-              key={emp.profile.id}
-              firstName={emp.profile.first_name}
-              lastName={emp.profile.last_name}
-              email={emp.email}
-              department={emp.department?.name}
-              position={emp.position?.name}
-              avatar={emp.profile.avatar}
-            />
-          )) : <FlexWrapper className="items-center justify-center w-full h-full">No results</FlexWrapper>}
+          {data?.users.items.length !== 0 ? (
+            data?.users.items.map((emp: EmployeeData) => (
+              <EmployeeTableRow
+                key={emp.profile.id}
+                firstName={emp.profile.first_name}
+                lastName={emp.profile.last_name}
+                email={emp.email}
+                department={emp.department?.name}
+                position={emp.position?.name}
+                avatar={emp.profile.avatar}
+              />
+            ))
+          ) : (
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={6} className="p-0">
+                <div className="flex h-[25dvh] w-full items-center justify-center">
+                  No results
+                </div>
+              </TableCell>
+            </TableRow>
+          )}
         </TableBody>
       </Table>
       <MyPagination />
