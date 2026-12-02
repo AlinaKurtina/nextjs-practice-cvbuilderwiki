@@ -1,5 +1,4 @@
 import type { ErrorLike } from "@apollo/client";
-import { Loader } from "lucide-react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import {
   Table,
@@ -13,6 +12,7 @@ import type { EmployeeData } from "@/types";
 import type { UsersQueryData } from "../page";
 import EmployeeTableRow from "./EmployeeTableRow";
 import MyPagination from "./Pagination";
+import Loader from "@/components/common/Loader";
 
 interface Props {
   data: UsersQueryData | undefined;
