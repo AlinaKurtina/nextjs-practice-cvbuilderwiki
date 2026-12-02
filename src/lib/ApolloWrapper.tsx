@@ -82,12 +82,11 @@ function makeClient() {
   });
 
   const errorLink = new ErrorLink(({ error, operation, forward }) => {
-    if (CombinedGraphQLErrors.is(error)) {
-      const isUnauthenticated = error.errors.some(
-        (err) => err.extensions?.code === "UNAUTHENTICATED",
-      );
-      if (!isUnauthenticated) return;
-    }
+    const isUnauthenticated =
+      CombinedGraphQLErrors.is(error) &&
+      error.errors.some((err) => err.extensions?.code === "UNAUTHENTICATED");
+
+    if (!isUnauthenticated) return;
 
     return new Observable((observer) => {
       refreshTokens()
