@@ -24,6 +24,8 @@ interface UsersQueryVariables {
   };
 }
 
+const SORTABLE_COLUMNS = ["first_name", "last_name", "Email", "Department", "Position"];
+
 const USERS: TypedDocumentNode<UsersQueryData, UsersQueryVariables> = gql`
 query users($input: SearchPaginationInput) {
   users(params: $input) {
@@ -53,13 +55,15 @@ function EmployeesPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleInput, setVisibleInput] = useState("");
   const { handleSearch } = useDelaySearch({ setSearchQuery, delay: 500 });
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
+  const [sortBy, setSortBy] = useState("");
 
   const { data, loading, error } = useQuery(USERS, {
     variables: {
       input: {
         search: searchQuery,
-        sort_order: "",
-        sort_by: "",
+        sort_order: sortOrder,
+        sort_by: sortBy,
         page: 1,
         limit: 10,
       },
@@ -76,7 +80,16 @@ function EmployeesPage() {
         }}
         searchValue={visibleInput}
       />
-      <EmployeeTable data={data} loading={loading} error={error} />
+      <EmployeeTable
+        data={data}
+        loading={loading}
+        error={error}
+        cols={SORTABLE_COLUMNS}
+        setSortBy={setSortBy}
+        setSortOrder={setSortOrder}
+        orderValue={sortOrder}
+        sortBy={sortBy}
+      />
     </FlexWrapper>
   );
 }

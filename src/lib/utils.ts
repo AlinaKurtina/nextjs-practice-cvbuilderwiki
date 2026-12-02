@@ -13,4 +13,9 @@ function logout() {
   window.location.replace("/sign-in");
 }
 
-export { catchError, logout };
+function parseColumn(str: string) {
+  const strArray = str.split("_");
+  return `${strArray[0].split("")[0].toUpperCase() + strArray[0].slice(1)} ${strArray[1].split("")[0].toUpperCase() + strArray[1].slice(1)}`;
+}
+
+export { catchError, logout, parseColumn };
