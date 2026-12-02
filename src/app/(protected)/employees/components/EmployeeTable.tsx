@@ -1,5 +1,5 @@
 import type { ErrorLike } from "@apollo/client";
-import { Loader } from "lucide-react";
+import type { Dispatch, SetStateAction } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import {
   Table,
@@ -13,15 +13,29 @@ import type { EmployeeData } from "@/types";
 import type { UsersQueryData } from "../page";
 import EmployeeTableRow from "./EmployeeTableRow";
 import MyPagination from "./Pagination";
+import SortableTableHead from "./SortableTableHead";
 
 interface Props {
   data: UsersQueryData | undefined;
   loading: boolean;
   error: ErrorLike | undefined;
+  orderValue: "asc" | "desc";
+  setSortBy: Dispatch<SetStateAction<string>>;
+  setSortOrder: Dispatch<SetStateAction<"asc" | "desc">>;
+  cols: string[];
+  sortBy: string;
 }
 
-function EmployeeTable({ data, loading, error }: Props) {
-  if (loading) return <Loader />;
+function EmployeeTable({
+  data,
+  // loading,
+  error,
+  orderValue,
+  setSortBy,
+  setSortOrder,
+  cols,
+  sortBy,
+}: Props) {
   if (error) return <div>Error</div>;
 
   return (
@@ -30,11 +44,16 @@ function EmployeeTable({ data, loading, error }: Props) {
         <TableHeader className="sticky top-0 bg-muted z-2 font-extrabold">
           <TableRow className=" border-(--main-gray)">
             <TableHead></TableHead>
-            <TableHead>First Name</TableHead>
-            <TableHead>Last Name</TableHead>
-            <TableHead>Email</TableHead>
-            <TableHead>Department</TableHead>
-            <TableHead>Position</TableHead>
+            {cols.map((col) => (
+              <SortableTableHead
+                key={col}
+                sortValue={col}
+                orderValue={orderValue}
+                setSortBy={setSortBy}
+                setSortOrder={setSortOrder}
+                isVisible={sortBy === col}
+              />
+            ))}
           </TableRow>
         </TableHeader>
         <TableBody>
