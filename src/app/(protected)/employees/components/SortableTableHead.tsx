@@ -26,7 +26,7 @@ function SortableTableHead({
   return (
     <TableHead onClick={handleSort} className="cursor-pointer">
       <div className="flex items-center gap-2">
-        {sortValue.includes('name') ? parseColumn(sortValue) : sortValue}
+        {sortValue.includes("name") ? parseColumn(sortValue) : sortValue}
         <ArrowUp
           className={`size-3 data-[sort=desc]:rotate-180 ${isVisible ? "" : "opacity-0"}`}
           data-sort={orderValue}

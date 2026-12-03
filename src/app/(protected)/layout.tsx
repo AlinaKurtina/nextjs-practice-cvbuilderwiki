@@ -29,14 +29,6 @@ function MainLayout({ children }: PropsWithChildren) {
     }
   }, [router]);
 
-  if (!isReady)
-    return (
-      <Link href={"/sign-in"}>
-        Please, <span className="underline text-(--main-red)">log in</span> to
-        see the contents of this page.
-      </Link>
-    );
-
   return (
     <FlexWrapper className="justify-between w-screen">
       <NavBar />
@@ -50,6 +42,12 @@ function MainLayout({ children }: PropsWithChildren) {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
+        {!isReady ? (
+          <Link href={"/sign-in"}>
+            Please, <span className="underline text-(--main-red)">log in</span>{" "}
+            to see the contents of this page.
+          </Link>
+        ) : null}
         {children}
       </FlexWrapper>
     </FlexWrapper>

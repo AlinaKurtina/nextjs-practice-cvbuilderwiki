@@ -15,6 +15,8 @@ import EmployeeTableRow from "./EmployeeTableRow";
 import MyPagination from "./Pagination";
 import SortableTableHead from "./SortableTableHead";
 
+// import Loader from "@/components/common/Loader";
+
 interface Props {
   data: UsersQueryData | undefined;
   loading: boolean;
@@ -37,6 +39,8 @@ function EmployeeTable({
   sortBy,
 }: Props) {
   if (error) return <div>Error</div>;
+
+  // if (loading) return <Loader />
 
   return (
     <FlexWrapper className="flex-col w-full max-h-[83dvh]">
