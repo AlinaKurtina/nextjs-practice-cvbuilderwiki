@@ -3,12 +3,14 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
+import AvatarWithFallback from "@/components/common/AvatarWithFallback";
+import CommonButton from "@/components/common/CommonButton";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import InputField from "@/components/common/InputField";
 import Loader from "@/components/common/Loader";
 import MySelection from "@/components/common/Selection";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import AvatarWithFallback from "@/components/common/AvatarWithFallback";
+import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
+import AvatarUploadForm from "./components/AvatarUploadForm";
 
 const PROFILE_INPUTS = ["first_name", "last_name"];
 const PROFILE_SELECTS = ["Department", "Position"];
@@ -28,6 +30,9 @@ query profile($input: ID!) {
 
 function EmployeeProfilePage() {
   const params = useParams();
+  const { getNewItem } = useLocalStorage();
+  const currentUserId = getNewItem("userData")?.id;
+  const isCurrentProfile = params.employeeId === currentUserId;
   const { data, loading, error } = useQuery(PROFILE_QUERY, {
     variables: {
       input: params.employeeId,
@@ -42,17 +47,23 @@ function EmployeeProfilePage() {
 
   return (
     <FlexWrapper className="items-center justify-center flex-col mt-5 gap-5">
-      <AvatarWithFallback
-        avatar={data?.profile.avatar}
-        firstName={data?.profile.first_name}
-        className="size-40"
-      />
+      <FlexWrapper className="gap-10">
+        <AvatarWithFallback
+          avatar={data?.profile.avatar}
+          firstName={data?.profile.first_name}
+          className="size-40"
+        />
+        {isCurrentProfile && <AvatarUploadForm />}
+      </FlexWrapper>
       <h3 className="text-2xl">{data?.profile.full_name}</h3>
       <FlexWrapper className="flex-col items-center">
         <span className="text-black/60">
           {data?.profile.email ?? "No email available"}
         </span>
-        <span>A member since /date/ </span>
+        <span>
+          A member since{" "}
+          {new Date(Number(data?.profile.created_at)).toLocaleDateString()}{" "}
+        </span>
       </FlexWrapper>
       <FlexWrapper className="flex-col w-[50dvw]">
         <FlexWrapper className="">
@@ -62,7 +73,7 @@ function EmployeeProfilePage() {
               key={i}
               type="text"
               placeholder={data?.profile[fld]}
-              isDisabled={true} // TODO: DON'T FORGET TO FIX THIS
+              isDisabled={!isCurrentProfile} // TODO: DON'T FORGET TO FIX THIS
             />
           ))}
         </FlexWrapper>
@@ -73,10 +84,18 @@ function EmployeeProfilePage() {
               key={i}
               placeholder={select}
               className="h-10 w-full max-w-140"
-              isDisabled={true}
+              isDisabled={!isCurrentProfile}
             />
           ))}
         </FlexWrapper>
+        {isCurrentProfile && (
+          <FlexWrapper className="justify-end mt-3 gap-2">
+            <CommonButton className="bg-transparent border-(--main-gray-dark) text-(--main-gray-dark) hover:text-white">
+              VERIFY EMAIL
+            </CommonButton>
+            <CommonButton>UPDATE</CommonButton>
+          </FlexWrapper>
+        )}
       </FlexWrapper>
     </FlexWrapper>
   );

@@ -10,13 +10,13 @@ export const ROUTES = {
     employees: "/employees",
     skills: "/skills",
     languages: "/languages",
-    cvs: "/cvs"
+    cvs: "/cvs",
   },
   profile: {
-    profile: "/profile",
-    skills: "/skills",
-    languages: "/languages"
-  }
+    profile: "/employees/[employeeId]",
+    skills: "/employees/[employeeId]/skills",
+    languages: "/employees/[employeeId]/languages",
+  },
 } as const;
 
 export default { ROUTES };

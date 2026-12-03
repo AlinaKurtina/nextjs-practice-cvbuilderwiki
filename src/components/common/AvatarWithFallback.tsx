@@ -5,12 +5,13 @@ interface Props {
   avatar: string;
   firstName: string;
   className?: string;
+  size?: "default" | "sm" | "lg" | undefined;
   props?: React.ComponentProps<"div">;
 }
 
-function AvatarWithFallback({ avatar, firstName, className, ...props }: Props) {
+function AvatarWithFallback({ avatar, firstName, className, size, ...props }: Props) {
   return (
-    <Avatar className={cn("", className)} {...props}>
+    <Avatar className={cn("", className)} {...props} size={size}>
       {avatar ? (
         <AvatarImage src={avatar} />
       ) : (
