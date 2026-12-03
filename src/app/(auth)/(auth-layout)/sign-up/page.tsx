@@ -12,7 +12,7 @@ import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import { ROUTES } from "@/lib/routes";
 import { catchError } from "@/lib/utils";
-import InputField from "../../components/InputField";
+import InputField from "../../../../components/common/InputField";
 import { AUTH_ERROR_MESSAGES } from "../../errors";
 
 const SIGNUP = gql`

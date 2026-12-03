@@ -1,3 +1,5 @@
+import type { ROUTES } from "./lib/routes";
+
 interface PropsWithPlaceholder {
   placeholder: string;
 }
@@ -27,20 +29,29 @@ interface Profile extends User {
 }
 
 interface Department {
-  name: string
+  name: string;
 }
 
 interface Position {
-  name: string
+  name: string;
 }
 
 interface EmployeeData {
-  profile: Profile,
-  email: string,
-  department: Department,
-  position: Position
+  profile: Profile;
+  email: string;
+  department: Department;
+  position: Position;
 }
 
 type AuthRoute = "signIn" | "signUp";
 
-export type { PropsWithPlaceholder, AuthRoute, UserData, EmployeeDataProps, EmployeeData };
+type ProfileRoute = keyof typeof ROUTES.profile;
+
+export type {
+  PropsWithPlaceholder,
+  AuthRoute,
+  UserData,
+  EmployeeDataProps,
+  EmployeeData,
+  ProfileRoute,
+};

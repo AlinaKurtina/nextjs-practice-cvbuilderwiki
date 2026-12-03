@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Link from "next/link";
+import AvatarWithFallback from "@/components/common/AvatarWithFallback";
 import { TableCell, TableRow } from "@/components/ui/table";
 import type { EmployeeDataProps } from "@/types";
 
@@ -10,17 +11,12 @@ function EmployeeTableRow({
   department,
   position,
   avatar,
+  id,
 }: EmployeeDataProps) {
   return (
     <TableRow className="cursor-pointer relative border-(--main-gray)">
       <TableCell className="text-foreground">
-        <Avatar>
-          {avatar ? (
-            <AvatarImage src={avatar} />
-          ) : (
-            <AvatarFallback>{firstName?.split("")[0]}</AvatarFallback>
-          )}
-        </Avatar>
+        <AvatarWithFallback avatar={avatar} firstName={firstName} />
       </TableCell>
       <TableCell>{firstName}</TableCell>
       <TableCell>{lastName}</TableCell>
@@ -28,7 +24,9 @@ function EmployeeTableRow({
       <TableCell>{department ?? ""}</TableCell>
       <TableCell>{position ?? ""}</TableCell>
       <TableCell>
-        <ChevronRight className="text-(--main-gray-dark) size-4" />
+        <Link href={`employees/${id}`}>
+          <ChevronRight className="text-(--main-gray-dark) size-4" />
+        </Link>
       </TableCell>
     </TableRow>
   );

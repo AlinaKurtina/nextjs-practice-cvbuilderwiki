@@ -71,6 +71,7 @@ function EmployeeTable({
                 department={emp.department?.name}
                 position={emp.position?.name}
                 avatar={emp.profile.avatar}
+                id={emp.profile.id}
               />
             ))
           ) : (

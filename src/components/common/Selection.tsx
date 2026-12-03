@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import type { PropsWithPlaceholder } from "@/types";
 import {
   Select,
@@ -10,13 +11,19 @@ import {
 
 interface Props extends PropsWithPlaceholder {
   selectionItems?: string[];
+  className?: string;
+  props?: React.ComponentProps<"select">;
+  isDisabled?: boolean;
 }
 
-function MySelection({ placeholder }: Props) {
+function MySelection({ placeholder, className, isDisabled, ...props }: Props) {
   return (
-    <Select>
-      <SelectTrigger className="rounded-none border-(--main-gray)">
-        <SelectValue placeholder={placeholder} className='text-black' />
+    <Select disabled={isDisabled}>
+      <SelectTrigger
+        className={cn("rounded-none border-(--main-gray)", className)}
+        {...props}
+      >
+        <SelectValue placeholder={placeholder} className="text-black" />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

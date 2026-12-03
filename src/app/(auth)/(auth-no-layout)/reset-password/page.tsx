@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLabel, FieldSet } from "@/components/ui/field";
 import { ROUTES } from "@/lib/routes";
 import { catchError } from "@/lib/utils";
-import InputField from "../../components/InputField";
+import InputField from "../../../../components/common/InputField";
 import { AUTH_ERROR_MESSAGES } from "../../errors";
 
 const RESET_PASSWORD = gql`
