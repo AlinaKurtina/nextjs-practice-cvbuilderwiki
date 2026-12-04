@@ -7,6 +7,7 @@ interface Props extends PropsWithChildren {
   disabled?: boolean;
   className?: string;
   props?: React.ComponentProps<"button">;
+  type?: "button" | "submit" | "reset" | undefined;
 }
 
 function CommonButton({
@@ -15,6 +16,7 @@ function CommonButton({
   disabled,
   className,
   props,
+  type,
 }: Props) {
   return (
     <Button
@@ -24,6 +26,7 @@ function CommonButton({
       )}
       onClick={handleClick}
       disabled={disabled}
+      type={type}
       {...props}
     >
       {children}

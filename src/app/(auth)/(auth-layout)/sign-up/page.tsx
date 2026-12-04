@@ -77,21 +77,21 @@ function SignUp() {
         <InputField
           placeholder="Email"
           type="email"
-          value={email}
+          defaultValue={email}
           onChange={(e) => setEmail(e.currentTarget.value)}
           error={error}
         />
         <InputField
           placeholder="Password"
           type="password"
-          value={password}
+          defaultValue={password}
           onChange={(e) => setPassword(e.currentTarget.value)}
           error={error}
         />
         <InputField
           placeholder="Confirm Password"
           type="password"
-          value={confirmPassword}
+          defaultValue={confirmPassword}
           onChange={(e) => setConfirmPassword(e.currentTarget.value)}
           error={error}
         />

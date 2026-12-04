@@ -54,4 +54,5 @@ export type {
   EmployeeDataProps,
   EmployeeData,
   ProfileRoute,
+  Profile
 };

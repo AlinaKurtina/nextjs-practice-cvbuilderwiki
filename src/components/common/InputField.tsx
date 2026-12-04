@@ -7,20 +7,25 @@ import type { PropsWithPlaceholder } from "@/types";
 interface Props extends PropsWithPlaceholder {
   type: string;
   onChange?: ChangeEventHandler<HTMLInputElement, HTMLInputElement>;
-  value?: string;
+  defaultValue?: string;
   minLength?: number;
   error?: ErrorLike;
-  isDisabled?: boolean
+  isDisabled?: boolean;
+  name?: string;
+  value?: string;
 }
 
 function InputField({
   placeholder,
   type,
   onChange,
-  value,
+  defaultValue,
   minLength = 6,
   error,
-  isDisabled
+  isDisabled,
+  name,
+  value,
+  ...props
 }: Props) {
   return (
     <FlexWrapper className="items-center flex-col relative w-full">
@@ -30,10 +35,13 @@ function InputField({
         type={type}
         onChange={onChange}
         value={value}
+        defaultValue={defaultValue}
         minLength={minLength}
         // biome-ignore lint/complexity/noUselessTernary: it won't work otherwise
         aria-invalid={error ? true : false}
         disabled={isDisabled}
+        name={name}
+        {...props}
       />
     </FlexWrapper>
   );

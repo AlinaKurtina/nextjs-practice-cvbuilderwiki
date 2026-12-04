@@ -63,14 +63,14 @@ function ResetPasswordForm() {
           type="password"
           placeholder="New password"
           onChange={(e) => setPassword(e.currentTarget.value)}
-          value={password}
+          defaultValue={password}
           error={error}
         />
         <InputField
           type="password"
           placeholder="Confirm password"
           onChange={(e) => setConfirmPassword(e.currentTarget.value)}
-          value={confirmPassword}
+          defaultValue={confirmPassword}
           error={error}
         />
         <FlexWrapper className="items-center flex-col gap-2">

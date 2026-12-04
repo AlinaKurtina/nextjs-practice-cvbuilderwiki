@@ -53,7 +53,7 @@ function ForgotPasswordPage() {
             placeholder="Email"
             type="email"
             onChange={(e) => setEmail(e.currentTarget.value)}
-            value={email}
+            defaultValue={email}
             error={error}
           />
         </FlexWrapper>
