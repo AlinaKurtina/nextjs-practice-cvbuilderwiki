@@ -12,6 +12,7 @@ import SearchBar from "./components/Search";
 export interface UsersQueryData {
   users: {
     items: EmployeeData[];
+    total_pages: number;
   };
 }
 interface UsersQueryVariables {
@@ -57,6 +58,7 @@ function EmployeesPage() {
   const { handleSearch } = useDelaySearch({ setSearchQuery, delay: 500 });
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const [sortBy, setSortBy] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const { data, loading, error } = useQuery(USERS, {
     variables: {
@@ -64,7 +66,7 @@ function EmployeesPage() {
         search: searchQuery,
         sort_order: sortOrder,
         sort_by: sortBy,
-        page: 1,
+        page: currentPage,
         limit: 10,
       },
     },
@@ -89,6 +91,8 @@ function EmployeesPage() {
         setSortOrder={setSortOrder}
         orderValue={sortOrder}
         sortBy={sortBy}
+        pages={data?.users.total_pages}
+        setCurrentPage={setCurrentPage}
       />
     </FlexWrapper>
   );

@@ -12,12 +12,12 @@ import {
 import type { EmployeeData } from "@/types";
 import type { UsersQueryData } from "../page";
 import EmployeeTableRow from "./EmployeeTableRow";
-import MyPagination from "./Pagination";
+import MyPagination, { type PaginationProps } from "./Pagination";
 import SortableTableHead from "./SortableTableHead";
 
 // import Loader from "@/components/common/Loader";
 
-interface Props {
+interface Props extends PaginationProps {
   data: UsersQueryData | undefined;
   loading: boolean;
   error: ErrorLike | undefined;
@@ -37,6 +37,8 @@ function EmployeeTable({
   setSortOrder,
   cols,
   sortBy,
+  setCurrentPage,
+  pages,
 }: Props) {
   if (error) return <div>Error</div>;
 
@@ -85,7 +87,7 @@ function EmployeeTable({
           )}
         </TableBody>
       </Table>
-      <MyPagination />
+      <MyPagination setCurrentPage={setCurrentPage} pages={pages} />
     </FlexWrapper>
   );
 }

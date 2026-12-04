@@ -10,13 +10,21 @@ import {
 } from "../ui/select";
 
 interface Props extends PropsWithPlaceholder {
-  selectionItems?: string[];
+  selectionItems?: string[] | number[];
   className?: string;
   props?: React.ComponentProps<"select">;
   isDisabled?: boolean;
+  name?: string;
 }
 
-function MySelection({ placeholder, className, isDisabled, ...props }: Props) {
+function MySelection({
+  placeholder,
+  className,
+  isDisabled,
+  name,
+  selectionItems,
+  ...props
+}: Props) {
   return (
     <Select disabled={isDisabled}>
       <SelectTrigger
@@ -27,7 +35,11 @@ function MySelection({ placeholder, className, isDisabled, ...props }: Props) {
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectItem></SelectItem>
+          {selectionItems?.map((item) => (
+            <SelectItem key={item} value={item}>
+              {item}
+            </SelectItem>
+          ))}
         </SelectGroup>
       </SelectContent>
     </Select>
