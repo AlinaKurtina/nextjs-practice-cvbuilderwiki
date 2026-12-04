@@ -1,0 +1,75 @@
+"use client";
+
+import { gql, type TypedDocumentNode } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
+import { User } from "lucide-react";
+import { usePathname } from "next/navigation";
+import React from "react";
+import FlexWrapper from "@/components/common/FlexWrapper";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+
+const GET_USER_NAME_BY_ID: TypedDocumentNode = gql`
+query profile($input: ID!) {
+  profile(userId: $input) {
+    full_name
+  }
+}
+`;
+
+function Breadcrumbs() {
+  const pathname = usePathname();
+  const pathArr = pathname.split("/").filter(Boolean);
+  console.log(pathArr);
+
+  const empIndex = pathArr.indexOf("employees");
+  const employeeId = empIndex !== -1 ? pathArr[empIndex + 1] : undefined;
+
+  const { data, loading } = useQuery(GET_USER_NAME_BY_ID, {
+    variables: {
+      input: employeeId,
+      skip: !employeeId,
+    },
+  });
+
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        {pathArr.map((crumb, i) => {
+          const href = `/${pathArr.slice(0, i + 1).join("/")}`;
+          const isLast = i === pathArr.length - 1;
+          const isEmployeeId = crumb === employeeId;
+          let label = decodeURIComponent(crumb).replace(/-/g, " ");
+          if (isEmployeeId) {
+            label = loading
+              ? "..."
+              : (data?.profile?.full_name ?? "Name is not set");
+          }
+          return (
+            <React.Fragment key={crumb}>
+              <BreadcrumbItem>
+                <BreadcrumbLink
+                  className="text-black hover:text-(--main-red)"
+                  href={href}
+                >
+                  <FlexWrapper className="gap-1">
+                    {isEmployeeId && <User className="size-5" />}
+                    {`${label[0].toUpperCase()}${label.slice(1)}`}
+                  </FlexWrapper>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              {!isLast && <BreadcrumbSeparator />}
+            </React.Fragment>
+          );
+        })}
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
+export default Breadcrumbs;
