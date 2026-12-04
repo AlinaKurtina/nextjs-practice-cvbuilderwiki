@@ -24,7 +24,12 @@ function MyPagination({ pages, setCurrentPage }: PaginationProps) {
     <Card className="h-fit w-full justify-center items-center border-t border-(--main-gray) pb-0 pt-0.5">
       <Pagination className="gap-5 justify-center">
         <PaginationContent className="gap-3">
-          <PaginationPrevious className="cursor-pointer pr-1 rounded-full hover:border hover:border-(--main-gray) text-(--main-gray-darker)" />
+          <PaginationPrevious
+            className="cursor-pointer pr-1 rounded-full hover:border hover:border-(--main-gray) text-(--main-gray-darker)"
+            onClick={() =>
+              setCurrentPage((prev) => (prev > 1 ? prev - 1 : prev))
+            }
+          />
           {pages &&
             pagesArr.map((page) => (
               <PaginationItem key={page}>
@@ -36,7 +41,14 @@ function MyPagination({ pages, setCurrentPage }: PaginationProps) {
                 </PaginationLink>
               </PaginationItem>
             ))}
-          <PaginationNext className="rounded-full cursor-pointer pl-1 hover:border hover:border-(--main-gray) text-(--main-gray-darker)" />
+          <PaginationNext
+            className="rounded-full cursor-pointer pl-1 hover:border hover:border-(--main-gray) text-(--main-gray-darker)"
+            onClick={() =>
+              setCurrentPage((prev) =>
+                prev < pagesArr.length ? prev + 1 : prev,
+              )
+            }
+          />
         </PaginationContent>
         {pages && <MySelection selectionItems={pagesArr} placeholder="1" />}
       </Pagination>

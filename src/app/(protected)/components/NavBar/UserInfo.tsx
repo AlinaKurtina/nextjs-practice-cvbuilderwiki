@@ -7,19 +7,16 @@ const ME_QUERY: TypedDocumentNode = gql`
 query me {
   me {
   id
-  created_at
   first_name
   last_name
-  full_name
   avatar
-  email
-  is_verified
   }
 }
 `;
 
 function UserInfo() {
   const { data } = useQuery(ME_QUERY);
+  const fullName = `${data?.me.first_name} ${data?.me.last_name}`;
 
   return (
     <FlexWrapper className="text-sm gap-3 font-secondary pl-5">
@@ -28,7 +25,7 @@ function UserInfo() {
         firstName={data?.me.first_name ?? data?.me.email}
       />
       <FlexWrapper className="flex items-center">
-        <span className="">{data?.me.full_name ?? "Name is not set"}</span>
+        <span className="">{fullName ?? "Name is not set"}</span>
       </FlexWrapper>
     </FlexWrapper>
   );

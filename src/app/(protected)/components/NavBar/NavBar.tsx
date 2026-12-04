@@ -4,12 +4,14 @@
 import { FileUser, Languages, TrendingUp, Users } from "lucide-react";
 import Link from "next/link";
 import type React from "react";
+import { useState } from "react";
 import Card from "@/components/common/Card";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Logo from "@/components/common/Logo";
 import { NavigationMenu } from "@/components/ui/navigation-menu";
 import { ROUTES } from "@/lib/routes";
 import NavItem from "./NavItem";
+import ToggleBar from "./ToggleBar";
 import UserInfo from "./UserInfo";
 
 interface NavLink {
@@ -42,32 +44,39 @@ const NAV: NavLink[] = [
 ];
 
 function NavBar() {
+  const [isShown, setIsShown] = useState(true);
+
   return (
-    <Card className="w-fit flex-col h-screen mr-auto px-0">
+    <Card className="w-fit flex-col h-screen mr-auto px-0 pr-5">
       <FlexWrapper className="flex-col py-5 h-full">
-        <Logo />
-        <NavigationMenu className="flex-col h-100dvh w-fit justify-baseline items-start mt-0.5 list-none z-1">
-          {NAV.map((link, i) =>
-            link.link ? (
-              <Link key={i} href={link.link} className="w-full">
-                <NavItem
-                  title={link.title}
-                  className="flex items-center gap-3 group w-full"
-                >
-                  {link.component}
-                  <span className="text-(--main-gray-dark) group-hover:text-black">
-                    {link.title}
-                  </span>
-                </NavItem>
-              </Link>
-            ) : (
-              <NavItem key={i} title={link.title}>
-                {link.component}
-              </NavItem>
-            ),
-          )}
-        </NavigationMenu>
-        <UserInfo />
+        {isShown && <Logo />}
+        <ToggleBar isShown={isShown} handleClick={() => setIsShown(!isShown)} />
+        {isShown && (
+          <>
+            <NavigationMenu className="flex-col h-100dvh w-fit justify-baseline items-start mt-0.5 list-none z-1">
+              {NAV.map((link, i) =>
+                link.link ? (
+                  <Link key={i} href={link.link} className="w-full">
+                    <NavItem
+                      title={link.title}
+                      className="flex items-center gap-3 group w-full"
+                    >
+                      {link.component}
+                      <span className="text-(--main-gray-dark) group-hover:text-black">
+                        {link.title}
+                      </span>
+                    </NavItem>
+                  </Link>
+                ) : (
+                  <NavItem key={i} title={link.title}>
+                    {link.component}
+                  </NavItem>
+                ),
+              )}
+            </NavigationMenu>
+            <UserInfo />
+          </>
+        )}
       </FlexWrapper>
     </Card>
   );
