@@ -13,7 +13,7 @@ import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import AvatarUploadForm from "./components/AvatarUploadForm";
 
 const PROFILE_INPUTS = ["first_name", "last_name"];
-const PROFILE_SELECTS = ["Department", "Position"];
+const PROFILE_SELECTS = ["department", "position"];
 
 const PROFILE_QUERY: TypedDocumentNode = gql`
 query profile($input: ID!) {
@@ -21,9 +21,22 @@ query profile($input: ID!) {
     avatar
     first_name
     last_name
-    email
     full_name
     created_at
+  }
+}
+`;
+
+const USER_DETAILS_QUERY: TypedDocumentNode = gql`
+query user($input: ID!) {
+  user(userId: $input) {
+  email
+  department {
+  name
+  }
+  position {
+  name
+  }
   }
 }
 `;
@@ -34,6 +47,11 @@ function EmployeeProfilePage() {
   const currentUserId = getNewItem("userData")?.id;
   const isCurrentProfile = params.employeeId === currentUserId;
   const { data, loading, error } = useQuery(PROFILE_QUERY, {
+    variables: {
+      input: params.employeeId,
+    },
+  });
+  const { data: additionalData } = useQuery(USER_DETAILS_QUERY, {
     variables: {
       input: params.employeeId,
     },
@@ -55,10 +73,10 @@ function EmployeeProfilePage() {
         />
         {isCurrentProfile && <AvatarUploadForm />}
       </FlexWrapper>
-      <h3 className="text-2xl">{data?.profile.full_name}</h3>
+      <h3 className="text-2xl">{data?.profile.full_name ?? "Name is not set"}</h3>
       <FlexWrapper className="flex-col items-center">
         <span className="text-black/60">
-          {data?.profile.email ?? "No email available"}
+          {additionalData?.user.email}
         </span>
         <span>
           A member since{" "}
@@ -82,7 +100,7 @@ function EmployeeProfilePage() {
             <MySelection
               // biome-ignore lint/suspicious/noArrayIndexKey: array is not going to be changed
               key={i}
-              placeholder={select}
+              placeholder={additionalData?.user[select].name}
               className="h-10 w-full max-w-140"
               isDisabled={!isCurrentProfile}
             />

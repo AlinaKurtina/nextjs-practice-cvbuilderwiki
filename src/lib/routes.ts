@@ -14,8 +14,8 @@ export const ROUTES = {
   },
   profile: {
     profile: "/employees/[employeeId]",
-    skills: "/employees/[employeeId]/skills",
-    languages: "/employees/[employeeId]/languages",
+    skills: "/skills",
+    languages: "/languages",
   },
 } as const;
 
