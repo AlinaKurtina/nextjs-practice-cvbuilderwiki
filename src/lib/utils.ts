@@ -18,4 +18,13 @@ function parseColumn(str: string) {
   return `${strArray[0].split("")[0].toUpperCase() + strArray[0].slice(1)} ${strArray[1].split("")[0].toUpperCase() + strArray[1].slice(1)}`;
 }
 
-export { catchError, logout, parseColumn };
+async function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = reject;
+  })
+}
+
+export { catchError, logout, parseColumn, fileToBase64 };

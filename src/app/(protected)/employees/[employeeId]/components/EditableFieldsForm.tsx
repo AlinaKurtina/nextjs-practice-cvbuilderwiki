@@ -10,7 +10,9 @@ import { type SubmitEvent, useRef, useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import MySelection from "@/components/common/Selection";
+import { toast } from "@/components/ui/toast";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
+import type { UserData } from "@/types";
 import type { PROFILE_QUERY, USER_DETAILS_QUERY } from "../page";
 import EditableInputFields from "./EditableInputFields";
 
@@ -22,9 +24,11 @@ interface Props {
   isCurrentProfile: boolean;
 }
 
-const UPDATE_PROFILE_QUERY: TypedDocumentNode = gql`
+export const UPDATE_PROFILE_QUERY: TypedDocumentNode = gql`
 mutation updateProfile($input: UpdateProfileInput!) {
   updateProfile(profile: $input) {
+    id
+    full_name
     first_name
     last_name
   }
@@ -36,7 +40,7 @@ function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
   const [hasChanged, setHasChanged] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const { getNewItem } = useLocalStorage();
-  const userId = getNewItem("userData")?.id;
+  const userId = getNewItem<UserData>("userData")?.id;
 
   const initialValues = {
     first_name: data?.profile?.first_name ?? "",
@@ -59,13 +63,17 @@ function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
   async function handleUpdateProfile(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = Object.fromEntries(new FormData(e.currentTarget));
-    updateProfile({
+    await updateProfile({
       variables: {
         input: {
           userId: userId,
           ...formData,
         },
       },
+    });
+    toast.add({
+      title: "Success",
+      description: "Profile was updated",
     });
   }
 
@@ -88,7 +96,7 @@ function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
             // biome-ignore lint/suspicious/noArrayIndexKey: array is not going to be changed
             key={i}
             // name={select}
-            placeholder={additionalData?.user[select]?.name}
+            placeholder={additionalData?.user[select]?.name ?? "Not specified"}
             className="h-10 w-full max-w-140"
             isDisabled={!isCurrentProfile}
           />

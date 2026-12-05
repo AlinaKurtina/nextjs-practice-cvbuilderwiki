@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { type PropsWithChildren, Suspense, useState } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
+import Loader from "@/components/common/Loader";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ROUTES } from "@/lib/routes";
 import type { ProfileRoute } from "@/types";
-import Loader from "@/components/common/Loader";
 
 const PROFILE_TABS = [
   {

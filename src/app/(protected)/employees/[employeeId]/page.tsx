@@ -6,13 +6,16 @@ import { useParams } from "next/navigation";
 import AvatarWithFallback from "@/components/common/AvatarWithFallback";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
+import { Toaster } from "@/components/ui/toast";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
+import type { UserData } from "@/types";
 import AvatarUploadForm from "./components/AvatarUploadForm";
 import EditableFieldsForm from "./components/EditableFieldsForm";
 
 export const PROFILE_QUERY: TypedDocumentNode = gql`
 query profile($input: ID!) {
   profile(userId: $input) {
+    id
     avatar
     first_name
     last_name
@@ -25,6 +28,7 @@ query profile($input: ID!) {
 export const USER_DETAILS_QUERY: TypedDocumentNode = gql`
 query user($input: ID!) {
   user(userId: $input) {
+  id
   email
   is_verified
   department {
@@ -40,7 +44,7 @@ query user($input: ID!) {
 function EmployeeProfilePage() {
   const params = useParams();
   const { getNewItem } = useLocalStorage();
-  const currentUserId = getNewItem("userData")?.id;
+  const currentUserId = getNewItem<UserData>("userData")?.id;
   const isCurrentProfile = params.employeeId === currentUserId;
 
   const { data, loading, error } = useQuery(PROFILE_QUERY, {
@@ -86,6 +90,7 @@ function EmployeeProfilePage() {
         additionalData={additionalData}
         isCurrentProfile={isCurrentProfile}
       />
+      <Toaster />
     </FlexWrapper>
   );
 }
