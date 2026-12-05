@@ -73,7 +73,7 @@ function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
     });
     toast.add({
       title: "Success",
-      description: "Profile was updated",
+      description: "Profile information was updated.",
     });
   }
 

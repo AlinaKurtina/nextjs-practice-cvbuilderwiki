@@ -9,6 +9,7 @@ import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import { fileToBase64 } from "@/lib/utils";
 import type { UserData } from "@/types";
 import { PROFILE_QUERY } from "../page";
+import { toast } from "@/components/ui/toast";
 
 const UPLOAD_AVATAR = gql`
 mutation uploadAvatar($input: UploadAvatarInput!) {
@@ -46,6 +47,11 @@ function AvatarUploadForm() {
         },
       },
     });
+
+    toast.add({
+      title: "Success",
+      description: "Avatar was updated."
+    })
   }
 
   return (
