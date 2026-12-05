@@ -13,7 +13,7 @@ import MySelection from "@/components/common/Selection";
 import { toast } from "@/components/ui/toast";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { UserData } from "@/types";
-import type { PROFILE_QUERY, USER_DETAILS_QUERY } from "../page";
+import type { PROFILE_QUERY, USER_DETAILS_QUERY } from "../profile/page";
 import EditableInputFields from "./EditableInputFields";
 
 const PROFILE_SELECTS = ["department", "position"];

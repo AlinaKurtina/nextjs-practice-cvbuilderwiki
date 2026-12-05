@@ -5,11 +5,11 @@ import { Upload } from "lucide-react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Input } from "@/components/ui/input";
+import { toast } from "@/components/ui/toast";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import { fileToBase64 } from "@/lib/utils";
 import type { UserData } from "@/types";
-import { PROFILE_QUERY } from "../page";
-import { toast } from "@/components/ui/toast";
+import { PROFILE_QUERY } from "../profile/page";
 
 const UPLOAD_AVATAR = gql`
 mutation uploadAvatar($input: UploadAvatarInput!) {
@@ -50,8 +50,8 @@ function AvatarUploadForm() {
 
     toast.add({
       title: "Success",
-      description: "Avatar was updated."
-    })
+      description: "Avatar was updated.",
+    });
   }
 
   return (

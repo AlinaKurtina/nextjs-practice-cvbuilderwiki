@@ -5,7 +5,6 @@ import { type PropsWithChildren, Suspense, useState } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ROUTES } from "@/lib/routes";
 import type { ProfileRoute } from "@/types";
 
 const PROFILE_TABS = [
@@ -29,7 +28,7 @@ function EmployeeProfileLayout({ children }: PropsWithChildren) {
 
   function handleTabClick(value: ProfileRoute) {
     setActiveTab(value);
-    return router.push(ROUTES.profile[value]);
+    return router.push(value);
   }
 
   return (
