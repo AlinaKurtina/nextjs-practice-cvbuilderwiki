@@ -1,3 +1,4 @@
+import type { SelectRootChangeEventDetails } from "@base-ui/react";
 import { cn } from "cn";
 import type { PropsWithPlaceholder } from "@/types";
 import {
@@ -10,11 +11,16 @@ import {
 } from "../ui/select";
 
 interface Props extends PropsWithPlaceholder {
-  selectionItems?: string[] | number[];
+  selectionItems: string[] | number[];
   className?: string;
   props?: React.ComponentProps<"select">;
   isDisabled?: boolean;
   name?: string;
+  onValueChange: (
+    value: string | null,
+    eventDetails: SelectRootChangeEventDetails,
+  ) => void;
+  value?: string | null;
 }
 
 function MySelection({
@@ -23,10 +29,17 @@ function MySelection({
   isDisabled,
   name,
   selectionItems,
+  onValueChange,
+  value,
   ...props
 }: Props) {
   return (
-    <Select disabled={isDisabled}>
+    <Select
+      disabled={isDisabled}
+      onValueChange={onValueChange}
+      value={value}
+      name={name}
+    >
       <SelectTrigger
         className={cn("rounded-none border-(--main-gray)", className)}
         {...props}

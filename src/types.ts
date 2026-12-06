@@ -47,6 +47,8 @@ type AuthRoute = "signIn" | "signUp";
 
 type ProfileRoute = keyof typeof ROUTES.profile;
 
+type Distribution = Record<string, string[]>
+
 export type {
   PropsWithPlaceholder,
   AuthRoute,
@@ -54,5 +56,6 @@ export type {
   EmployeeDataProps,
   EmployeeData,
   ProfileRoute,
-  Profile
+  Profile,
+  Distribution
 };

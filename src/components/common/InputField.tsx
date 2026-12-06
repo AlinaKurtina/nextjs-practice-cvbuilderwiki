@@ -13,6 +13,7 @@ interface Props extends PropsWithPlaceholder {
   isDisabled?: boolean;
   name?: string;
   value?: string;
+  required?: boolean;
 }
 
 function InputField({
@@ -25,6 +26,7 @@ function InputField({
   isDisabled,
   name,
   value,
+  required,
   ...props
 }: Props) {
   return (
@@ -41,6 +43,7 @@ function InputField({
         aria-invalid={error ? true : false}
         disabled={isDisabled}
         name={name}
+        required={required}
         {...props}
       />
     </FlexWrapper>

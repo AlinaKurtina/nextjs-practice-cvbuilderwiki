@@ -22,7 +22,8 @@ function EditableInputFields({ isCurrentProfile, profileData }: Props) {
         isDisabled={!isCurrentProfile}
         defaultValue={firstName}
         onChange={(e) => setFirstName(e.target.value)}
-        minLength={0}
+        minLength={2}
+        required={true}
       />
       <InputField
         type="text"
@@ -31,7 +32,8 @@ function EditableInputFields({ isCurrentProfile, profileData }: Props) {
         isDisabled={!isCurrentProfile}
         defaultValue={lastName}
         onChange={(e) => setLastName(e.target.value)}
-        minLength={0}
+        minLength={2}
+        required={true}
       />
     </>
   );

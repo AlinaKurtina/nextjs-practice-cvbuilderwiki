@@ -9,16 +9,14 @@ import type {
 import { type SubmitEvent, useRef, useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
 import FlexWrapper from "@/components/common/FlexWrapper";
-import MySelection from "@/components/common/Selection";
 import { toast } from "@/components/ui/toast";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { UserData } from "@/types";
 import type { PROFILE_QUERY, USER_DETAILS_QUERY } from "../profile/page";
 import EditableInputFields from "./EditableInputFields";
+import EditableSelects from "./EditableSelects";
 
-const PROFILE_SELECTS = ["department", "position"];
-
-interface Props {
+export interface ProfileFormProps {
   data: ResultOf<typeof PROFILE_QUERY> | undefined;
   additionalData: ResultOf<typeof USER_DETAILS_QUERY> | undefined;
   isCurrentProfile: boolean;
@@ -35,7 +33,11 @@ mutation updateProfile($input: UpdateProfileInput!) {
 }
 `;
 
-function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
+function EditableFieldsForm({
+  data,
+  additionalData,
+  isCurrentProfile,
+}: ProfileFormProps) {
   const [updateProfile, { loading }] = useMutation(UPDATE_PROFILE_QUERY);
   const [hasChanged, setHasChanged] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -45,8 +47,8 @@ function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
   const initialValues = {
     first_name: data?.profile?.first_name ?? "",
     last_name: data?.profile?.last_name ?? "",
-    department: additionalData?.user?.department?.id ?? "",
-    position: additionalData?.user?.position?.id ?? "",
+    department: additionalData?.user?.department?.name ?? "",
+    position: additionalData?.user?.position?.name ?? "",
   };
 
   function checkDirty() {
@@ -71,6 +73,7 @@ function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
         },
       },
     });
+    console.log(formData);
     toast.add({
       title: "Success",
       description: "Profile information was updated.",
@@ -90,18 +93,10 @@ function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
           isCurrentProfile={isCurrentProfile}
         />
       </FlexWrapper>
-      <FlexWrapper className="w-full">
-        {PROFILE_SELECTS.map((select, i) => (
-          <MySelection
-            // biome-ignore lint/suspicious/noArrayIndexKey: array is not going to be changed
-            key={i}
-            // name={select}
-            placeholder={additionalData?.user[select]?.name ?? "Not specified"}
-            className="h-10 w-full max-w-140"
-            isDisabled={!isCurrentProfile}
-          />
-        ))}
-      </FlexWrapper>
+      <EditableSelects
+        additionalData={additionalData}
+        isCurrentProfile={isCurrentProfile}
+      />
       {isCurrentProfile && (
         <FlexWrapper className="justify-end mt-3 gap-2">
           {!additionalData?.user.is_verified && (
