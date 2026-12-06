@@ -15,8 +15,8 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { ROUTES } from "@/lib/routes";
-import { AUTH_ERROR_MESSAGES } from "../../errors";
 import { catchError } from "@/lib/utils";
+import { AUTH_ERROR_MESSAGES } from "../../errors";
 
 const VERIFY_EMAIL = gql`
   mutation verifyEmail($input: VerifyMailInput!) {

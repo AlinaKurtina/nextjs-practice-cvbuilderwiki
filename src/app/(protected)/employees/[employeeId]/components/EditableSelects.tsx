@@ -1,10 +1,10 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
+import { useState } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import MySelection from "@/components/common/Selection";
 import type { Distribution } from "@/types";
 import type { ProfileFormProps } from "./EditableFieldsForm";
-import { useState } from "react";
 
 const DEPARTMENTS: TypedDocumentNode = gql`
 query departments {
@@ -67,24 +67,30 @@ function EditableSelects({
   }
 
   return (
-    <FlexWrapper className="w-full">
+    <FlexWrapper className="w-full gap-2">
       <MySelection
-        placeholder={additionalData?.user.department?.name ?? "Department not assigned"}
-        className="h-10 w-full max-w-140"
+        placeholder={
+          additionalData?.user.department?.name ?? "Department not assigned"
+        }
+        className="w-full max-w-140"
         isDisabled={!isCurrentProfile}
         // name="department"
         selectionItems={dist.department}
         onValueChange={handleDepartmentSelection}
         value={newDepartment}
+        label="Department"
       />
       <MySelection
-        placeholder={additionalData?.user.position?.name ?? "Position not assigned"}
-        className="h-10 w-full max-w-140"
+        placeholder={
+          additionalData?.user.position?.name ?? "Position not assigned"
+        }
+        className="w-full max-w-140"
         isDisabled={!isCurrentProfile}
         // name="position"
         selectionItems={dist.position}
         onValueChange={handlePositionSelection}
         value={newPosition}
+        label="Position"
       />
     </FlexWrapper>
   );

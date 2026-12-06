@@ -6,6 +6,7 @@ import type {
   ResultOf,
   TypedDocumentNode,
 } from "@graphql-typed-document-node/core";
+import { useRouter } from "next/navigation";
 import { type SubmitEvent, useRef, useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
 import ErrorSpan from "@/components/common/ErrorSpan";
@@ -18,6 +19,7 @@ import PROFILE_ERRORS from "../errors";
 import type { PROFILE_QUERY, USER_DETAILS_QUERY } from "../profile/page";
 import EditableInputFields from "./EditableInputFields";
 import EditableSelects from "./EditableSelects";
+import { ROUTES } from "@/lib/routes";
 
 export interface ProfileFormProps {
   data: ResultOf<typeof PROFILE_QUERY> | undefined;
@@ -46,6 +48,7 @@ function EditableFieldsForm({
   const formRef = useRef<HTMLFormElement>(null);
   const { getNewItem } = useLocalStorage();
   const userId = getNewItem<UserData>("userData")?.id;
+  const router = useRouter();
 
   const initialValues = {
     first_name: data?.profile?.first_name ?? "",
@@ -82,6 +85,10 @@ function EditableFieldsForm({
     });
   }
 
+  function handleRedirect() {
+    return router.push(ROUTES.auth.verifyEmail);
+  }
+
   return (
     <form
       className="flex flex-col w-[50dvw]"
@@ -92,7 +99,7 @@ function EditableFieldsForm({
       {error && (
         <ErrorSpan errorMessage={catchError(error.message, PROFILE_ERRORS)} />
       )}
-      <FlexWrapper className="">
+      <FlexWrapper className="gap-2">
         <EditableInputFields
           profileData={data?.profile}
           isCurrentProfile={isCurrentProfile}
@@ -103,11 +110,12 @@ function EditableFieldsForm({
         isCurrentProfile={isCurrentProfile}
       />
       {isCurrentProfile && (
-        <FlexWrapper className="justify-end mt-3 gap-2">
+        <FlexWrapper className="justify-end mt-5 gap-2">
           {!additionalData?.user.is_verified && (
             <CommonButton
               type="button"
               className="bg-transparent border-(--main-gray-dark) text-(--main-gray-dark) hover:text-white"
+              handleClick={handleRedirect}
             >
               VERIFY EMAIL
             </CommonButton>

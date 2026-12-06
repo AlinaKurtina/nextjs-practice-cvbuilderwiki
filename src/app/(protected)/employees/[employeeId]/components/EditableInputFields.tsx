@@ -24,6 +24,7 @@ function EditableInputFields({ isCurrentProfile, profileData }: Props) {
         onChange={(e) => setFirstName(e.target.value)}
         minLength={2}
         required={true}
+        label="First Name"
       />
       <InputField
         type="text"
@@ -34,6 +35,7 @@ function EditableInputFields({ isCurrentProfile, profileData }: Props) {
         onChange={(e) => setLastName(e.target.value)}
         minLength={2}
         required={true}
+        label="Last Name"
       />
     </>
   );
