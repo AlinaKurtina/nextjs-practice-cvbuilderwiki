@@ -72,7 +72,7 @@ function EditableSelects({
         placeholder={additionalData?.user.department?.name ?? "Department not assigned"}
         className="h-10 w-full max-w-140"
         isDisabled={!isCurrentProfile}
-        name="department"
+        // name="department"
         selectionItems={dist.department}
         onValueChange={handleDepartmentSelection}
         value={newDepartment}
@@ -81,7 +81,7 @@ function EditableSelects({
         placeholder={additionalData?.user.position?.name ?? "Position not assigned"}
         className="h-10 w-full max-w-140"
         isDisabled={!isCurrentProfile}
-        name="position"
+        // name="position"
         selectionItems={dist.position}
         onValueChange={handlePositionSelection}
         value={newPosition}

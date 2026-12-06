@@ -25,7 +25,6 @@ query profile($input: ID!) {
 function Breadcrumbs() {
   const pathname = usePathname();
   const pathArr = pathname.split("/").filter(Boolean);
-  console.log(pathArr);
 
   const empIndex = pathArr.indexOf("employees");
   const employeeId = empIndex !== -1 ? pathArr[empIndex + 1] : undefined;
@@ -54,7 +53,7 @@ function Breadcrumbs() {
             <React.Fragment key={crumb}>
               <BreadcrumbItem>
                 <BreadcrumbLink
-                  className="text-black hover:text-(--main-red)"
+                  className={`${isEmployeeId ? "text-(--main-red)" : "}text-black"} hover:text-(--main-red)`}
                   href={href}
                 >
                   <FlexWrapper className="gap-1">

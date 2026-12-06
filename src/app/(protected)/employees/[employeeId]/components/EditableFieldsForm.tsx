@@ -8,10 +8,13 @@ import type {
 } from "@graphql-typed-document-node/core";
 import { type SubmitEvent, useRef, useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { toast } from "@/components/ui/toast";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
+import { catchError } from "@/lib/utils";
 import type { UserData } from "@/types";
+import PROFILE_ERRORS from "../errors";
 import type { PROFILE_QUERY, USER_DETAILS_QUERY } from "../profile/page";
 import EditableInputFields from "./EditableInputFields";
 import EditableSelects from "./EditableSelects";
@@ -38,7 +41,7 @@ function EditableFieldsForm({
   additionalData,
   isCurrentProfile,
 }: ProfileFormProps) {
-  const [updateProfile, { loading }] = useMutation(UPDATE_PROFILE_QUERY);
+  const [updateProfile, { loading, error }] = useMutation(UPDATE_PROFILE_QUERY);
   const [hasChanged, setHasChanged] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const { getNewItem } = useLocalStorage();
@@ -73,7 +76,6 @@ function EditableFieldsForm({
         },
       },
     });
-    console.log(formData);
     toast.add({
       title: "Success",
       description: "Profile information was updated.",
@@ -87,6 +89,9 @@ function EditableFieldsForm({
       onSubmit={handleUpdateProfile}
       onChange={checkDirty}
     >
+      {error && (
+        <ErrorSpan errorMessage={catchError(error.message, PROFILE_ERRORS)} />
+      )}
       <FlexWrapper className="">
         <EditableInputFields
           profileData={data?.profile}
