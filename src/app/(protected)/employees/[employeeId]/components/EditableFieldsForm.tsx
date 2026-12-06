@@ -13,13 +13,13 @@ import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { toast } from "@/components/ui/toast";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
+import { ROUTES } from "@/lib/routes";
 import { catchError } from "@/lib/utils";
 import type { UserData } from "@/types";
 import PROFILE_ERRORS from "../errors";
 import type { PROFILE_QUERY, USER_DETAILS_QUERY } from "../profile/page";
 import EditableInputFields from "./EditableInputFields";
 import EditableSelects from "./EditableSelects";
-import { ROUTES } from "@/lib/routes";
 
 export interface ProfileFormProps {
   data: ResultOf<typeof PROFILE_QUERY> | undefined;

@@ -41,7 +41,7 @@ function InputField({
           htmlFor={name}
           className={cn(
             "block text-xs mb-1 transition-opacity duration-150",
-            error ? "text-[#C62828]" : "text-[#666666]",
+            error ? "text-(--input-error)" : "text-(--input-label)",
             error || isDisabled || Boolean(value) || Boolean(defaultValue)
               ? "opacity-100"
               : "opacity-0 group-focus-within:opacity-100 group-has-[input:not(:placeholder-shown)]:opacity-100",
@@ -54,12 +54,12 @@ function InputField({
       <Input
         id={name}
         className={cn(
-          "w-full h-11 px-3 rounded-none bg-transparent text-sm text-[#1F1F1F]",
-          "border border-[#BDBDBD] shadow-none outline-none ring-0 focus-visible:ring-0",
-          "placeholder:text-[#BDBDBD]",
-          "hover:border-[#4F4F4F] focus:border-[#4F4F4F]",
-          "disabled:bg-[#BDBDBD] disabled:border-[#BDBDBD] disabled:text-[#A3A3A3] disabled:opacity-100 disabled:cursor-not-allowed",
-          "aria-invalid:border-[#C62828] aria-invalid:hover:border-[#C62828] aria-invalid:focus:border-[#C62828]",
+          "w-full h-12! px-3 rounded-none bg-transparent text-sm text-(--input-text)",
+          "border border-(--input-border) shadow-none outline-none ring-0 focus-visible:ring-0",
+          "placeholder:text-(--input-border)",
+          "hover:border-(--input-border-hover) focus:border-(--input-border-hover)",
+          "disabled:bg-(--input-border) disabled:border-(--input-border) disabled:text-(--input-disabled-text) disabled:opacity-100 disabled:cursor-not-allowed",
+          "aria-invalid:border-(--input-error) aria-invalid:hover:border-(--input-error) aria-invalid:focus:border-(--input-error)",
         )}
         placeholder={placeholder}
         type={type}
