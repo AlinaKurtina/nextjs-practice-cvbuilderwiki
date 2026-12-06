@@ -1,7 +1,59 @@
+"use client";
+
+import { gql, type TypedDocumentNode } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
+import Loader from "@/components/common/Loader";
+import type { SkillData } from "@/types";
+import SkillCategory from "./components/SkillCategory";
+
+const GET_USER_SKILLS: TypedDocumentNode = gql`
+query profile($input: ID!) {
+  profile(userId: $input) {
+    skills {
+      name
+      categoryId
+      mastery 
+    }
+  }
+}
+`;
+
 function SkillsPage() {
+  const { data, loading, error } = useQuery(GET_USER_SKILLS, {
+    variables: {
+      input: 1,
+    },
+  });
+
+  if (loading) return <Loader />;
+
+  const skills = data?.profile.skills ?? [];
+
+  const categories = Array.from(
+    new Set(skills.map((skill: SkillData) => skill.categoryId)),
+  );
+
+  const skillByCategoryArr = categories.reduce<Record<number, SkillData[]>>(
+    (arr, catId: number) => {
+      arr[catId] = skills.filter(
+        (skill: SkillData) => skill.categoryId === catId,
+      );
+      return arr;
+    },
+    {},
+  );
+
   return (
-    <></>
-  )
+    <>
+      {categories.map((catId) => (
+        <SkillCategory
+          key={catId}
+          skillCategory={String(catId)}
+          skillsArr={skillByCategoryArr[catId]}
+        />
+      ))}
+    </>
+  );
 }
 
 export default SkillsPage;

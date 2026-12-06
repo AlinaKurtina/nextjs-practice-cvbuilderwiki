@@ -43,11 +43,19 @@ interface EmployeeData {
   position: Position;
 }
 
+type Mastery = "Novice" | "Advanced" | "Competent" | "Proficient" | "Expert";
+
+interface SkillData {
+  name: string;
+  categoryId: number;
+  mastery: Mastery
+}
+
 type AuthRoute = "signIn" | "signUp";
 
 type ProfileRoute = keyof typeof ROUTES.profile;
 
-type Distribution = Record<string, string[]>
+type Distribution = Record<string, string[]>;
 
 export type {
   PropsWithPlaceholder,
@@ -57,5 +65,7 @@ export type {
   EmployeeData,
   ProfileRoute,
   Profile,
-  Distribution
+  Distribution,
+  Mastery,
+  SkillData
 };
