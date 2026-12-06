@@ -51,6 +51,13 @@ interface SkillData {
   mastery: Mastery
 }
 
+type Proficiency = "A1" | "A2" | "B1" | "B2" | "C1" | "C2" | "Native";
+
+interface LanguageData {
+  name: string;
+  proficiency: Proficiency
+}
+
 type AuthRoute = "signIn" | "signUp";
 
 type ProfileRoute = keyof typeof ROUTES.profile;
@@ -67,5 +74,7 @@ export type {
   Profile,
   Distribution,
   Mastery,
-  SkillData
+  SkillData,
+  Proficiency,
+  LanguageData
 };
