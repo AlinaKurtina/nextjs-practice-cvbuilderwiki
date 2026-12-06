@@ -5,10 +5,17 @@ import { cn } from "cn"
 
 function Progress({
   className,
+  trackClassName,
+  trackStyle,
+  indicatorStyle,
   children,
   value,
   ...props
-}: ProgressPrimitive.Root.Props) {
+}: ProgressPrimitive.Root.Props & {
+  trackClassName?: string;
+  trackStyle?: React.CSSProperties;
+  indicatorStyle?: React.CSSProperties;
+}) {
   return (
     <ProgressPrimitive.Root
       value={value}
@@ -17,12 +24,14 @@ function Progress({
       {...props}
     >
       {children}
-      <ProgressTrack>
-        <ProgressIndicator />
+      <ProgressTrack className={trackClassName} style={trackStyle}>
+        <ProgressIndicator style={indicatorStyle} />
       </ProgressTrack>
     </ProgressPrimitive.Root>
-  )
+  );
 }
+
+
 
 function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (

@@ -1,4 +1,4 @@
-import { gql, TypedDocumentNode } from "@apollo/client";
+import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import type { SkillData } from "@/types";

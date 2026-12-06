@@ -2,6 +2,7 @@
 
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
+import { useParams } from "next/navigation";
 import Loader from "@/components/common/Loader";
 import type { SkillData } from "@/types";
 import SkillCategory from "./components/SkillCategory";
@@ -19,9 +20,10 @@ query profile($input: ID!) {
 `;
 
 function SkillsPage() {
+  const params = useParams();
   const { data, loading, error } = useQuery(GET_USER_SKILLS, {
     variables: {
-      input: 1,
+      input: params.employeeId,
     },
   });
 
