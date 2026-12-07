@@ -4,6 +4,7 @@ import type { SubmitEvent } from "react";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { SkillData, UserData } from "@/types";
 import AddRemoveButtons from "../../components/AddRemoveButton";
+import { GET_USER_SKILLS } from "../page";
 
 export const GET_ALL_SKILLS: TypedDocumentNode = gql`
 query skills {
@@ -43,9 +44,18 @@ function AddProfileSkill() {
   const { data: skillData } = useQuery(GET_ALL_SKILLS);
   const { getNewItem } = useLocalStorage();
   const userId = getNewItem<UserData>("userData")?.id;
+  const { data: userSkills } = useQuery(GET_USER_SKILLS, {
+    variables: {
+      input: userId,
+    },
+    fetchPolicy: "cache-first",
+  });
   const [addProfileSkill, { loading, error }] = useMutation(ADD_PROFILE_SKILL);
-  const { data } = useQuery(GET_ALL_SKILLS);
-  const categoryBySkillArr = data?.skills.items.reduce((obj, skill) => {
+  const userSkillsArr = userSkills?.profile.skills.map((skill) => skill.name);
+  const availableSkills = skillData?.skills.items.filter(
+    (skill) => !userSkillsArr.includes(skill.name),
+  );
+  const categoryBySkillArr = availableSkills?.reduce((obj, skill) => {
     obj[skill.name] = skill.category.id;
     return obj;
   }, {});
@@ -78,7 +88,7 @@ function AddProfileSkill() {
       itemValue="Skill Mastery"
       dialogTitle="Add skill"
       selectionItems={
-        skillData?.skills?.items?.map((skill: SkillData) => skill.name) ?? []
+        availableSkills?.map((skill: SkillData) => skill.name) ?? []
       }
       selectionItemsValues={ALL_MASTERY_LEVELS}
       handleAdd={handleAddSkill}

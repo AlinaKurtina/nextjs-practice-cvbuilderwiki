@@ -11,7 +11,7 @@ import type { SkillData, UserData } from "@/types";
 import AddProfileSkill from "./components/AddProfileSkill";
 import SkillCategory from "./components/SkillCategory";
 
-const GET_USER_SKILLS: TypedDocumentNode = gql`
+export const GET_USER_SKILLS: TypedDocumentNode = gql`
 query profile($input: ID!) {
   profile(userId: $input) {
     skills {
