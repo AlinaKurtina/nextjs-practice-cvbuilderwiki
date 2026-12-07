@@ -1,57 +1,55 @@
-import { Button } from "@/components/ui/button"
+import type { JSX, PropsWithChildren, SubmitEvent } from "react";
+import CommonButton from "@/components/common/CommonButton";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { Field, FieldGroup } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+} from "@/components/ui/dialog";
+import { FieldGroup } from "@/components/ui/field";
 
-function MyDialog() {
+
+interface Props extends PropsWithChildren {
+  buttonTrigger: JSX.Element;
+  action: string;
+  dialogTitle: string;
+  handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
+}
+
+function MyDialog({ children, buttonTrigger, action, dialogTitle, handleSubmit }: Props) {
+
   return (
     <Dialog>
-      <form>
-        <DialogTrigger render={
-        <Button
-        variant="ghost"
-        className="text-(--main-gray-dark) p-5 flex gap-2 items-center cursor-pointer"
-        onClick={() => setOpenDialog(true)}
-      >
-        <Plus />
-        <span className="text-xs">ADD {itemCategory}</span>
-      </Button>} />
-        <DialogContent className="sm:max-w-sm">
+      <DialogTrigger render={buttonTrigger} />
+      <DialogContent className="sm:max-w-sm rounded-none border-none min-w-120">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <DialogHeader>
-            <DialogTitle>Edit profile</DialogTitle>
-            <DialogDescription>
-              Make changes to your profile here. Click save when you&apos;re
-              done.
-            </DialogDescription>
+            <DialogTitle>{dialogTitle}</DialogTitle>
           </DialogHeader>
-          <FieldGroup>
-            <Field>
-              <Label htmlFor="name-1">Name</Label>
-              <Input id="name-1" name="name" defaultValue="Pedro Duarte" />
-            </Field>
-            <Field>
-              <Label htmlFor="username-1">Username</Label>
-              <Input id="username-1" name="username" defaultValue="@peduarte" />
-            </Field>
-          </FieldGroup>
-          <DialogFooter>
-            <DialogClose render={<Button variant="outline">Cancel</Button>} />
-            <Button type="submit">Save changes</Button>
+          <FieldGroup>{children}</FieldGroup>
+          <DialogFooter className="gap-4 items-center mt-5">
+            <DialogClose
+              render={
+                <Button
+                  className="text-xs p-0 w-30 border-black rounded-full"
+                  variant="ghost"
+                >
+                  CANCEL
+                </Button>
+              }
+            />
+            <CommonButton className="w-30" type="submit">
+              {action}
+            </CommonButton>
           </DialogFooter>
-        </DialogContent>
-      </form>
+        </form>
+      </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 export default MyDialog;

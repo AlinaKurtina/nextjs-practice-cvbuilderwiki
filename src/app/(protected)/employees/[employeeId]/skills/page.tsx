@@ -6,8 +6,9 @@ import { useParams } from "next/navigation";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
-import type { SkillData } from "@/types";
-import AddRemoveButtons from "../components/AddRemoveButton";
+import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
+import type { SkillData, UserData } from "@/types";
+import AddProfileSkill from "./components/AddProfileSkill";
 import SkillCategory from "./components/SkillCategory";
 
 const GET_USER_SKILLS: TypedDocumentNode = gql`
@@ -29,6 +30,9 @@ function SkillsPage() {
       input: params.employeeId,
     },
   });
+  const { getNewItem } = useLocalStorage();
+  const currentId = getNewItem<UserData>("userData")?.id;
+  const isCurrentUser = currentId === params.employeeId;
 
   if (loading) return <Loader />;
 
@@ -58,7 +62,7 @@ function SkillsPage() {
           skillsArr={skillByCategoryArr[catId]}
         />
       ))}
-      <AddRemoveButtons />
+      {isCurrentUser && <AddProfileSkill />}
     </FlexWrapper>
   );
 }

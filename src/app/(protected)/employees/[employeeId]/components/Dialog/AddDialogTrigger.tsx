@@ -1,19 +1,24 @@
 import { Plus } from "lucide-react";
+import { type SubmitEvent, useState } from "react";
 import MySelection from "@/components/common/Selection";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { Field, FieldGroup } from "@/components/ui/field";
-import CommonButton from "@/components/common/CommonButton";
+import { Field } from "@/components/ui/field";
+import MyDialog from "./Dialog";
 
-function AddButton(props: React.ComponentProps<"button">) {
+interface ButtonProps extends React.ComponentProps<"button"> {
+  item: string;
+}
+
+export interface AddDialogProps {
+  selectionItems: string[];
+  selectionItemsValues: string[];
+  item: string;
+  itemValue: string;
+  dialogTitle: string;
+  handleAdd: (e: SubmitEvent<HTMLFormElement>) => void;
+}
+
+function AddButton({ item, ...props }: ButtonProps) {
   return (
     <Button
       type="button"
@@ -22,41 +27,54 @@ function AddButton(props: React.ComponentProps<"button">) {
       {...props}
     >
       <Plus />
-      <span className="text-xs">ADD SKILL</span>
+      <span className="text-xs">ADD {item.toUpperCase()}</span>
     </Button>
   );
 }
 
-function AddDialogTrigger() {
+function AddDialogTrigger({
+  dialogTitle,
+  selectionItems,
+  selectionItemsValues,
+  item,
+  itemValue,
+  handleAdd,
+}: AddDialogProps) {
+  const [itemState, setItemState] = useState<string | number | null>("");
+  const [itemValueState, setItemValueState] = useState<string | number | null>(
+    "",
+  );
+
   return (
-    <Dialog>
-      <form>
-        <DialogTrigger render={<AddButton />} />
-        <DialogContent className="sm:max-w-sm rounded-none border-none min-w-120">
-          <DialogHeader>
-            <DialogTitle>Add skill</DialogTitle>
-          </DialogHeader>
-          <FieldGroup>
-            <Field>
-              <MySelection className="h-10!" />
-            </Field>
-            <Field>
-              <MySelection className="h-10!" />
-            </Field>
-          </FieldGroup>
-          <DialogFooter className="gap-4 items-center">
-            <DialogClose
-              render={
-                <Button className="text-xs p-0 w-30 border-black rounded-full" variant="ghost">
-                  CANCEL
-                </Button>
-              }
-            />
-            <CommonButton className="w-30" type="submit">ADD</CommonButton>
-          </DialogFooter>
-        </DialogContent>
-      </form>
-    </Dialog>
+    <MyDialog
+      buttonTrigger={<AddButton item={item} />}
+      action="ADD"
+      dialogTitle={dialogTitle}
+      handleSubmit={handleAdd}
+    >
+      <Field>
+        <MySelection
+          value={itemState}
+          className="h-10!"
+          selectionItems={selectionItems}
+          placeholder={item}
+          onValueChange={(value: string | number | null) => setItemState(value)}
+          name={item.toLowerCase()}
+        />
+      </Field>
+      <Field>
+        <MySelection
+          value={itemValueState}
+          className="h-10!"
+          selectionItems={selectionItemsValues}
+          placeholder={itemValue}
+          onValueChange={(value: string | number | null) =>
+            setItemValueState(value)
+          }
+          name={itemValue.toLowerCase()}
+        />
+      </Field>
+    </MyDialog>
   );
 }
 
