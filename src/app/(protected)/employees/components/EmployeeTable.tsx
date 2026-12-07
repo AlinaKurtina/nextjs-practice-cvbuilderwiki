@@ -39,13 +39,14 @@ function EmployeeTable({
   sortBy,
   setCurrentPage,
   pages,
+  currentPage
 }: Props) {
   if (error) return <div>Error</div>;
 
   // if (loading) return <Loader />
 
   return (
-    <FlexWrapper className="flex-col w-full max-h-[83dvh]">
+    <FlexWrapper className="flex-col max-h-[83dvh]">
       <Table className="text-black text-[13px]">
         <TableHeader className="sticky top-0 bg-muted z-2 font-extrabold">
           <TableRow className=" border-(--main-gray)">
@@ -87,7 +88,7 @@ function EmployeeTable({
           )}
         </TableBody>
       </Table>
-      <MyPagination setCurrentPage={setCurrentPage} pages={pages} />
+      <MyPagination currentPage={currentPage} setCurrentPage={setCurrentPage} pages={pages} />
     </FlexWrapper>
   );
 }

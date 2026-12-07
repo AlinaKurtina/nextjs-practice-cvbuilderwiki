@@ -92,6 +92,7 @@ function EmployeesPage() {
         orderValue={sortOrder}
         sortBy={sortBy}
         pages={data?.users.total_pages}
+        currentPage={currentPage}
         setCurrentPage={setCurrentPage}
       />
     </FlexWrapper>

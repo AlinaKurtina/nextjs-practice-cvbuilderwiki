@@ -13,9 +13,10 @@ import {
 export interface PaginationProps {
   pages: number | undefined;
   setCurrentPage: Dispatch<SetStateAction<number>>;
+  currentPage: number;
 }
 
-function MyPagination({ pages, setCurrentPage }: PaginationProps) {
+function MyPagination({ pages, setCurrentPage, currentPage }: PaginationProps) {
   const pagesArr: number[] = pages
     ? Array.from({ length: pages }).map((_, i) => i + 1)
     : [];
@@ -50,7 +51,14 @@ function MyPagination({ pages, setCurrentPage }: PaginationProps) {
             }
           />
         </PaginationContent>
-        {pages && <MySelection selectionItems={pagesArr} placeholder="1" />}
+        {pages && (
+          <MySelection
+            value={currentPage}
+            onValueChange={(value) => setCurrentPage(value)}
+            selectionItems={pagesArr}
+            className="h-9! w-16"
+          />
+        )}
       </Pagination>
     </Card>
   );

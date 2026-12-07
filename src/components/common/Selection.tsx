@@ -18,10 +18,10 @@ interface Props extends PropsWithPlaceholder {
   isDisabled?: boolean;
   name?: string;
   onValueChange: (
-    value: string | null,
+    value: string | null | number,
     eventDetails: SelectRootChangeEventDetails,
   ) => void;
-  value?: string | null;
+  value?: string | null | number;
 }
 
 function MySelection({
@@ -69,7 +69,6 @@ function MySelection({
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
-
         <SelectContent
           sideOffset={0}
           className={cn(
