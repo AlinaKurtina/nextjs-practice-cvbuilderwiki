@@ -3,6 +3,8 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
+import ErrorSpan from "@/components/common/ErrorSpan";
+import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
 import type { SkillData } from "@/types";
 import SkillCategory from "./components/SkillCategory";
@@ -46,7 +48,8 @@ function SkillsPage() {
   );
 
   return (
-    <>
+    <FlexWrapper className="flex-col overflow-y-scroll max-h-[80dvh]">
+      {error && <ErrorSpan errorMessage="Failed to fetch languages." />}
       {categories.map((catId) => (
         <SkillCategory
           key={catId}
@@ -54,7 +57,7 @@ function SkillsPage() {
           skillsArr={skillByCategoryArr[catId]}
         />
       ))}
-    </>
+    </FlexWrapper> 
   );
 }
 

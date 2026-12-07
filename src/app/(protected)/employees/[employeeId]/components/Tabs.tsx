@@ -2,7 +2,7 @@
 "use client";
 
 import { useQuery } from "@apollo/client/react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
@@ -19,7 +19,12 @@ const PROFILE_TABS = [
 function MyTabs() {
   const router = useRouter();
   const params = useParams();
-  const [activeTab, setActiveTab] = useState<ProfileRoute>("profile");
+  const pathname = usePathname();
+  const pathArr = pathname.split("/");
+  const currentTab = pathArr[pathArr.length - 1];
+  const [activeTab, setActiveTab] = useState<ProfileRoute>(
+    (currentTab as ProfileRoute) ?? "profile",
+  );
   const [mounted, setMounted] = useState(false);
 
   const { data } = useQuery(PROFILE_QUERY, {
@@ -32,7 +37,6 @@ function MyTabs() {
     setMounted(true);
   }, []);
 
-  // Only read localStorage after mount so server and client match on initial render
   const userId = mounted ? getNewItem<UserData>("userData")?.id : undefined;
   const isCurrentProfile = Boolean(userId && userId === data?.profile.id);
 

@@ -1,5 +1,5 @@
 import FlexWrapper from "@/components/common/FlexWrapper";
-import type { LanguageData } from "@/types";
+import type { LanguageData, Mastery } from "@/types";
 import ProgressBar from "../../skills/components/ProgressBar";
 
 interface Props {
@@ -26,7 +26,7 @@ function LanguageCategory({ langArr, langCategory }: Props) {
           <ProgressBar
             key={lang.name}
             name={lang.name}
-            mastery={PROFICIENCY_TO_MASTERY[lang.proficiency]}
+            mastery={PROFICIENCY_TO_MASTERY[lang.proficiency] as Mastery}
           />
         ))}
       </FlexWrapper>

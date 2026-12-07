@@ -28,7 +28,7 @@ function SkillCategory({ skillCategory, skillsArr }: Props) {
   }, {});
 
   return (
-    <FlexWrapper className="p-10 flex-col">
+    <FlexWrapper className="p-10 flex-col flex-1 h-50 w-fit">
       <span>
         {loading ? "Getting the category..." : categoriesById[skillCategory]}
       </span>

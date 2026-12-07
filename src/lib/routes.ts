@@ -13,9 +13,9 @@ export const ROUTES = {
     cvs: "/cvs",
   },
   profile: {
-    profile: "/employees/[employeeId]",
-    skills: "/skills",
-    languages: "/languages",
+    profile: "employees",
+    skills: "skills",
+    languages: "languages",
   },
 } as const;
 

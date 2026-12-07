@@ -1,7 +1,7 @@
-function LanguagesPage() {
+function CVPage() {
   return (
     <></>
   )
 }
 
-export default LanguagesPage;
+export default CVPage;

@@ -4,6 +4,7 @@ import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import AvatarWithFallback from "@/components/common/AvatarWithFallback";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
 import { Toaster } from "@/components/ui/toast";
@@ -11,7 +12,6 @@ import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { UserData } from "@/types";
 import AvatarUploadForm from "../components/AvatarUploadForm";
 import EditableFieldsForm from "../components/EditableFieldsForm";
-
 
 export const PROFILE_QUERY: TypedDocumentNode = gql`
 query profile($input: ID!) {
@@ -62,10 +62,6 @@ function EmployeeProfilePage() {
 
   if (loading) return <Loader />;
 
-  if (error) {
-    console.log(error);
-  }
-
   return (
     <FlexWrapper className="items-center justify-center flex-col mt-5 gap-5">
       <FlexWrapper className="gap-10">
@@ -91,6 +87,9 @@ function EmployeeProfilePage() {
         additionalData={additionalData}
         isCurrentProfile={isCurrentProfile}
       />
+      {error && (
+        <ErrorSpan errorMessage="Failed to fetch profile information." />
+      )}
       <Toaster />
     </FlexWrapper>
   );
