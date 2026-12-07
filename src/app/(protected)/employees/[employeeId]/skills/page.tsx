@@ -7,6 +7,7 @@ import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
 import type { SkillData } from "@/types";
+import AddRemoveButtons from "../components/AddRemoveButton";
 import SkillCategory from "./components/SkillCategory";
 
 const GET_USER_SKILLS: TypedDocumentNode = gql`
@@ -57,7 +58,8 @@ function SkillsPage() {
           skillsArr={skillByCategoryArr[catId]}
         />
       ))}
-    </FlexWrapper> 
+      <AddRemoveButtons />
+    </FlexWrapper>
   );
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { gql } from "@apollo/client";
+import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -15,7 +15,7 @@ import { catchError } from "@/lib/utils";
 import InputField from "../../../../components/common/InputField";
 import { AUTH_ERROR_MESSAGES } from "../../errors";
 
-const LOGIN = gql`
+const LOGIN: TypedDocumentNode = gql`
 mutation login($input: AuthInput!) {
   login(auth: $input) {
     user {
@@ -46,7 +46,7 @@ function SignIn() {
           },
         },
       });
-      const userData = await data.login;
+      const userData = await data?.login;
       setNewItem("userData", {
         id: userData.user.id,
         access_token: userData.access_token,
