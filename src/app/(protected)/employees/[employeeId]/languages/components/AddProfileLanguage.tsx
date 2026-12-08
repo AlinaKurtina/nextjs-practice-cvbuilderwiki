@@ -2,7 +2,7 @@ import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation, useQuery } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
 import { extractByKey, getCurrentUserId } from "@/lib/utils";
-import AddRemoveButtons from "../../components/AddRemoveButton";
+import AddDialogTrigger from "../../components/Dialog/AddDialogTrigger";
 import { GET_USER_LANGUAGES } from "../page";
 
 const ADD_PROFILE_LANGUAGE: TypedDocumentNode = gql`
@@ -36,14 +36,19 @@ function AddProfileLanguage() {
   const [addProfileLanguage, { loading, error }] =
     useMutation(ADD_PROFILE_LANGUAGE);
   const { currentUserId } = getCurrentUserId();
-  const {data: userLanguages} = useQuery(GET_USER_LANGUAGES, {
+  const { data: userLanguages } = useQuery(GET_USER_LANGUAGES, {
     variables: {
       input: currentUserId,
-    }
-  })
+    },
+  });
   const languageData = extractByKey(langData?.languages.items, "name");
-  const userLanguageData = extractByKey(userLanguages?.profile.languages, "name");
-  const availableLanguages = languageData?.filter(lang => !userLanguageData?.includes(lang));
+  const userLanguageData = extractByKey(
+    userLanguages?.profile.languages,
+    "name",
+  );
+  const availableLanguages = languageData?.filter(
+    (lang) => !userLanguageData?.includes(lang),
+  );
 
   function handleAddLanguage(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -60,7 +65,7 @@ function AddProfileLanguage() {
   }
 
   return (
-    <AddRemoveButtons
+    <AddDialogTrigger
       dialogTitle="Add language"
       item="Languages"
       itemValue="Proficiency"

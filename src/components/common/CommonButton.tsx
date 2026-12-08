@@ -15,8 +15,8 @@ function CommonButton({
   handleClick,
   disabled,
   className,
-  props,
   type,
+  ...props
 }: Props) {
   return (
     <Button

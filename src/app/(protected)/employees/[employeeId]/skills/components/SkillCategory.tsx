@@ -3,6 +3,8 @@ import { useQuery } from "@apollo/client/react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import type { SkillData } from "@/types";
 import ProgressBar from "./ProgressBar";
+import { useSkillsStore } from "../stores";
+import SelectableWrapper from "../../components/Dialog/SelectableWrapper";
 
 interface Props {
   skillCategory: string;
@@ -21,11 +23,15 @@ query skillCategories {
 
 function SkillCategory({ skillCategory, skillsArr }: Props) {
   const { data, loading } = useQuery(GET_CATEGORIES);
+  const { toggleItem, areSelectable, selectedItems } = useSkillsStore();
 
-  const categoriesById = data?.skillCategories.reduce((arr, cat) => {
-    arr[cat.id] = cat.name;
-    return arr;
-  }, {});
+  const categoriesById = data?.skillCategories.reduce(
+    (obj: Record<string, string>, cat: Record<string, string>) => {
+      obj[cat.id] = cat.name;
+      return obj;
+    },
+    {},
+  );
 
   return (
     <FlexWrapper className="p-10 flex-col flex-1 h-50 w-fit">
@@ -34,11 +40,13 @@ function SkillCategory({ skillCategory, skillsArr }: Props) {
       </span>
       <FlexWrapper className="gap-10">
         {skillsArr.map((skill) => (
-          <ProgressBar
+          <SelectableWrapper
             key={skill.name}
-            name={skill.name}
-            mastery={skill.mastery}
-          />
+            isSelected={selectedItems.includes(skill.name)}
+            handleSelect={() => toggleItem(skill.name)}
+          >
+            <ProgressBar name={skill.name} mastery={skill.mastery} />
+          </SelectableWrapper>
         ))}
       </FlexWrapper>
     </FlexWrapper>

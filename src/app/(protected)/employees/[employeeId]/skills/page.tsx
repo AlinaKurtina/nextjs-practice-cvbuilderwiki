@@ -10,6 +10,7 @@ import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { SkillData, UserData } from "@/types";
 import AddProfileSkill from "./components/AddProfileSkill";
 import SkillCategory from "./components/SkillCategory";
+import RemoveProfileSkill from "./components/RemoveProfileSkill";
 
 export const GET_USER_SKILLS: TypedDocumentNode = gql`
 query profile($input: ID!) {
@@ -43,11 +44,11 @@ function SkillsPage() {
   );
 
   const skillByCategoryArr = categories.reduce<Record<number, SkillData[]>>(
-    (arr, catId: number) => {
-      arr[catId] = skills.filter(
+    (obj: Record<number, SkillData[]>, catId: number) => {
+      obj[catId] = skills.filter(
         (skill: SkillData) => skill.categoryId === catId,
       );
-      return arr;
+      return obj;
     },
     {},
   );
@@ -62,7 +63,12 @@ function SkillsPage() {
           skillsArr={skillByCategoryArr[catId]}
         />
       ))}
-      {isCurrentUser && <AddProfileSkill />}
+      {isCurrentUser && (
+        <FlexWrapper className="justify-end mr-70">
+          <AddProfileSkill />
+          <RemoveProfileSkill />
+        </FlexWrapper>
+      )}
     </FlexWrapper>
   );
 }

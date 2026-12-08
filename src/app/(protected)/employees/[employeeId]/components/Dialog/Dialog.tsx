@@ -13,14 +13,14 @@ import {
 import { FieldGroup } from "@/components/ui/field";
 
 
-interface Props extends PropsWithChildren {
+export interface DialogProps extends PropsWithChildren {
   buttonTrigger: JSX.Element;
   action: string;
   dialogTitle: string;
   handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
 }
 
-function MyDialog({ children, buttonTrigger, action, dialogTitle, handleSubmit }: Props) {
+function MyDialog({ children, buttonTrigger, action, dialogTitle, handleSubmit }: DialogProps) {
 
   return (
     <Dialog>

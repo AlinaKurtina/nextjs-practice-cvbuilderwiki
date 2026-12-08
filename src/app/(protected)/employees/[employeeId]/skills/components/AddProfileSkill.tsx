@@ -3,7 +3,7 @@ import { useMutation, useQuery } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { SkillData, UserData } from "@/types";
-import AddRemoveButtons from "../../components/AddRemoveButton";
+import AddDialogTrigger from "../../components/Dialog/AddDialogTrigger";
 import { GET_USER_SKILLS } from "../page";
 
 export const GET_ALL_SKILLS: TypedDocumentNode = gql`
@@ -51,14 +51,19 @@ function AddProfileSkill() {
     fetchPolicy: "cache-first",
   });
   const [addProfileSkill, { loading, error }] = useMutation(ADD_PROFILE_SKILL);
-  const userSkillsArr = userSkills?.profile.skills.map((skill) => skill.name);
-  const availableSkills = skillData?.skills.items.filter(
-    (skill) => !userSkillsArr.includes(skill.name),
+  const userSkillsArr = userSkills?.profile.skills.map(
+    (skill: SkillData) => skill.name,
   );
-  const categoryBySkillArr = availableSkills?.reduce((obj, skill) => {
-    obj[skill.name] = skill.category.id;
-    return obj;
-  }, {});
+  const availableSkills = skillData?.skills.items.filter(
+    (skill: SkillData) => !userSkillsArr.includes(skill.name),
+  );
+  const categoryBySkillArr = availableSkills?.reduce(
+    (obj: Record<string, string | undefined>, skill: SkillData) => {
+      obj[skill.name] = skill?.category?.id;
+      return obj;
+    },
+    {},
+  );
 
   function handleAddSkill(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -76,7 +81,7 @@ function AddProfileSkill() {
   }
 
   return (
-    <AddRemoveButtons
+    <AddDialogTrigger
       item="Skills"
       itemValue="Skill Mastery"
       dialogTitle="Add skill"

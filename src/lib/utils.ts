@@ -35,7 +35,8 @@ function getCurrentUserId(userId?: number) {
   return { currentUserId, isCurrentUser };
 }
 
-function extractByKey<T>(arr: T[], key: string) {
+// biome-ignore lint/suspicious/noExplicitAny: it could literally be ANYthing
+function extractByKey(arr: any[], key: string) {
   if (arr === undefined || arr.length === 0) return;
   return arr.map((item) => item[key]);
 }
