@@ -2,12 +2,15 @@
 
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
-import { Loader } from "lucide-react";
 import { useParams } from "next/navigation";
 import ErrorSpan from "@/components/common/ErrorSpan";
+import Loader from "@/components/common/Loader";
+import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
+import type { UserData } from "@/types";
+import AddProfileLanguage from "./components/AddProfileLanguage";
 import LanguageCategory from "./components/LanguageCategory";
 
-const GET_USER_LANGUAGES: TypedDocumentNode = gql`
+export const GET_USER_LANGUAGES: TypedDocumentNode = gql`
 query profile($input: ID!) {
   profile(userId: $input) {
     languages {
@@ -19,12 +22,15 @@ query profile($input: ID!) {
 `;
 
 function LanguagesPage() {
+  const { getNewItem } = useLocalStorage();
+  const currentId = getNewItem<UserData>("userData")?.id;
   const params = useParams();
   const { data, loading, error } = useQuery(GET_USER_LANGUAGES, {
     variables: {
       input: params.employeeId,
     },
   });
+  const isCurrentUser = currentId === params.employeeId;
   if (loading) return <Loader />;
   return (
     <>
@@ -33,6 +39,7 @@ function LanguagesPage() {
         langArr={data?.profile.languages}
         langCategory="Current Category"
       />
+      {isCurrentUser && <AddProfileLanguage />}
     </>
   );
 }

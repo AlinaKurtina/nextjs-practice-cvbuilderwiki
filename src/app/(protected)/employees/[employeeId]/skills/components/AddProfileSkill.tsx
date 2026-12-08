@@ -63,13 +63,6 @@ function AddProfileSkill() {
   function handleAddSkill(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    const input = {
-      userId: userId,
-      name: formData.get("skills"),
-      categoryId: categoryBySkillArr[formData.get("skills") as string],
-      mastery: formData.get("skill mastery"),
-    };
-    console.log(input);
     addProfileSkill({
       variables: {
         input: {

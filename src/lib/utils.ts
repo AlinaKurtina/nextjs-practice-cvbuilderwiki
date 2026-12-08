@@ -24,7 +24,27 @@ async function fileToBase64(file: File): Promise<string> {
     reader.readAsDataURL(file);
     reader.onload = () => resolve(reader.result as string);
     reader.onerror = reject;
-  })
+  });
 }
 
-export { catchError, logout, parseColumn, fileToBase64 };
+function getCurrentUserId(userId?: number) {
+  const currentUserId: number = Number(
+    JSON.parse(localStorage.getItem("userData") ?? "")?.id,
+  );
+  const isCurrentUser = currentUserId === userId;
+  return { currentUserId, isCurrentUser };
+}
+
+function extractByKey<T>(arr: T[], key: string) {
+  if (arr === undefined || arr.length === 0) return;
+  return arr.map((item) => item[key]);
+}
+
+export {
+  catchError,
+  logout,
+  parseColumn,
+  fileToBase64,
+  getCurrentUserId,
+  extractByKey,
+};
