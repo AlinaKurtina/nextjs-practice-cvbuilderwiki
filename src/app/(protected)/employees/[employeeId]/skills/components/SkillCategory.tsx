@@ -2,9 +2,9 @@ import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import type { SkillData } from "@/types";
-import ProgressBar from "./ProgressBar";
-import { useSkillsStore } from "../stores";
 import SelectableWrapper from "../../components/Dialog/SelectableWrapper";
+import { useSkillsStore } from "../stores";
+import ProgressBar from "./ProgressBar";
 
 interface Props {
   skillCategory: string;
@@ -44,6 +44,7 @@ function SkillCategory({ skillCategory, skillsArr }: Props) {
             key={skill.name}
             isSelected={selectedItems.includes(skill.name)}
             handleSelect={() => toggleItem(skill.name)}
+            areSelectable={areSelectable}
           >
             <ProgressBar name={skill.name} mastery={skill.mastery} />
           </SelectableWrapper>

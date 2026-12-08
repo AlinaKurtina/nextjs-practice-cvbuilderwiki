@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/dialog";
 import { FieldGroup } from "@/components/ui/field";
 
-
 export interface DialogProps extends PropsWithChildren {
   buttonTrigger: JSX.Element;
   action: string;
@@ -20,8 +19,13 @@ export interface DialogProps extends PropsWithChildren {
   handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
 }
 
-function MyDialog({ children, buttonTrigger, action, dialogTitle, handleSubmit }: DialogProps) {
-
+function MyDialog({
+  children,
+  buttonTrigger,
+  action,
+  dialogTitle,
+  handleSubmit,
+}: DialogProps) {
   return (
     <Dialog>
       <DialogTrigger render={buttonTrigger} />

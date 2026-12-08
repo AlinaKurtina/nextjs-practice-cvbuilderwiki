@@ -50,6 +50,7 @@ function RemoveProfileSkill() {
       areSelectable={areSelectable}
       setSelectable={setSelectable}
       handleSubmit={handleRemove}
+      isDisabled={skillCount === 0}
     />
   );
 }

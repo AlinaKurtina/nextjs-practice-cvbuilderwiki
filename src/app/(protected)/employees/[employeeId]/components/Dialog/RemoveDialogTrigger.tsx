@@ -11,7 +11,7 @@ function RemoveDialogTrigger({
   handleSubmit,
   itemsCount,
   item,
-  action
+  action,
 }: Props) {
   return (
     <MyDialog

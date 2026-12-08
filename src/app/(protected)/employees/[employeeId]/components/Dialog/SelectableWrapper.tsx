@@ -5,16 +5,22 @@ import FlexWrapper from "@/components/common/FlexWrapper";
 interface Props extends PropsWithChildren {
   isSelected: boolean;
   handleSelect: () => void;
+  areSelectable: boolean;
 }
 
-function SelectableWrapper({ children, isSelected, handleSelect }: Props) {
+function SelectableWrapper({
+  children,
+  isSelected,
+  handleSelect,
+  areSelectable,
+}: Props) {
   return (
     <FlexWrapper
       className={cn(
         "cursor-pointer rounded-full",
         isSelected ? "bg-(--main-red)/20" : "bg-transparent",
       )}
-      onClick={handleSelect}
+      onClick={areSelectable ? handleSelect : undefined}
     >
       {children}
     </FlexWrapper>

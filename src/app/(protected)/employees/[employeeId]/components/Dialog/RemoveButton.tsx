@@ -15,12 +15,25 @@ export interface RemoveButtonProps extends DialogProps, Props {
 interface Props extends React.ComponentProps<"button"> {
   setSelectable: Dispatch<SetStateAction<boolean>>;
   count: number;
+  isDisabled: boolean;
 }
 
-function RemoveTrigger({ count, setSelectable, ...props }: Props) {
+function RemoveTrigger({ count, setSelectable, isDisabled, ...props }: Props) {
   return (
-    <CommonButton {...props}>
-      REMOVE <span>{count === 0 ? "" : count}</span>
+    <CommonButton
+      className="flex"
+      handleClick={() => {
+        setSelectable(false);
+      }}
+      {...props}
+      disabled={isDisabled}
+    >
+      <span>REMOVE</span>
+      {count !== 0 && (
+        <span className="bg-white rounded-full px-1 text-(--main-red)">
+          {count}
+        </span>
+      )}
     </CommonButton>
   );
 }
@@ -33,13 +46,18 @@ function RemoveButton({
   areSelectable,
   count,
   setSelectable,
+  isDisabled,
 }: RemoveButtonProps) {
   if (areSelectable) {
     return (
       <RemoveDialogTrigger
         itemsCount={count}
         buttonTrigger={
-          <RemoveTrigger setSelectable={setSelectable} count={count} />
+          <RemoveTrigger
+            setSelectable={setSelectable}
+            count={count}
+            isDisabled={isDisabled}
+          />
         }
         item={item.toLowerCase()}
         dialogTitle={dialogTitle}

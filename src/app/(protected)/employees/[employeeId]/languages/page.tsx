@@ -9,6 +9,8 @@ import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { UserData } from "@/types";
 import AddProfileLanguage from "./components/AddProfileLanguage";
 import LanguageCategory from "./components/LanguageCategory";
+import FlexWrapper from "@/components/common/FlexWrapper";
+import RemoveProfileLanguage from "./components/RemoveProfileLanguage";
 
 export const GET_USER_LANGUAGES: TypedDocumentNode = gql`
 query profile($input: ID!) {
@@ -39,7 +41,12 @@ function LanguagesPage() {
         langArr={data?.profile.languages}
         langCategory="Current Category"
       />
-      {isCurrentUser && <AddProfileLanguage />}
+      {isCurrentUser && (
+        <FlexWrapper className="justify-end mr-70">
+          <AddProfileLanguage />
+          <RemoveProfileLanguage />
+        </FlexWrapper>
+      )}
     </>
   );
 }
