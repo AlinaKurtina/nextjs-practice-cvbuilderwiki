@@ -7,6 +7,8 @@ import useSkillData, {
   ALL_MASTERY_LEVELS,
 } from "../hooks/useSkillData";
 import { GET_USER_SKILLS } from "../page";
+import Loader from "@/components/common/Loader";
+import ErrorSpan from "@/components/common/ErrorSpan";
 
 const ADD_PROFILE_SKILL: TypedDocumentNode = gql`
 mutation addProfileSkill($input: AddProfileSkillInput!) {
@@ -40,7 +42,11 @@ function AddProfileSkill() {
     });
   }
 
+  if (loading) return <Loader />
+
   return (
+    <>
+    {error && <ErrorSpan errorMessage={error.message} />}
     <AddDialogTrigger
       item="Skills"
       itemValue="Skill Mastery"
@@ -52,6 +58,7 @@ function AddProfileSkill() {
       handleAdd={handleAddSkill}
       action="ADD"
     />
+    </>
   );
 }
 

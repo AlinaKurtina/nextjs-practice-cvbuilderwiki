@@ -1,6 +1,8 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
+import ErrorSpan from "@/components/common/ErrorSpan";
+import Loader from "@/components/common/Loader";
 import AddDialogTrigger from "../../components/Dialog/AddDialogTrigger";
 import type { DialogProps } from "../../components/Dialog/Dialog";
 import useSkillData, { ALL_MASTERY_LEVELS } from "../hooks/useSkillData";
@@ -45,20 +47,25 @@ function UpdateProfileSkill({ skillName, open, setOpen }: Props) {
     }
   }
 
+  if (loading) return <Loader />;
+
   return (
-    <AddDialogTrigger
-      selectionItemsValues={ALL_MASTERY_LEVELS}
-      dialogTitle="Update skill"
-      item={skillName}
-      isDisabled={true}
-      itemValue="Skill Mastery"
-      selectionItems={[]}
-      handleAdd={handleUpdate}
-      action="UPDATE"
-      setOpen={setOpen}
-      open={open}
-      isForUpdate={true}
-    />
+    <>
+      {error && <ErrorSpan errorMessage={error.message} />}
+      <AddDialogTrigger
+        selectionItemsValues={ALL_MASTERY_LEVELS}
+        dialogTitle="Update skill"
+        item={skillName}
+        isDisabled={true}
+        itemValue="Skill Mastery"
+        selectionItems={[]}
+        handleAdd={handleUpdate}
+        action="UPDATE"
+        setOpen={setOpen}
+        open={open}
+        isForUpdate={true}
+      />
+    </>
   );
 }
 

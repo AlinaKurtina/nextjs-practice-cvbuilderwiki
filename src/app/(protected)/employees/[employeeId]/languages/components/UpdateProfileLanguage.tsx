@@ -1,13 +1,14 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
+import type { SubmitEvent } from "react";
+import ErrorSpan from "@/components/common/ErrorSpan";
+import Loader from "@/components/common/Loader";
 import AddDialogTrigger from "../../components/Dialog/AddDialogTrigger";
 import type { DialogProps } from "../../components/Dialog/Dialog";
 import useLanguagesData, {
   ALL_PROFICIENCY_LEVELS,
 } from "../hooks/useLanguagesData";
 import { GET_USER_LANGUAGES } from "../page";
-import { SubmitEvent } from "react";
-import { input } from "@testing-library/user-event/dist/cjs/event/input.js";
 
 const UPDATE_PROFILE_LANGUAGE: TypedDocumentNode = gql`
 mutation updateProfileLanguage($input: UpdateProfileLanguageInput!) {
@@ -17,15 +18,18 @@ mutation updateProfileLanguage($input: UpdateProfileLanguageInput!) {
 }
 `;
 
-interface Props extends DialogProps {
+interface Props extends Partial<DialogProps> {
   langName: string;
 }
 
 function UpdateProfileLanguage({ langName, open, setOpen }: Props) {
   const { currentUserId } = useLanguagesData();
-  const [updateProfileLanguage] = useMutation(UPDATE_PROFILE_LANGUAGE, {
-    refetchQueries: [GET_USER_LANGUAGES],
-  });
+  const [updateProfileLanguage, { loading, error }] = useMutation(
+    UPDATE_PROFILE_LANGUAGE,
+    {
+      refetchQueries: [GET_USER_LANGUAGES],
+    },
+  );
 
   function handleUpdate(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -45,20 +49,25 @@ function UpdateProfileLanguage({ langName, open, setOpen }: Props) {
     }
   }
 
+  if (loading) return <Loader />;
+
   return (
-    <AddDialogTrigger
-      selectionItemsValues={ALL_PROFICIENCY_LEVELS}
-      dialogTitle="Update languages"
-      item={langName}
-      isDisabled={true}
-      itemValue="Language Proficiency"
-      selectionItems={[]}
-      action="UPDATE"
-      setOpen={setOpen}
-      open={open}
-      isForUpdate={true}
-      handleAdd={handleUpdate}
-    />
+    <>
+      {error && <ErrorSpan errorMessage={error.message} />}
+      <AddDialogTrigger
+        selectionItemsValues={ALL_PROFICIENCY_LEVELS}
+        dialogTitle="Update languages"
+        item={langName}
+        isDisabled={true}
+        itemValue="Language Proficiency"
+        selectionItems={[]}
+        action="UPDATE"
+        setOpen={setOpen}
+        open={open}
+        isForUpdate={true}
+        handleAdd={handleUpdate}
+      />
+    </>
   );
 }
 

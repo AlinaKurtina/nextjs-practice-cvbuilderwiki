@@ -1,9 +1,12 @@
 import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
+import Loader from "@/components/common/Loader";
 import { getCurrentUserId } from "@/lib/utils";
 import RemoveButton from "../../components/Dialog/RemoveButton";
 import useLanguagesStore from "../stores";
+import { GET_USER_LANGUAGES } from "../page";
+import ErrorSpan from "@/components/common/ErrorSpan";
 
 const DELETE_PROFILE_LANGUAGE = gql`
 mutation deleteProfileLanguage($input: DeleteProfileLanguageInput!) {
@@ -16,7 +19,9 @@ mutation deleteProfileLanguage($input: DeleteProfileLanguageInput!) {
 function RemoveProfileLanguage() {
   const { currentUserId } = getCurrentUserId();
   const [deleteProfileLanguage, { loading, error }] = useMutation(
-    DELETE_PROFILE_LANGUAGE,
+    DELETE_PROFILE_LANGUAGE, {
+      refetchQueries: [GET_USER_LANGUAGES],
+    }
   );
   const { areSelectable, selectedItems, setSelectable, clearSelection } =
     useLanguagesStore();
@@ -40,7 +45,11 @@ function RemoveProfileLanguage() {
     }
   }
 
+  if (loading) return <Loader />;
+
   return (
+    <>
+    {error && <ErrorSpan errorMessage={error.message} />}
     <RemoveButton
       handleSubmit={handleRemove}
       item="Languages"
@@ -49,6 +58,7 @@ function RemoveProfileLanguage() {
       isDisabled={languagesCount === 0}
       count={languagesCount}
     />
+    </>
   );
 }
 

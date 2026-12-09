@@ -4,6 +4,9 @@ import type { SubmitEvent } from "react";
 import { getCurrentUserId } from "@/lib/utils";
 import RemoveButton from "../../components/Dialog/RemoveButton";
 import { useSkillsStore } from "../stores";
+import Loader from "@/components/common/Loader";
+import ErrorSpan from "@/components/common/ErrorSpan";
+import { GET_USER_SKILLS } from "../page";
 
 const DELETE_PROFILE_SKILL = gql`
 mutation deleteProfileSkill($input: DeleteProfileSkillInput!) {
@@ -23,7 +26,9 @@ function RemoveProfileSkill() {
   const skillCount = selectedItems.length;
   const { currentUserId } = getCurrentUserId();
   const [deleteProfileSkill, { loading, error }] =
-    useMutation(DELETE_PROFILE_SKILL);
+    useMutation(DELETE_PROFILE_SKILL, {
+      refetchQueries: [GET_USER_SKILLS]
+    });
 
   function handleRemove(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -42,16 +47,21 @@ function RemoveProfileSkill() {
     }
   }
 
+  if (loading) return <Loader />;
+
   return (
-    <RemoveButton
-      count={skillCount}
-      item="Skills"
-      dialogTitle="Remove skills"
-      areSelectable={areSelectable}
-      setSelectable={setSelectable}
-      handleSubmit={handleRemove}
-      isDisabled={skillCount === 0}
-    />
+    <>
+      {error && <ErrorSpan errorMessage={error.message} />}
+      <RemoveButton
+        count={skillCount}
+        item="Skills"
+        dialogTitle="Remove skills"
+        areSelectable={areSelectable}
+        setSelectable={setSelectable}
+        handleSubmit={handleRemove}
+        isDisabled={skillCount === 0}
+      />
+    </>
   );
 }
 

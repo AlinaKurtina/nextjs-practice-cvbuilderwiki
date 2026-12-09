@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import type { DialogProps } from "./Dialog";
 import RemoveDialogTrigger from "./RemoveDialogTrigger";
 
-export interface RemoveButtonProps extends DialogProps, Props {
+export interface RemoveButtonProps extends Partial<DialogProps>, Props {
   props?: React.ComponentProps<"button">;
   item: string;
   areSelectable: boolean;
@@ -13,7 +13,7 @@ export interface RemoveButtonProps extends DialogProps, Props {
 }
 
 interface Props extends React.ComponentProps<"button"> {
-  setSelectable: Dispatch<SetStateAction<boolean>>;
+  setSelectable: (value: boolean) => void;
   count: number;
   isDisabled: boolean;
 }
@@ -60,8 +60,8 @@ function RemoveButton({
           />
         }
         item={item.toLowerCase()}
-        dialogTitle={dialogTitle}
-        handleSubmit={handleSubmit}
+        dialogTitle={dialogTitle!}
+        handleSubmit={handleSubmit!}
         action="CONFIRM"
       />
     );

@@ -1,4 +1,4 @@
-import type { JSX, PropsWithChildren, SubmitEvent } from "react";
+import type { Dispatch, JSX, PropsWithChildren, SetStateAction, SubmitEvent } from "react";
 import CommonButton from "@/components/common/CommonButton";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,7 +18,7 @@ export interface DialogProps extends PropsWithChildren {
   dialogTitle: string;
   handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
   open?: boolean;
-  setOpen?: () => void;
+  setOpen?: Dispatch<SetStateAction<boolean>>;
 }
 
 function MyDialog({

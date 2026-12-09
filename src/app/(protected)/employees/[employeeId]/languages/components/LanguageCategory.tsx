@@ -1,9 +1,9 @@
+import React, { useState } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import type { LanguageData, Mastery } from "@/types";
 import SelectableWrapper from "../../components/Dialog/SelectableWrapper";
 import ProgressBar from "../../skills/components/ProgressBar";
 import useLanguagesStore from "../stores";
-import React, { useState } from "react";
 import UpdateProfileLanguage from "./UpdateProfileLanguage";
 
 interface Props {
@@ -41,7 +41,11 @@ function LanguageCategory({ langArr, langCategory }: Props) {
                 mastery={PROFICIENCY_TO_MASTERY[lang.proficiency] as Mastery}
               />
             </SelectableWrapper>
-            <UpdateProfileLanguage langName={lang.name} open={openDialog} setOpen={setOpenDialog}  />
+            <UpdateProfileLanguage
+              langName={lang.name}
+              open={openDialog}
+              setOpen={setOpenDialog}
+            />
           </React.Fragment>
         ))}
       </FlexWrapper>
