@@ -13,10 +13,12 @@ import {
 import { FieldGroup } from "@/components/ui/field";
 
 export interface DialogProps extends PropsWithChildren {
-  buttonTrigger: JSX.Element;
+  buttonTrigger?: JSX.Element;
   action: string;
   dialogTitle: string;
   handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
+  open?: boolean;
+  setOpen?: () => void;
 }
 
 function MyDialog({
@@ -25,10 +27,12 @@ function MyDialog({
   action,
   dialogTitle,
   handleSubmit,
+  open,
+  setOpen,
 }: DialogProps) {
   return (
-    <Dialog>
-      <DialogTrigger render={buttonTrigger} />
+    <Dialog open={open} onOpenChange={setOpen}>
+      {buttonTrigger && <DialogTrigger render={buttonTrigger} />}
       <DialogContent className="sm:max-w-sm rounded-none border-none min-w-120">
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <DialogHeader>

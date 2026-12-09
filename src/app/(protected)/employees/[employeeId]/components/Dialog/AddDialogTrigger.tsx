@@ -3,19 +3,20 @@ import { type SubmitEvent, useState } from "react";
 import MySelection from "@/components/common/Selection";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import MyDialog from "./Dialog";
+import MyDialog, { type DialogProps } from "./Dialog";
 
 interface ButtonProps extends React.ComponentProps<"button"> {
   item: string;
 }
 
-export interface AddDialogProps {
+export interface AddDialogProps extends Partial<DialogProps> {
   selectionItems: string[];
   selectionItemsValues: string[];
   item: string;
   itemValue: string;
-  dialogTitle: string;
   handleAdd: (e: SubmitEvent<HTMLFormElement>) => void;
+  isDisabled?: boolean;
+  isForUpdate?: boolean;
 }
 
 function AddButton({ item, ...props }: ButtonProps) {
@@ -39,6 +40,11 @@ function AddDialogTrigger({
   item,
   itemValue,
   handleAdd,
+  isDisabled,
+  open,
+  setOpen,
+  action,
+  isForUpdate,
 }: AddDialogProps) {
   const [itemState, setItemState] = useState<string | number | null>("");
   const [itemValueState, setItemValueState] = useState<string | number | null>(
@@ -47,10 +53,12 @@ function AddDialogTrigger({
 
   return (
     <MyDialog
-      buttonTrigger={<AddButton item={item} />}
-      action="ADD"
-      dialogTitle={dialogTitle}
+      buttonTrigger={isForUpdate ? undefined : <AddButton item={item} />}
+      action={action!}
+      dialogTitle={dialogTitle!}
       handleSubmit={handleAdd}
+      open={open}
+      setOpen={setOpen}
     >
       <Field>
         <MySelection
@@ -60,6 +68,7 @@ function AddDialogTrigger({
           placeholder={item}
           onValueChange={(value: string | number | null) => setItemState(value)}
           name={item.toLowerCase()}
+          isDisabled={isDisabled}
         />
       </Field>
       <Field>

@@ -27,11 +27,13 @@ async function fileToBase64(file: File): Promise<string> {
   });
 }
 
-function getCurrentUserId(userId?: number) {
-  const currentUserId: number = Number(
-    JSON.parse(localStorage.getItem("userData") ?? "")?.id,
-  );
-  const isCurrentUser = currentUserId === userId;
+function getCurrentUserId<T>(userId?: T) {
+  const userData =
+    typeof window !== "undefined"
+      ? (localStorage.getItem("userData") ?? "{}")
+      : "{}";
+  const currentUserId: number = Number(JSON.parse(userData)?.id);
+  const isCurrentUser = currentUserId === Number(userId);
   return { currentUserId, isCurrentUser };
 }
 

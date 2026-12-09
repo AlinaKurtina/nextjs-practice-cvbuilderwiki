@@ -2,6 +2,7 @@
 
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
+import type { ParamValue } from "next/dist/server/request/params";
 import { useParams } from "next/navigation";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
@@ -31,7 +32,7 @@ function SkillsPage() {
       input: params.employeeId,
     },
   });
-  const { isCurrentUser } = getCurrentUserId();
+  const { isCurrentUser } = getCurrentUserId<ParamValue>(params.employeeId);
 
   if (loading) return <Loader />;
 

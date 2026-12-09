@@ -1,33 +1,12 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
-import { useMutation, useQuery } from "@apollo/client/react";
+import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
-import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
-import type { SkillData, UserData } from "@/types";
+import type { SkillData } from "@/types";
 import AddDialogTrigger from "../../components/Dialog/AddDialogTrigger";
+import useSkillData, {
+  ALL_MASTERY_LEVELS,
+} from "../hooks/useSkillData";
 import { GET_USER_SKILLS } from "../page";
-
-export const GET_ALL_SKILLS: TypedDocumentNode = gql`
-query skills {
-  skills {
-    items {
-      id
-      name
-      category_name
-      category {
-        id
-      }
-    }
-  }
-}
-`;
-
-const ALL_MASTERY_LEVELS = [
-  "Novice",
-  "Advanced",
-  "Competent",
-  "Proficient",
-  "Expert",
-];
 
 const ADD_PROFILE_SKILL: TypedDocumentNode = gql`
 mutation addProfileSkill($input: AddProfileSkillInput!) {
@@ -41,29 +20,10 @@ mutation addProfileSkill($input: AddProfileSkillInput!) {
 `;
 
 function AddProfileSkill() {
-  const { data: skillData } = useQuery(GET_ALL_SKILLS);
-  const { getNewItem } = useLocalStorage();
-  const userId = getNewItem<UserData>("userData")?.id;
-  const { data: userSkills } = useQuery(GET_USER_SKILLS, {
-    variables: {
-      input: userId,
-    },
-    fetchPolicy: "cache-first",
+  const { currentUserId, categoryBySkillArr, availableSkills } = useSkillData();
+  const [addProfileSkill, { loading, error }] = useMutation(ADD_PROFILE_SKILL, {
+    refetchQueries: [GET_USER_SKILLS],
   });
-  const [addProfileSkill, { loading, error }] = useMutation(ADD_PROFILE_SKILL);
-  const userSkillsArr = userSkills?.profile.skills.map(
-    (skill: SkillData) => skill.name,
-  );
-  const availableSkills = skillData?.skills.items.filter(
-    (skill: SkillData) => !userSkillsArr.includes(skill.name),
-  );
-  const categoryBySkillArr = availableSkills?.reduce(
-    (obj: Record<string, string | undefined>, skill: SkillData) => {
-      obj[skill.name] = skill?.category?.id;
-      return obj;
-    },
-    {},
-  );
 
   function handleAddSkill(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -71,7 +31,7 @@ function AddProfileSkill() {
     addProfileSkill({
       variables: {
         input: {
-          userId: userId,
+          userId: currentUserId,
           name: formData.get("skills"),
           categoryId: categoryBySkillArr[formData.get("skills") as string],
           mastery: formData.get("skill mastery"),
@@ -90,6 +50,7 @@ function AddProfileSkill() {
       }
       selectionItemsValues={ALL_MASTERY_LEVELS}
       handleAdd={handleAddSkill}
+      action="ADD"
     />
   );
 }

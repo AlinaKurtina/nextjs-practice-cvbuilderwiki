@@ -5,6 +5,8 @@ import type { SkillData } from "@/types";
 import SelectableWrapper from "../../components/Dialog/SelectableWrapper";
 import { useSkillsStore } from "../stores";
 import ProgressBar from "./ProgressBar";
+import React, { useState } from "react";
+import UpdateProfileSkill from "./UpdateProfileSkill";
 
 interface Props {
   skillCategory: string;
@@ -24,6 +26,7 @@ query skillCategories {
 function SkillCategory({ skillCategory, skillsArr }: Props) {
   const { data, loading } = useQuery(GET_CATEGORIES);
   const { toggleItem, areSelectable, selectedItems } = useSkillsStore();
+  const [openDialog, setOpenDialog] = useState(false);
 
   const categoriesById = data?.skillCategories.reduce(
     (obj: Record<string, string>, cat: Record<string, string>) => {
@@ -40,14 +43,21 @@ function SkillCategory({ skillCategory, skillsArr }: Props) {
       </span>
       <FlexWrapper className="gap-10">
         {skillsArr.map((skill) => (
-          <SelectableWrapper
-            key={skill.name}
-            isSelected={selectedItems.includes(skill.name)}
-            handleSelect={() => toggleItem(skill.name)}
-            areSelectable={areSelectable}
-          >
-            <ProgressBar name={skill.name} mastery={skill.mastery} />
-          </SelectableWrapper>
+          <React.Fragment key={skill.name}>
+            <SelectableWrapper
+              isSelected={selectedItems.includes(skill.name)}
+              handleSelect={() => toggleItem(skill.name)}
+              areSelectable={areSelectable}
+              handleUpdate={() => setOpenDialog(true)}
+            >
+              <ProgressBar name={skill.name} mastery={skill.mastery} />
+            </SelectableWrapper>
+            <UpdateProfileSkill
+              skillName={skill.name}
+              setOpen={setOpenDialog}
+              open={openDialog}
+            />
+          </React.Fragment>
         ))}
       </FlexWrapper>
     </FlexWrapper>
