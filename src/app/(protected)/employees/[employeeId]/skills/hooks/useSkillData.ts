@@ -34,7 +34,7 @@ function useSkillData() {
     variables: {
       input: currentUserId,
     },
-    fetchPolicy: "cache-first",
+    // fetchPolicy: "cache-first",
   });
 
   const userSkillsArr = userSkills?.profile.skills.map(
@@ -52,8 +52,8 @@ function useSkillData() {
   );
 
   return {
+    userSkillsArr,
     currentUserId,
-    userSkills,
     availableSkills,
     categoryBySkillArr,
   };

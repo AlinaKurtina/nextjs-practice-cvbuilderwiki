@@ -16,7 +16,7 @@ mutation updateProfileSkill($input: UpdateProfileSkillInput!) {
 }
 `;
 
-interface Props extends DialogProps {
+interface Props extends Partial<DialogProps> {
   skillName: string;
 }
 

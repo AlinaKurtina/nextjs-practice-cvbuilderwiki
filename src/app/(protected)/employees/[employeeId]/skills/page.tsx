@@ -4,6 +4,7 @@ import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import type { ParamValue } from "next/dist/server/request/params";
 import { useParams } from "next/navigation";
+import type { Key } from "react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
@@ -38,7 +39,7 @@ function SkillsPage() {
 
   const skills = data?.profile.skills ?? [];
 
-  const categories = Array.from(
+  const categories: number[] = Array.from(
     new Set(skills.map((skill: SkillData) => skill.categoryId)),
   );
 
@@ -57,7 +58,7 @@ function SkillsPage() {
       {error && <ErrorSpan errorMessage="Failed to fetch languages." />}
       {categories.map((catId) => (
         <SkillCategory
-          key={catId}
+          key={catId as Key}
           skillCategory={String(catId)}
           skillsArr={skillByCategoryArr[catId]}
         />
