@@ -24,7 +24,7 @@ function EmployeeTableRow({
       <TableCell>{department ?? ""}</TableCell>
       <TableCell>{position ?? ""}</TableCell>
       <TableCell>
-        <Link href={`employees/${id}`}>
+        <Link href={`employees/${id}/profile`}>
           <ChevronRight className="text-(--main-gray-dark) size-4" />
         </Link>
       </TableCell>

@@ -22,9 +22,6 @@ function MyTabs() {
   const pathname = usePathname();
   const pathArr = pathname.split("/");
   const currentTab = pathArr[pathArr.length - 1];
-  const [activeTab, setActiveTab] = useState<ProfileRoute>(
-    (currentTab as ProfileRoute) ?? "profile",
-  );
   const [mounted, setMounted] = useState(false);
 
   const { data } = useQuery(PROFILE_QUERY, {
@@ -41,7 +38,6 @@ function MyTabs() {
   const isCurrentProfile = Boolean(userId && userId === data?.profile.id);
 
   function handleTabClick(value: ProfileRoute) {
-    setActiveTab(value);
     router.push(value);
   }
 
@@ -50,7 +46,7 @@ function MyTabs() {
   );
 
   return (
-    <Tabs onValueChange={handleTabClick} value={activeTab}>
+    <Tabs onValueChange={handleTabClick} value={currentTab}>
       <TabsList variant="line">
         {visibleTabs.map((tab) => (
           <TabsTrigger key={tab.title} value={tab.title}>
