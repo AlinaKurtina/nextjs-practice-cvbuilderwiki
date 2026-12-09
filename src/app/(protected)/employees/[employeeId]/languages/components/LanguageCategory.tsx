@@ -3,6 +3,8 @@ import type { LanguageData, Mastery } from "@/types";
 import SelectableWrapper from "../../components/Dialog/SelectableWrapper";
 import ProgressBar from "../../skills/components/ProgressBar";
 import useLanguagesStore from "../stores";
+import React, { useState } from "react";
+import UpdateProfileLanguage from "./UpdateProfileLanguage";
 
 interface Props {
   langArr: LanguageData[] | undefined;
@@ -21,22 +23,26 @@ const PROFICIENCY_TO_MASTERY = {
 
 function LanguageCategory({ langArr, langCategory }: Props) {
   const { toggleItem, areSelectable, selectedItems } = useLanguagesStore();
+  const [openDialog, setOpenDialog] = useState(false);
   return (
     <FlexWrapper className="p-10 flex-col">
       <span>{langCategory}</span>
       <FlexWrapper className="gap-10">
         {langArr?.map((lang: LanguageData) => (
-          <SelectableWrapper
-            key={lang.name}
-            handleSelect={() => toggleItem(lang.name)}
-            isSelected={selectedItems.includes(lang.name)}
-            areSelectable={areSelectable}
-          >
-            <ProgressBar
-              name={lang.name}
-              mastery={PROFICIENCY_TO_MASTERY[lang.proficiency] as Mastery}
-            />
-          </SelectableWrapper>
+          <React.Fragment key={lang.name}>
+            <SelectableWrapper
+              handleSelect={() => toggleItem(lang.name)}
+              isSelected={selectedItems.includes(lang.name)}
+              areSelectable={areSelectable}
+              handleUpdate={() => setOpenDialog(true)}
+            >
+              <ProgressBar
+                name={lang.name}
+                mastery={PROFICIENCY_TO_MASTERY[lang.proficiency] as Mastery}
+              />
+            </SelectableWrapper>
+            <UpdateProfileLanguage langName={lang.name} open={openDialog} setOpen={setOpenDialog}  />
+          </React.Fragment>
         ))}
       </FlexWrapper>
     </FlexWrapper>
