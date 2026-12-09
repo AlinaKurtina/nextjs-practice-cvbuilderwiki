@@ -12,6 +12,8 @@ import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { UserData } from "@/types";
 import AvatarUploadForm from "../components/AvatarUploadForm";
 import EditableFieldsForm from "../components/EditableFieldsForm";
+import { X } from "lucide-react";
+import DeleteAvatar from "@/components/common/DeleteAvatar";
 
 export const PROFILE_QUERY: TypedDocumentNode = gql`
 query profile($input: ID!) {
@@ -64,12 +66,15 @@ function EmployeeProfilePage() {
 
   return (
     <FlexWrapper className="items-center justify-center flex-col mt-5 gap-5">
-      <FlexWrapper className="gap-10">
+      <FlexWrapper className="gap-10 relative">
         <AvatarWithFallback
           avatar={data?.profile.avatar}
           firstName={data?.profile.first_name}
           className="size-40"
         />
+        {isCurrentProfile && data?.profile.avatar ? (
+          <DeleteAvatar userId={currentUserId} />
+        ) : null}
         {isCurrentProfile && <AvatarUploadForm />}
       </FlexWrapper>
       <h3 className="text-2xl">
