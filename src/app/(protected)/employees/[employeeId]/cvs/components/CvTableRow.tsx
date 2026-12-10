@@ -14,7 +14,9 @@ function CvTableRow({
         <TableCell>{education}</TableCell>
         <TableCell>{employee}</TableCell>
       </TableRow>
-      <TableRow>{description}</TableRow>
+      <TableRow>
+        <TableCell colSpan={3} className="py-12">{description}</TableCell>
+      </TableRow>
     </>
   );
 }
