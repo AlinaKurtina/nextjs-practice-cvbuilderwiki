@@ -4,6 +4,7 @@ import { Form } from "@base-ui/react";
 import { Upload } from "lucide-react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
+import Loader from "@/components/common/Loader";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
@@ -56,10 +57,11 @@ function AvatarUploadForm() {
 
   return (
     <FlexWrapper className="items-center">
+      {loading && <Loader />}
       <Form>
         <span className="flex gap-2 text-md relative">
           <Upload />
-          {loading ? "Uploading..." : "Upload avatar image"}
+          Upload avatar image
           <Input
             type="file"
             accept="image/png,image/jpeg,image/gif"

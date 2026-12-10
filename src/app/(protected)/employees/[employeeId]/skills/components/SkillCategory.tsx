@@ -1,11 +1,11 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
+import React, { useState } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import type { SkillData } from "@/types";
 import SelectableWrapper from "../../components/Dialog/SelectableWrapper";
 import { useSkillsStore } from "../stores";
 import ProgressBar from "./ProgressBar";
-import React, { useState } from "react";
 import UpdateProfileSkill from "./UpdateProfileSkill";
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
   skillsArr: SkillData[];
 }
 
-const GET_CATEGORIES: TypedDocumentNode = gql`
+export const GET_CATEGORIES: TypedDocumentNode = gql`
 query skillCategories {
   skillCategories {
     id
@@ -39,7 +39,7 @@ function SkillCategory({ skillCategory, skillsArr }: Props) {
   return (
     <FlexWrapper className="p-10 flex-col flex-1 h-50 w-fit">
       <span>
-        {loading ? "Getting the category..." : categoriesById[skillCategory]}
+        {loading ? "Getting the category..." : categoriesById?.[skillCategory]}
       </span>
       <FlexWrapper className="gap-10">
         {skillsArr.map((skill) => (

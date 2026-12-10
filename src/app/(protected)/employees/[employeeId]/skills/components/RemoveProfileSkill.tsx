@@ -1,14 +1,14 @@
 import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
+import ErrorSpan from "@/components/common/ErrorSpan";
+import Loader from "@/components/common/Loader";
 import { getCurrentUserId } from "@/lib/utils";
 import RemoveButton from "../../components/Dialog/RemoveButton";
-import { useSkillsStore } from "../stores";
-import Loader from "@/components/common/Loader";
-import ErrorSpan from "@/components/common/ErrorSpan";
 import { GET_USER_SKILLS } from "../page";
+import { useSkillsStore } from "../stores";
 
-const DELETE_PROFILE_SKILL = gql`
+export const DELETE_PROFILE_SKILL = gql`
 mutation deleteProfileSkill($input: DeleteProfileSkillInput!) {
   deleteProfileSkill(skill: $input) {
     id
@@ -25,10 +25,12 @@ function RemoveProfileSkill() {
     useSkillsStore();
   const skillCount = selectedItems.length;
   const { currentUserId } = getCurrentUserId();
-  const [deleteProfileSkill, { loading, error }] =
-    useMutation(DELETE_PROFILE_SKILL, {
-      refetchQueries: [GET_USER_SKILLS]
-    });
+  const [deleteProfileSkill, { loading, error }] = useMutation(
+    DELETE_PROFILE_SKILL,
+    {
+      refetchQueries: [GET_USER_SKILLS],
+    },
+  );
 
   function handleRemove(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
