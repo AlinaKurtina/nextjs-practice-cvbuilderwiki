@@ -57,6 +57,7 @@ function MyPagination({ pages, setCurrentPage, currentPage }: PaginationProps) {
             onValueChange={(value) => setCurrentPage(value)}
             selectionItems={pagesArr}
             className="h-9! w-16"
+            placeholder=""
           />
         )}
       </Pagination>

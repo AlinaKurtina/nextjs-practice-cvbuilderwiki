@@ -1,13 +1,8 @@
-import { Plus } from "lucide-react";
 import { type SubmitEvent, useState } from "react";
 import MySelection from "@/components/common/Selection";
-import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import AddButton from "./AddButton";
 import MyDialog, { type DialogProps } from "./Dialog";
-
-interface ButtonProps extends React.ComponentProps<"button"> {
-  item: string;
-}
 
 export interface AddDialogProps extends Partial<DialogProps> {
   selectionItems: string[];
@@ -17,20 +12,6 @@ export interface AddDialogProps extends Partial<DialogProps> {
   handleAdd: (e: SubmitEvent<HTMLFormElement>) => void;
   isDisabled?: boolean;
   isForUpdate?: boolean;
-}
-
-function AddButton({ item, ...props }: ButtonProps) {
-  return (
-    <Button
-      type="button"
-      variant="ghost"
-      className="text-(--main-gray-dark) p-5 flex gap-2 cursor-pointer"
-      {...props}
-    >
-      <Plus />
-      <span className="text-xs">ADD {item.toUpperCase()}</span>
-    </Button>
-  );
 }
 
 function AddDialogTrigger({
@@ -87,4 +68,5 @@ function AddDialogTrigger({
   );
 }
 
+export { AddButton };
 export default AddDialogTrigger;

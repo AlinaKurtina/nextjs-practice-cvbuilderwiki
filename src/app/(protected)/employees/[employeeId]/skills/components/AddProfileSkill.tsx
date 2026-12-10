@@ -1,14 +1,12 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
+import ErrorSpan from "@/components/common/ErrorSpan";
+import Loader from "@/components/common/Loader";
 import type { SkillData } from "@/types";
 import AddDialogTrigger from "../../components/Dialog/AddDialogTrigger";
-import useSkillData, {
-  ALL_MASTERY_LEVELS,
-} from "../hooks/useSkillData";
+import useSkillData, { ALL_MASTERY_LEVELS } from "../hooks/useSkillData";
 import { GET_USER_SKILLS } from "../page";
-import Loader from "@/components/common/Loader";
-import ErrorSpan from "@/components/common/ErrorSpan";
 
 const ADD_PROFILE_SKILL: TypedDocumentNode = gql`
 mutation addProfileSkill($input: AddProfileSkillInput!) {
@@ -42,22 +40,22 @@ function AddProfileSkill() {
     });
   }
 
-  if (loading) return <Loader />
+  if (loading) return <Loader />;
 
   return (
     <>
-    {error && <ErrorSpan errorMessage={error.message} />}
-    <AddDialogTrigger
-      item="Skills"
-      itemValue="Skill Mastery"
-      dialogTitle="Add skill"
-      selectionItems={
-        availableSkills?.map((skill: SkillData) => skill.name) ?? []
-      }
-      selectionItemsValues={ALL_MASTERY_LEVELS}
-      handleAdd={handleAddSkill}
-      action="ADD"
-    />
+      {error && <ErrorSpan errorMessage={error.message} />}
+      <AddDialogTrigger
+        item="Skills"
+        itemValue="Skill Mastery"
+        dialogTitle="Add skill"
+        selectionItems={
+          availableSkills?.map((skill: SkillData) => skill.name) ?? []
+        }
+        selectionItemsValues={ALL_MASTERY_LEVELS}
+        handleAdd={handleAddSkill}
+        action="ADD"
+      />
     </>
   );
 }

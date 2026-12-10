@@ -1,19 +1,13 @@
 import type { ErrorLike } from "@apollo/client";
 import type { Dispatch, SetStateAction } from "react";
-import FlexWrapper from "@/components/common/FlexWrapper";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { TableBody, TableHead } from "@/components/ui/table";
 import type { EmployeeData } from "@/types";
 import type { UsersQueryData } from "../page";
 import EmployeeTableRow from "./EmployeeTableRow";
-import MyPagination, { type PaginationProps } from "./Pagination";
+import EmptyTable from "./EmptyTable";
+import type { PaginationProps } from "./Pagination";
 import SortableTableHead from "./SortableTableHead";
+import { MyTable, MyTableHeader } from "./Table";
 
 // import Loader from "@/components/common/Loader";
 
@@ -39,57 +33,51 @@ function EmployeeTable({
   sortBy,
   setCurrentPage,
   pages,
-  currentPage
+  currentPage,
 }: Props) {
+  
   if (error) return <div>Error</div>;
 
   // if (loading) return <Loader />
 
   return (
-    <FlexWrapper className="flex-col max-h-[83dvh]">
-      <Table className="text-black text-[13px]">
-        <TableHeader className="sticky top-0 bg-muted z-2 font-extrabold">
-          <TableRow className=" border-(--main-gray)">
-            <TableHead></TableHead>
-            {cols.map((col) => (
-              <SortableTableHead
-                key={col}
-                sortValue={col}
-                orderValue={orderValue}
-                setSortBy={setSortBy}
-                setSortOrder={setSortOrder}
-                isVisible={sortBy === col}
-              />
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {data?.users.items.length !== 0 ? (
-            data?.users.items.map((emp: EmployeeData) => (
-              <EmployeeTableRow
-                key={emp.profile.id}
-                firstName={emp.profile.first_name}
-                lastName={emp.profile.last_name}
-                email={emp.email}
-                department={emp.department?.name}
-                position={emp.position?.name}
-                avatar={emp.profile.avatar}
-                id={emp.profile.id}
-              />
-            ))
-          ) : (
-            <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={6} className="p-0">
-                <div className="flex h-[25dvh] w-full items-center justify-center">
-                  No results
-                </div>
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-      <MyPagination currentPage={currentPage} setCurrentPage={setCurrentPage} pages={pages} />
-    </FlexWrapper>
+    <MyTable
+      pages={pages}
+      setCurrentPage={setCurrentPage}
+      currentPage={currentPage}
+    >
+      <MyTableHeader>
+        <TableHead></TableHead>
+        {cols.map((col) => (
+          <SortableTableHead
+            key={col}
+            sortValue={col}
+            orderValue={orderValue}
+            setSortBy={setSortBy}
+            setSortOrder={setSortOrder}
+            isVisible={sortBy === col}
+          />
+        ))}
+      </MyTableHeader>
+      <TableBody>
+        {data?.users.items.length !== 0 ? (
+          data?.users.items.map((emp: EmployeeData) => (
+            <EmployeeTableRow
+              key={emp.profile.id}
+              firstName={emp.profile.first_name}
+              lastName={emp.profile.last_name}
+              email={emp.email}
+              department={emp.department?.name}
+              position={emp.position?.name}
+              avatar={emp.profile.avatar}
+              id={emp.profile.id}
+            />
+          ))
+        ) : (
+          <EmptyTable />
+        )}
+      </TableBody>
+    </MyTable>
   );
 }
 

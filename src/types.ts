@@ -49,14 +49,22 @@ interface SkillData {
   name: string;
   categoryId: number;
   mastery: Mastery;
-  category?: {id: string};
+  category?: { id: string };
 }
 
 type Proficiency = "A1" | "A2" | "B1" | "B2" | "C1" | "C2" | "Native";
 
 interface LanguageData {
   name: string;
-  proficiency: Proficiency
+  proficiency: Proficiency;
+}
+
+interface CvData {
+  id: number | string;
+  name: string;
+  education: string;
+  employee: string;
+  description: string;
 }
 
 type AuthRoute = "signIn" | "signUp";
@@ -77,5 +85,6 @@ export type {
   Mastery,
   SkillData,
   Proficiency,
-  LanguageData
+  LanguageData,
+  CvData,
 };
