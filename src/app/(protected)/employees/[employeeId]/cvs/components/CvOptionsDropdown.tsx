@@ -1,4 +1,6 @@
 import { EllipsisVertical } from "lucide-react";
+import { type ComponentProps, useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -6,8 +8,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ComponentProps } from "react";
-import { Button } from "@/components/ui/button";
+import { CvData } from "@/types";
+import UpdateCvTrigger from "./UpdateCvTrigger";
 
 function DropdownTrigger({ ...props }: ComponentProps<"button">) {
   return (
@@ -21,20 +23,36 @@ function DropdownTrigger({ ...props }: ComponentProps<"button">) {
   );
 }
 
-const CV_ACTIONS = ["View", "Update", "Delete"];
+function CvOptionsDropdown({name, education, description, id}: Partial<CvData>) {
+  const [openUpdateDialog, setOpenUpdateDialog] = useState(false);
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(true);
+  const CV_ACTIONS = [
+    { title: "View", callback: () => setOpenUpdateDialog(true) },
+    { title: "Update", callback: () => setOpenUpdateDialog(true) },
+    { title: "Delete", callback: () => setOpenDeleteDialog(true) },
+  ];
 
-function CvOptionsDropdown() {
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<DropdownTrigger />}></DropdownMenuTrigger>
-      <DropdownMenuContent className="rounded-none p-0">
-        <DropdownMenuGroup>
-          {CV_ACTIONS.map((action) => (
-            <DropdownMenuItem key={action} className="rounded-none p-2 hover:bg-(--main-white)">{action}</DropdownMenuItem>
-          ))}
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <>
+    {openUpdateDialog && <UpdateCvTrigger id={id} open={openUpdateDialog} setOpen={setOpenUpdateDialog} name={name} education={education} description={description} />}
+    {/* {openDeleteDialog && } */}
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<DropdownTrigger />}></DropdownMenuTrigger>
+        <DropdownMenuContent className="rounded-none p-0 border-(--main-gray-dark)/50 border-1">
+          <DropdownMenuGroup>
+            {CV_ACTIONS.map((action) => (
+              <DropdownMenuItem
+                key={action.title}
+                className="rounded-none p-2 text-(--main-gray-dark) hover:bg-(--main-white)"
+                onClick={action.callback}
+              >
+                {action.title}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>
   );
 }
 

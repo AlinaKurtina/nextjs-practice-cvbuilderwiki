@@ -96,6 +96,7 @@ function CVPage() {
                 education={cv.education}
                 employee={profileData?.user.email}
                 description={cv.description}
+                id={cv.id}
               />
             ))
           ) : (

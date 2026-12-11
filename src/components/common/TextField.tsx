@@ -5,9 +5,10 @@ import { Textarea } from "../ui/textarea";
 
 interface Props extends PropsWithPlaceholder {
   name: string;
+  defaultValue?: string;
 }
 
-function TextField({ name, placeholder }: Props) {
+function TextField({ name, placeholder, defaultValue }: Props) {
   return (
     <FlexWrapper className="group flex-col items-start relative w-full max-w-140">
       <label
@@ -23,6 +24,7 @@ function TextField({ name, placeholder }: Props) {
       <Textarea
         name={name}
         placeholder={placeholder}
+        defaultValue={defaultValue}
         className={cn(
           "w-full min-h-32 p-3 rounded-none bg-transparent text-sm leading-relaxed text-(--input-text)",
           "border border-(--input-border) shadow-none outline-none ring-0 focus-visible:ring-0",

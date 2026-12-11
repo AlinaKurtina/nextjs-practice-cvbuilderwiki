@@ -1,12 +1,9 @@
 import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
-import InputField from "@/components/common/InputField";
 import Loader from "@/components/common/Loader";
-import TextField from "@/components/common/TextField";
 import { getCurrentUserId } from "@/lib/utils";
-import AddButton from "../../components/Dialog/AddButton";
-import MyDialog from "../../components/Dialog/Dialog";
+import CvDialog from "./CvDialog";
 
 const CREATE_CV = gql`
 mutation createCv($input: CreateCvInput!) {
@@ -42,16 +39,11 @@ function CreateCvTrigger() {
   return (
     <>
       {loading && <Loader />}
-      <MyDialog
-        buttonTrigger={<AddButton item="CV" className="text-(--main-red)" />}
-        action="CREATE"
-        dialogTitle="Create CV"
+      <CvDialog
         handleSubmit={handleCreate}
-      >
-        <InputField name="Name" type="text" placeholder="Name" />
-        <InputField name="Education" type="text" placeholder="Education" />
-        <TextField name="Description" placeholder="Description" />
-      </MyDialog>
+        dialogTitle="Create CV"
+        action="CREATE"
+      />
     </>
   );
 }
