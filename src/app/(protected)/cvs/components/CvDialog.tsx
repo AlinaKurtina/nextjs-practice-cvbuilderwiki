@@ -1,8 +1,10 @@
 import InputField from "@/components/common/InputField";
 import TextField from "@/components/common/TextField";
-import AddButton from "../../components/Dialog/AddButton";
-import type { AddDialogProps } from "../../components/Dialog/AddDialogTrigger";
-import MyDialog, { type DialogProps } from "../../components/Dialog/Dialog";
+import AddButton from "../../employees/[employeeId]/components/Dialog/AddButton";
+import type { AddDialogProps } from "../../employees/[employeeId]/components/Dialog/AddDialogTrigger";
+import MyDialog, {
+  type DialogProps,
+} from "../../employees/[employeeId]/components/Dialog/Dialog";
 
 interface Props extends Partial<DialogProps>, Partial<AddDialogProps> {
   defaultNameValue?: string;
@@ -19,11 +21,15 @@ function CvDialog({
   defaultDescriptionValue,
   isForUpdate,
   open,
-  setOpen
+  setOpen,
 }: Props) {
   return (
     <MyDialog
-      buttonTrigger={isForUpdate ? <AddButton item="CV" className="text-(--main-red)" /> : undefined}
+      buttonTrigger={
+        isForUpdate ? undefined : (
+          <AddButton item="CV" className="text-(--main-red)" />
+        )
+      }
       action={action!}
       dialogTitle={dialogTitle!}
       handleSubmit={handleSubmit!}

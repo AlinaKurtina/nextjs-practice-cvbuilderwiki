@@ -2,7 +2,7 @@ import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
 import type { CvData } from "@/types";
-import type { DialogProps } from "../../components/Dialog/Dialog";
+import type { DialogProps } from "../../employees/[employeeId]/components/Dialog/Dialog";
 import CvDialog from "./CvDialog";
 
 const UPDATE_CV = gql`

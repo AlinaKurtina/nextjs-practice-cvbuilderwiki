@@ -1,8 +1,10 @@
 import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
-import type { CvData } from "@/types";
-import MyDialog, { type DialogProps } from "../../components/Dialog/Dialog";
 import FlexWrapper from "@/components/common/FlexWrapper";
+import type { CvData } from "@/types";
+import MyDialog, {
+  type DialogProps,
+} from "../../employees/[employeeId]/components/Dialog/Dialog";
 
 const DELETE_CV = gql`
 mutation deleteCv($input: DeleteCvInput!) {
@@ -39,7 +41,10 @@ function DeleteCvTrigger({ name, id, open, setOpen }: Props) {
       open={open}
       setOpen={setOpen}
     >
-      <FlexWrapper>Are you sure you want to delete <strong className="ml-1">{name}</strong>?</FlexWrapper>
+      <FlexWrapper>
+        Are you sure you want to delete <strong className="ml-1">{name}</strong>
+        ?
+      </FlexWrapper>
     </MyDialog>
   );
 }

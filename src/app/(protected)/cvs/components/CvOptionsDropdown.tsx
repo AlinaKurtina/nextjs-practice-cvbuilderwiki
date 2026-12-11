@@ -11,6 +11,7 @@ import {
 import type { CvData } from "@/types";
 import DeleteCvTrigger from "./DeleteCvTrigger";
 import UpdateCvTrigger from "./UpdateCvTrigger";
+import { useRouter } from "next/navigation";
 
 function DropdownTrigger({ ...props }: ComponentProps<"button">) {
   return (
@@ -31,9 +32,16 @@ function CvOptionsDropdown({
   id,
 }: Partial<CvData>) {
   const [openUpdateDialog, setOpenUpdateDialog] = useState(false);
-  const [openDeleteDialog, setOpenDeleteDialog] = useState(true);
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  const router = useRouter();
+
   const CV_ACTIONS = [
-    { title: "View", callback: () => setOpenUpdateDialog(true) },
+    {
+      title: "View",
+      callback: () => {
+        router.push(`cvs/${String(id)}`);
+      },
+    },
     { title: "Update", callback: () => setOpenUpdateDialog(true) },
     { title: "Delete", callback: () => setOpenDeleteDialog(true) },
   ];
