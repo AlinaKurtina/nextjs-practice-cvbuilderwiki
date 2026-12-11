@@ -1,8 +1,9 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
-import { getCurrentUserId } from "@/lib/utils";
-import type { SkillData } from "@/types";
+import { extractByKey, getCurrentUserId } from "@/lib/utils";
+import type { idType, SkillData } from "@/types";
 import { GET_USER_SKILLS } from "../page";
+import { GET_CV_SKILLS } from "@/app/(protected)/cvs/[cvId]/skills/page";
 
 export const GET_ALL_SKILLS: TypedDocumentNode = gql`
 query skills {
@@ -27,7 +28,11 @@ export const ALL_MASTERY_LEVELS = [
   "Expert",
 ];
 
-function useSkillData() {
+interface Props {
+  cvId?: idType;
+}
+
+function useSkillData({ cvId }: Props = {}) {
   const { data: skillData } = useQuery(GET_ALL_SKILLS);
   const { currentUserId } = getCurrentUserId();
   const { data: userSkills } = useQuery(GET_USER_SKILLS, {
@@ -36,6 +41,11 @@ function useSkillData() {
     },
     // fetchPolicy: "cache-first",
   });
+  const { data: cvSkills } = useQuery(GET_CV_SKILLS, {
+    variables: {
+      input: cvId,
+    },
+  })
 
   const userSkillsArr = userSkills?.profile.skills.map(
     (skill: SkillData) => skill.name,
@@ -50,12 +60,15 @@ function useSkillData() {
     },
     {},
   );
+  const cvSkillsArr = extractByKey(cvSkills?.cv.skills, 'name');
+  const availableCvSkills = userSkillsArr?.filter((skill: SkillData) => !cvSkillsArr?.includes(skill))
 
   return {
     userSkillsArr,
     currentUserId,
     availableSkills,
     categoryBySkillArr,
+    availableCvSkills
   };
 }
 

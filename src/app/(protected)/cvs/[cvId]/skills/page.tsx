@@ -1,0 +1,41 @@
+"use client";
+
+import { gql, type TypedDocumentNode } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
+import { useParams } from "next/navigation";
+import AllSkillsPage from "@/app/(protected)/components/SkillPage/AllSkillsPage";
+import { normalizeSkills } from "@/app/(protected)/employees/[employeeId]/skills/utils";
+import AddCvSkill from "./components/AddCvSkill";
+
+export const GET_CV_SKILLS: TypedDocumentNode = gql`
+query cv($input: ID!) {
+  cv(cvId: $input) {
+  skills {
+  name
+  categoryId
+  mastery
+  }
+  }
+}
+`;
+
+function CvSkillsPage() {
+  const params = useParams();
+  const { data, error, loading } = useQuery(GET_CV_SKILLS, {
+    variables: {
+      input: params.cvId,
+    },
+  });
+  const { categories, skillByCategoryArr } = normalizeSkills(data?.cv?.skills);
+
+  return (
+    <AllSkillsPage
+      categories={categories}
+      skillByCategoryArr={skillByCategoryArr}
+      error={error}
+      addSkillButton={<AddCvSkill id={params.cvId} />}
+    />
+  );
+}
+
+export default CvSkillsPage;

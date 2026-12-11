@@ -5,7 +5,7 @@ import type { CvData } from "@/types";
 import type { DialogProps } from "../../employees/[employeeId]/components/Dialog/Dialog";
 import CvDialog from "./CvDialog";
 
-const UPDATE_CV = gql`
+export const UPDATE_CV = gql`
 mutation updateCv($input: UpdateCvInput!) {
   updateCv(cv: $input) {
     id
