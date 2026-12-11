@@ -8,7 +8,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CvData } from "@/types";
+import type { CvData } from "@/types";
+import DeleteCvTrigger from "./DeleteCvTrigger";
 import UpdateCvTrigger from "./UpdateCvTrigger";
 
 function DropdownTrigger({ ...props }: ComponentProps<"button">) {
@@ -23,7 +24,12 @@ function DropdownTrigger({ ...props }: ComponentProps<"button">) {
   );
 }
 
-function CvOptionsDropdown({name, education, description, id}: Partial<CvData>) {
+function CvOptionsDropdown({
+  name,
+  education,
+  description,
+  id,
+}: Partial<CvData>) {
   const [openUpdateDialog, setOpenUpdateDialog] = useState(false);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(true);
   const CV_ACTIONS = [
@@ -34,8 +40,24 @@ function CvOptionsDropdown({name, education, description, id}: Partial<CvData>) 
 
   return (
     <>
-    {openUpdateDialog && <UpdateCvTrigger id={id} open={openUpdateDialog} setOpen={setOpenUpdateDialog} name={name} education={education} description={description} />}
-    {/* {openDeleteDialog && } */}
+      {openUpdateDialog && (
+        <UpdateCvTrigger
+          id={id}
+          open={openUpdateDialog}
+          setOpen={setOpenUpdateDialog}
+          name={name}
+          education={education}
+          description={description}
+        />
+      )}
+      {openDeleteDialog && (
+        <DeleteCvTrigger
+          name={name}
+          id={id}
+          open={openDeleteDialog}
+          setOpen={setOpenDeleteDialog}
+        />
+      )}
       <DropdownMenu>
         <DropdownMenuTrigger render={<DropdownTrigger />}></DropdownMenuTrigger>
         <DropdownMenuContent className="rounded-none p-0 border-(--main-gray-dark)/50 border-1">

@@ -19,6 +19,7 @@ export interface DialogProps extends PropsWithChildren {
   handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
   open?: boolean;
   setOpen?: Dispatch<SetStateAction<boolean>>;
+  isDisabled?: boolean;
 }
 
 function MyDialog({
@@ -29,6 +30,7 @@ function MyDialog({
   handleSubmit,
   open,
   setOpen,
+  isDisabled
 }: DialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -50,7 +52,7 @@ function MyDialog({
                 </Button>
               }
             />
-            <CommonButton className="w-30" type="submit">
+            <CommonButton className="w-30" type="submit" disabled={isDisabled}>
               {action}
             </CommonButton>
           </DialogFooter>

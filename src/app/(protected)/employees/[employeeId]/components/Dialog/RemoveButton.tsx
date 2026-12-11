@@ -1,5 +1,4 @@
 import { Trash } from "lucide-react";
-import type { Dispatch, SetStateAction } from "react";
 import CommonButton from "@/components/common/CommonButton";
 import { Button } from "@/components/ui/button";
 import type { DialogProps } from "./Dialog";
@@ -15,7 +14,7 @@ export interface RemoveButtonProps extends Partial<DialogProps>, Props {
 interface Props extends React.ComponentProps<"button"> {
   setSelectable: (value: boolean) => void;
   count: number;
-  isDisabled: boolean;
+  isDisabled?: boolean;
 }
 
 function RemoveTrigger({ count, setSelectable, isDisabled, ...props }: Props) {
