@@ -7,6 +7,7 @@ import useSkillData, {
   ALL_MASTERY_LEVELS,
 } from "@/app/(protected)/employees/[employeeId]/skills/hooks/useSkillData";
 import type { idType } from "@/types";
+import ErrorSpan from "@/components/common/ErrorSpan";
 
 const ADD_CV_SKILL = gql`
 mutation addCvSkill($input: AddCvSkillInput!) {
@@ -16,11 +17,11 @@ mutation addCvSkill($input: AddCvSkillInput!) {
 }
 `;
 
-interface Props {
+export interface CvId {
   id: ParamValue | idType;
 }
 
-function AddCvSkill({ id }: Props) {
+function AddCvSkill({ id }: CvId) {
   const { availableCvSkills, categoryBySkillArr } = useSkillData({ cvId: id });
   const [addCvSkill, { loading, error }] = useMutation(ADD_CV_SKILL);
 
@@ -32,8 +33,8 @@ function AddCvSkill({ id }: Props) {
         variables: {
           input: {
             cvId: id,
-            name: formData.get("skills"),
-            categoryId: categoryBySkillArr[formData.get("skills") as string],
+            name: formData.get("skill"),
+            categoryId: categoryBySkillArr[formData.get("skill") as string],
             mastery: formData.get("skill mastery"),
           },
         },
@@ -44,15 +45,18 @@ function AddCvSkill({ id }: Props) {
   }
 
   return (
-    <AddDialogTrigger
-      item="Skill"
-      itemValue="Skill Mastery"
-      dialogTitle="Add skill"
-      selectionItems={availableCvSkills}
-      selectionItemsValues={ALL_MASTERY_LEVELS}
-      handleAdd={handleAddSkill}
-      action="ADD"
-    />
+    <>
+      {error && <ErrorSpan errorMessage={error.message} />}
+      <AddDialogTrigger
+        item="Skill"
+        itemValue="Skill Mastery"
+        dialogTitle="Add skill"
+        selectionItems={availableCvSkills}
+        selectionItemsValues={ALL_MASTERY_LEVELS} // FIXME: I DON'T THINK ALL MASTERY LEVELS SHOULD BE AVAILABLE FOE SELECTION...
+        handleAdd={handleAddSkill}
+        action="ADD"
+      />
+    </>
   );
 }
 

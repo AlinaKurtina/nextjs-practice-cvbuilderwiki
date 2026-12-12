@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import AllSkillsPage from "@/app/(protected)/components/SkillPage/AllSkillsPage";
 import { normalizeSkills } from "@/app/(protected)/employees/[employeeId]/skills/utils";
 import AddCvSkill from "./components/AddCvSkill";
+import RemoveCvSkills from "./components/RemoveCvSkills";
 
 export const GET_CV_SKILLS: TypedDocumentNode = gql`
 query cv($input: ID!) {
@@ -34,6 +35,7 @@ function CvSkillsPage() {
       skillByCategoryArr={skillByCategoryArr}
       error={error}
       addSkillButton={<AddCvSkill id={params.cvId} />}
+      removeSkillsButton={<RemoveCvSkills id={params.cvId} />}
     />
   );
 }

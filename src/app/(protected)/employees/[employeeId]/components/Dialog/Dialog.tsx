@@ -16,7 +16,7 @@ export interface DialogProps extends PropsWithChildren {
   buttonTrigger?: JSX.Element;
   action: string;
   dialogTitle: string;
-  handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
+  handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void | undefined;
   open?: boolean;
   setOpen?: Dispatch<SetStateAction<boolean>>;
   isDisabled?: boolean;

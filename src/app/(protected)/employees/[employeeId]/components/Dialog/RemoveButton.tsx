@@ -59,8 +59,8 @@ function RemoveButton({
           />
         }
         item={item.toLowerCase()}
-        dialogTitle={dialogTitle!}
-        handleSubmit={handleSubmit!}
+        dialogTitle={dialogTitle}
+        handleSubmit={handleSubmit}
         action="CONFIRM"
       />
     );
