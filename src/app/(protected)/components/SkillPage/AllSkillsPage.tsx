@@ -12,6 +12,7 @@ interface Props {
   isCurrentUser?: boolean;
   addSkillButton: JSX.Element;
   removeSkillsButton: JSX.Element;
+  isProfile: boolean;
 }
 
 function AllSkillsPage({
@@ -20,7 +21,8 @@ function AllSkillsPage({
   skillByCategoryArr,
   isCurrentUser = true,
   addSkillButton,
-  removeSkillsButton
+  removeSkillsButton,
+  isProfile
 }: Props) {
   return (
     <FlexWrapper className="flex-col overflow-y-scroll max-h-[80dvh]">
@@ -30,6 +32,7 @@ function AllSkillsPage({
           key={catId as Key}
           skillCategory={String(catId)}
           skillsArr={skillByCategoryArr[catId]}
+          isProfile={isProfile}
         />
       ))}
       {isCurrentUser && (

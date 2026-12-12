@@ -39,6 +39,7 @@ function CvSkillsPage() {
       error={error}
       addSkillButton={<AddCvSkill id={params.cvId as string} />}
       removeSkillsButton={<RemoveCvSkills id={params.cvId as string} />}
+      isProfile={false}
     />
   );
 }

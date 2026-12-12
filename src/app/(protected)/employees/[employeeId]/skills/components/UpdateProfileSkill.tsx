@@ -16,11 +16,11 @@ mutation updateProfileSkill($input: UpdateProfileSkillInput!) {
 }
 `;
 
-interface Props extends Partial<DialogProps> {
+export interface UpdateSkillProps extends Partial<DialogProps> {
   skillName: string;
 }
 
-function UpdateProfileSkill({ skillName, open, setOpen }: Props) {
+function UpdateProfileSkill({ skillName, open, setOpen }: UpdateSkillProps) {
   const { currentUserId, categoryBySkillArr } = useSkillData();
   const [updateProfileSkill, { loading, error }] = useMutation(
     UPDATE_PROFILE_SKILL,
@@ -56,7 +56,6 @@ function UpdateProfileSkill({ skillName, open, setOpen }: Props) {
         selectionItemsValues={ALL_MASTERY_LEVELS}
         dialogTitle="Update skill"
         item={skillName}
-        isDisabled={true}
         itemValue="Skill Mastery"
         selectionItems={[]}
         handleAdd={handleUpdate}

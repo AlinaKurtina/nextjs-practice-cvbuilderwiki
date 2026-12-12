@@ -1,6 +1,7 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import React, { useState } from "react";
+import UpdateCvSkill from "@/app/(protected)/cvs/[cvId]/skills/components/UpdateCvSkill";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import type { SkillData } from "@/types";
 import SelectableWrapper from "../../components/Dialog/SelectableWrapper";
@@ -11,6 +12,7 @@ import UpdateProfileSkill from "./UpdateProfileSkill";
 interface Props {
   skillCategory: string;
   skillsArr: SkillData[];
+  isProfile: boolean;
 }
 
 export const GET_CATEGORIES: TypedDocumentNode = gql`
@@ -23,7 +25,7 @@ query skillCategories {
 }
 `;
 
-function SkillCategory({ skillCategory, skillsArr }: Props) {
+function SkillCategory({ skillCategory, skillsArr, isProfile }: Props) {
   const { data, loading } = useQuery(GET_CATEGORIES);
   const { toggleItem, areSelectable, selectedItems } = useSkillsStore();
   const [openDialog, setOpenDialog] = useState(false);
@@ -52,11 +54,19 @@ function SkillCategory({ skillCategory, skillsArr }: Props) {
             >
               <ProgressBar name={skill.name} mastery={skill.mastery} />
             </SelectableWrapper>
-            <UpdateProfileSkill
-              skillName={skill.name}
-              setOpen={setOpenDialog}
-              open={openDialog}
-            />
+            {isProfile ? (
+              <UpdateProfileSkill
+                skillName={skill.name}
+                setOpen={setOpenDialog}
+                open={openDialog}
+              />
+            ) : (
+              <UpdateCvSkill
+                skillName={skill.name}
+                setOpen={setOpenDialog}
+                open={openDialog}
+              />
+            )}
           </React.Fragment>
         ))}
       </FlexWrapper>

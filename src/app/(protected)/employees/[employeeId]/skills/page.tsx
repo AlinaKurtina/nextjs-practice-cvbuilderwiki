@@ -46,6 +46,7 @@ function SkillsPage() {
       error={error}
       addSkillButton={<AddProfileSkill />}
       removeSkillsButton={<RemoveProfileSkill />}
+      isProfile={true}
     />
   );
 }
