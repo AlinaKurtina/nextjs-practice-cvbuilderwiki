@@ -1,4 +1,3 @@
-// components/profile/ProfileTabs.tsx
 "use client";
 
 import { useQuery } from "@apollo/client/react";
@@ -9,14 +8,16 @@ import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { ProfileRoute, UserData } from "@/types";
 import { PROFILE_QUERY } from "../profile/page";
 
-const PROFILE_TABS = [
-  { title: "profile" },
-  { title: "skills" },
-  { title: "languages" },
-  { title: "cvs", currentUser: true },
-];
+interface TabData {
+  title: string;
+  currentUser?: boolean;
+}
 
-function MyTabs() {
+interface Props {
+  tabs: TabData[];
+}
+
+function MyTabs({ tabs }: Props) {
   const router = useRouter();
   const params = useParams();
   const pathname = usePathname();
@@ -41,7 +42,7 @@ function MyTabs() {
     router.push(value);
   }
 
-  const visibleTabs = PROFILE_TABS.filter(
+  const visibleTabs = tabs.filter(
     (tab) => !tab.currentUser || isCurrentProfile,
   );
 

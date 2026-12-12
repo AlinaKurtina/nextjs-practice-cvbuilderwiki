@@ -1,6 +1,5 @@
 import { TableCell, TableRow } from "@/components/ui/table";
 import type { CvData } from "@/types";
-import { EllipsisVertical } from "lucide-react";
 import CvOptionsDropdown from "./CvOptionsDropdown";
 
 function CvTableRow({
@@ -8,7 +7,8 @@ function CvTableRow({
   education,
   employee,
   description,
-}: Partial<CvData>) {
+  id
+}: CvData) {
   return (
     <>
       <TableRow className="border-(--main-gray) border-t border-b-0">
@@ -16,7 +16,12 @@ function CvTableRow({
         <TableCell>{education}</TableCell>
         <TableCell>{employee}</TableCell>
         <TableCell>
-          <CvOptionsDropdown  />
+          <CvOptionsDropdown
+            name={name}
+            education={education}
+            description={description}
+            id={id}
+          />
         </TableCell>
       </TableRow>
       <TableRow className="border-none text-(--main-gray-dark)">

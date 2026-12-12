@@ -60,7 +60,7 @@ interface LanguageData {
 }
 
 interface CvData {
-  id: number | string;
+  id: idType
   name: string;
   education: string;
   employee: string;
@@ -72,6 +72,8 @@ type AuthRoute = "signIn" | "signUp";
 type ProfileRoute = keyof typeof ROUTES.profile;
 
 type Distribution = Record<string, string[]>;
+
+type idType = string | number;
 
 export type {
   PropsWithPlaceholder,
@@ -87,4 +89,5 @@ export type {
   Proficiency,
   LanguageData,
   CvData,
+  idType
 };

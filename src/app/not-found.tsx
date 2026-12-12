@@ -1,9 +1,13 @@
+"use client";
+
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import CommonButton from "@/components/common/CommonButton";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import sadMonitor from "/public/sadMonitor.svg";
 
 function NotFound() {
+  const router = useRouter();
   return (
     <FlexWrapper className="flex-col items-center mt-[25dvh] gap-5">
       <Image src={sadMonitor} alt="sadMonitor" />
@@ -12,7 +16,7 @@ function NotFound() {
         This doesn’t seem to be the page you were looking for. Let’s get you
         back on track.
       </p>
-      <CommonButton>GO BACK</CommonButton>
+      <CommonButton handleClick={() => router.back()}>GO BACK</CommonButton>
     </FlexWrapper>
   );
 }
