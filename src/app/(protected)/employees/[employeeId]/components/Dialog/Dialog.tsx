@@ -1,4 +1,10 @@
-import type { Dispatch, JSX, PropsWithChildren, SetStateAction, SubmitEvent } from "react";
+import type {
+  Dispatch,
+  JSX,
+  PropsWithChildren,
+  SetStateAction,
+  SubmitEvent,
+} from "react";
 import CommonButton from "@/components/common/CommonButton";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,12 +20,12 @@ import { FieldGroup } from "@/components/ui/field";
 
 export interface DialogProps extends PropsWithChildren {
   buttonTrigger?: JSX.Element;
-  action: string;
-  dialogTitle: string;
-  handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void | undefined;
+  action: string | undefined;
+  dialogTitle: string | undefined;
+  handleSubmit: ((e: SubmitEvent<HTMLFormElement>) => void) | undefined;
   open?: boolean;
   setOpen?: Dispatch<SetStateAction<boolean>>;
-  isDisabled?: boolean;
+  isLoading: boolean | undefined;
 }
 
 function MyDialog({
@@ -30,7 +36,7 @@ function MyDialog({
   handleSubmit,
   open,
   setOpen,
-  isDisabled
+  isLoading,
 }: DialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -52,7 +58,7 @@ function MyDialog({
                 </Button>
               }
             />
-            <CommonButton className="w-30" type="submit" disabled={isDisabled}>
+            <CommonButton className="w-30" type="submit" disabled={isLoading}>
               {action}
             </CommonButton>
           </DialogFooter>

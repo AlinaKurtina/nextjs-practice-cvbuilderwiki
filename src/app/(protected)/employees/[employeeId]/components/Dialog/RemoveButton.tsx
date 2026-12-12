@@ -46,6 +46,7 @@ function RemoveButton({
   count,
   setSelectable,
   isDisabled,
+  isLoading
 }: RemoveButtonProps) {
   if (areSelectable) {
     return (
@@ -62,6 +63,7 @@ function RemoveButton({
         dialogTitle={dialogTitle}
         handleSubmit={handleSubmit}
         action="CONFIRM"
+        isLoading={isLoading}
       />
     );
   }

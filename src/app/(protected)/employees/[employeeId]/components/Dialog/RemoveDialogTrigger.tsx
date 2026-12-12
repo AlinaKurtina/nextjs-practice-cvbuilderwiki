@@ -12,6 +12,7 @@ function RemoveDialogTrigger({
   itemsCount,
   item,
   action,
+  isLoading
 }: Props) {
   return (
     <MyDialog
@@ -19,6 +20,7 @@ function RemoveDialogTrigger({
       action={action}
       dialogTitle={dialogTitle}
       handleSubmit={handleSubmit}
+      isLoading={isLoading}
     >
       <span>
         Are you sure you want to remove {itemsCount} {item}?

@@ -10,7 +10,6 @@ export interface AddDialogProps extends Partial<DialogProps> {
   item: string;
   itemValue: string;
   handleAdd: (e: SubmitEvent<HTMLFormElement>) => void;
-  isDisabled?: boolean;
   isForUpdate?: boolean;
 }
 
@@ -21,11 +20,11 @@ function AddDialogTrigger({
   item,
   itemValue,
   handleAdd,
-  isDisabled,
   open,
   setOpen,
   action,
   isForUpdate,
+  isLoading,
 }: AddDialogProps) {
   const [itemState, setItemState] = useState<string | number | null>("");
   const [itemValueState, setItemValueState] = useState<string | number | null>(
@@ -35,11 +34,12 @@ function AddDialogTrigger({
   return (
     <MyDialog
       buttonTrigger={isForUpdate ? undefined : <AddButton item={item} />}
-      action={action!}
-      dialogTitle={dialogTitle!}
+      action={action}
+      dialogTitle={dialogTitle}
       handleSubmit={handleAdd}
       open={open}
       setOpen={setOpen}
+      isLoading={isLoading}
     >
       <Field>
         <MySelection
@@ -49,7 +49,7 @@ function AddDialogTrigger({
           placeholder={item}
           onValueChange={(value: string | number | null) => setItemState(value)}
           name={item.toLowerCase()}
-          isDisabled={isDisabled}
+          isDisabled={isForUpdate}
         />
       </Field>
       <Field>

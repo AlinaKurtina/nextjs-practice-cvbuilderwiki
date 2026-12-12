@@ -5,6 +5,7 @@ import { useMutation, useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import type { SubmitEvent } from "react";
 import CommonButton from "@/components/common/CommonButton";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import InputField from "@/components/common/InputField";
 import Loader from "@/components/common/Loader";
@@ -53,6 +54,7 @@ function CvDetailsPage() {
 
   return (
     <FlexWrapper className="w-full">
+      {error && <ErrorSpan errorMessage={error.message} />}
       <form
         className="w-full flex flex-col items-center gap-5"
         onSubmit={handleUpdate}
