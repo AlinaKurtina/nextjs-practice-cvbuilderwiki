@@ -1,4 +1,5 @@
 import { EllipsisVertical } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { type ComponentProps, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,7 +12,6 @@ import {
 import type { CvData } from "@/types";
 import DeleteCvTrigger from "./DeleteCvTrigger";
 import UpdateCvTrigger from "./UpdateCvTrigger";
-import { useRouter } from "next/navigation";
 
 function DropdownTrigger({ ...props }: ComponentProps<"button">) {
   return (

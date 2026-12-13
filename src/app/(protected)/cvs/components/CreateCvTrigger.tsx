@@ -1,6 +1,7 @@
 import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import Loader from "@/components/common/Loader";
 import { getCurrentUserId } from "@/lib/utils";
 import CvDialog from "./CvDialog";
@@ -39,6 +40,7 @@ function CreateCvTrigger() {
   return (
     <>
       {loading && <Loader />}
+      {error && <ErrorSpan errorMessage={error.message} />}
       <CvDialog
         handleSubmit={handleCreate}
         dialogTitle="Create CV"

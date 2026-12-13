@@ -60,11 +60,23 @@ interface LanguageData {
 }
 
 interface CvData {
-  id: idType
+  id: idType;
   name: string;
   education: string;
   employee: string;
   description: string;
+}
+
+interface ProjectData {
+  id: idType;
+  name: string;
+  domain: string;
+  start_date: string;
+  end_date: string;
+  description: string;
+  environment?: string;
+  roles?: string[];
+  responsibilities?: string[];
 }
 
 type AuthRoute = "signIn" | "signUp";
@@ -89,5 +101,6 @@ export type {
   Proficiency,
   LanguageData,
   CvData,
-  idType
+  idType,
+  ProjectData,
 };
