@@ -17,10 +17,12 @@ interface Props extends PropsWithPlaceholder {
   props?: React.ComponentProps<"select">;
   isDisabled?: boolean;
   name?: string;
-  onValueChange: (
-    value: string | null | number,
-    eventDetails: SelectRootChangeEventDetails,
-  ) => void;
+  onValueChange?:
+    | ((
+        value: string | null | number,
+        eventDetails: SelectRootChangeEventDetails,
+      ) => void)
+    | ((value: string) => void);
   value?: string | null | number;
 }
 

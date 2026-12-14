@@ -6,25 +6,27 @@ import { Textarea } from "../ui/textarea";
 interface Props extends PropsWithPlaceholder {
   name: string;
   defaultValue?: string;
+  isDisabled?: boolean 
 }
 
-function TextField({ name, placeholder, defaultValue }: Props) {
+function TextField({ name, placeholder, defaultValue, isDisabled }: Props) {
   return (
     <FlexWrapper className="group flex-col items-start relative w-full max-w-140">
       <label
-        htmlFor={name}
+        htmlFor={placeholder}
         className={cn(
           "block text-xs mb-1 transition-opacity duration-150 text-(--input-label)",
           "opacity-0 group-focus-within:opacity-100 group-has-[textarea:not(:placeholder-shown)]:opacity-100 group-has-[textarea:disabled]:opacity-100",
         )}
       >
-        {name}
+        {placeholder}
       </label>
 
       <Textarea
         name={name}
         placeholder={placeholder}
         defaultValue={defaultValue}
+        disabled={isDisabled}
         className={cn(
           "w-full min-h-32 p-3 rounded-none bg-transparent text-sm leading-relaxed text-(--input-text)",
           "border border-(--input-border) shadow-none outline-none ring-0 focus-visible:ring-0",

@@ -6,8 +6,8 @@ function CvProjectTableRow({
   id,
   name,
   domain,
-  startDate,
-  endDate,
+  start_date,
+  end_date,
   description,
   responsibilities,
 }: ProjectData) {
@@ -16,8 +16,8 @@ function CvProjectTableRow({
       <TableRow className="border-(--main-gray) border-t border-b-0">
         <TableCell className="py-4">{name}</TableCell>
         <TableCell>{domain}</TableCell>
-        <TableCell>{startDate}</TableCell>
-        <TableCell>{endDate}</TableCell>
+        <TableCell>{start_date}</TableCell>
+        <TableCell>{end_date}</TableCell>
         <TableCell>:</TableCell>
       </TableRow>
       <TableRow className="border-none text-(--main-gray-dark)">

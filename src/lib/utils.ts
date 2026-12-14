@@ -42,9 +42,6 @@ function extractByKey(arr: any[], key: string) {
   if (arr === undefined || arr.length === 0) return;
   return arr.map((item) => item[key]);
 }
-
-
-
 export {
   catchError,
   logout,
