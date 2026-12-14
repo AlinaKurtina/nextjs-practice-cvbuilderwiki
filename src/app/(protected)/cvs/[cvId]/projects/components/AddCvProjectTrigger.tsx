@@ -3,16 +3,10 @@ import { useMutation, useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 import AddButton from "@/app/(protected)/employees/[employeeId]/components/Dialog/AddButton";
-import MyDialog from "@/app/(protected)/employees/[employeeId]/components/Dialog/Dialog";
-import DatePickerField from "@/components/common/DatePickerField";
-import FlexWrapper from "@/components/common/FlexWrapper";
-import InputField from "@/components/common/InputField";
-import MultiSelectField from "@/components/common/MultiSelectField";
-import MySelection from "@/components/common/Selection";
-import TextField from "@/components/common/TextField";
-import { Field } from "@/components/ui/field";
 import { extractByKey } from "@/lib/utils";
 import type { ProjectData } from "@/types";
+import CvProjectDialog from "./CvProjectDialog";
+import { normalizeResps } from "../utils";
 
 const ADD_CV_PROJECT = gql`
 mutation addCvProject($input: AddCvProjectInput!) {
@@ -68,19 +62,16 @@ function AddCvProjectTrigger({ projects }: Props) {
   function handleAdd(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    const respNormalized = String(formData.get("responsibilities"))
-      .split(",")
-      .map((resp: string) => resp.trim());
     try {
       addCvProject({
         variables: {
           input: {
             cvId: params.cvId,
-            projectId: 2,
+            projectId: selectedProject?.id,
             start_date: formData.get("start_date"),
             end_date: formData.get("end_date"),
             roles: formData.get("roles"),
-            responsibilities: respNormalized,
+            responsibilities: normalizeResps(formData.get("responsibilities")),
           },
         },
       });
@@ -90,75 +81,20 @@ function AddCvProjectTrigger({ projects }: Props) {
   }
 
   return (
-    <MyDialog
+    <CvProjectDialog
       dialogTitle="Add project"
       action="ADD"
-      isLoading={loading}
-      handleSubmit={handleAdd}
       buttonTrigger={<AddButton item="PROJECT" className="text-(--main-red)" />}
-    >
-      <FlexWrapper className="flex-col">
-        <FlexWrapper className="items-center gap-2">
-          <Field>
-            <MySelection
-              selectionItems={extractByKey(projects, "name") as string[]}
-              placeholder="Name"
-              name="Name"
-              onValueChange={handleProjectSelection}
-            />
-          </Field>
-          <Field key={selectedProject?.domain ?? "domain"}>
-            <InputField
-              isDisabled={true}
-              defaultValue={selectedProject?.domain}
-              placeholder="Domain"
-              type="text"
-            />
-          </Field>
-        </FlexWrapper>
-        <FlexWrapper className="items-center gap-2">
-          <Field>
-            <DatePickerField name="start_date" placeholder="Start Date" />
-          </Field>
-          <Field>
-            <DatePickerField name="end_date" placeholder="End Date" />
-          </Field>
-        </FlexWrapper>
-      </FlexWrapper>
-      <FlexWrapper className="flex-col">
-        <Field key={selectedProject?.description ?? "desc"}>
-          <TextField
-            name="description"
-            placeholder="Description"
-            defaultValue={selectedProject?.description}
-            isDisabled={true}
-          />
-        </Field>
-        <Field key={selectedProject?.environment ?? "env"}>
-          <MySelection
-            selectionItems={[]}
-            isDisabled={true}
-            name="environment"
-            placeholder="Environment"
-            value={selectedProject?.environment}
-          />
-        </Field>
-        <Field>
-          <MultiSelectField
-            name="roles"
-            placeholder="Roles"
-            items={extractByKey(data?.positions.items, "name") as string[]}
-          />
-        </Field>
-        <Field>
-          <InputField
-            name="responsibilities"
-            placeholder="Responsibilities"
-            type="text"
-          />
-        </Field>
-      </FlexWrapper>
-    </MyDialog>
+      handleSubmit={handleAdd}
+      projects={extractByKey(projects, "name") as string[]}
+      isForUpdate={false}
+      domain={selectedProject?.domain ?? "domain"}
+      description={selectedProject?.description ?? "desc"}
+      environment={selectedProject?.environment ?? "env"}
+      roles={extractByKey(data?.positions.item, "name")}
+      isLoading={loading || positionsLoading}
+      handleProjectSelection={handleProjectSelection}
+    />
   );
 }
 

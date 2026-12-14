@@ -68,7 +68,7 @@ interface CvData {
 }
 
 interface ProjectData {
-  id: idType;
+  id?: idType;
   name: string;
   domain: string;
   start_date: string;
@@ -77,6 +77,11 @@ interface ProjectData {
   environment?: string;
   roles?: string[];
   responsibilities?: string[];
+}
+
+interface Action {
+  title: string;
+  callback: () => void;
 }
 
 type AuthRoute = "signIn" | "signUp";
@@ -103,4 +108,5 @@ export type {
   CvData,
   idType,
   ProjectData,
+  Action
 };

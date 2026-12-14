@@ -1,29 +1,9 @@
-import { EllipsisVertical } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { type ComponentProps, useState } from "react";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import type { CvData } from "@/types";
+import { useState } from "react";
+import OptionsDropdown from "@/components/common/OptionsDropdown";
+import type { Action, CvData } from "@/types";
 import DeleteCvTrigger from "./DeleteCvTrigger";
 import UpdateCvTrigger from "./UpdateCvTrigger";
-
-function DropdownTrigger({ ...props }: ComponentProps<"button">) {
-  return (
-    <Button {...props} variant="ghost">
-      <EllipsisVertical
-        color="#626262"
-        size={17}
-        className="hover:border-(--main-gray) hover:border rounded-full"
-      />
-    </Button>
-  );
-}
 
 function CvOptionsDropdown({
   name,
@@ -35,7 +15,7 @@ function CvOptionsDropdown({
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const router = useRouter();
 
-  const CV_ACTIONS = [
+  const CV_ACTIONS: Action[] = [
     {
       title: "View",
       callback: () => {
@@ -66,22 +46,7 @@ function CvOptionsDropdown({
           setOpen={setOpenDeleteDialog}
         />
       )}
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<DropdownTrigger />}></DropdownMenuTrigger>
-        <DropdownMenuContent className="rounded-none p-0 border-(--main-gray-dark)/50 border-1">
-          <DropdownMenuGroup>
-            {CV_ACTIONS.map((action) => (
-              <DropdownMenuItem
-                key={action.title}
-                className="rounded-none p-2 text-(--main-gray-dark) hover:bg-(--main-white)"
-                onClick={action.callback}
-              >
-                {action.title}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <OptionsDropdown actions={CV_ACTIONS} />
     </>
   );
 }

@@ -58,14 +58,14 @@ function CvProjectsPage() {
   const params = useParams();
   const { data, loading, error } = useQuery(GET_ALL_CV_PROJECTS, {
     variables: {
-        input: {
-          search: "",
-          sort_order: "",
-          sort_by: "",
-          page: 1,
-          limit: 100,
-        },
+      input: {
+        search: "",
+        sort_order: "",
+        sort_by: "",
+        page: 1,
+        limit: 100,
       },
+    },
   });
   const {
     data: additionalData,
@@ -80,11 +80,15 @@ function CvProjectsPage() {
 
   if (isLoading) return <Loader />;
 
-  const projectsMap = new Map(data?.projects?.items.map((pj: ProjectData) => [pj.name, pj]));
-  const mergedProjectData = additionalData?.cv?.projects.map((pj: ProjectData) => ({
-    ...pj,
-    ...projectsMap.get(pj.name) ?? {}
-  }))
+  const projectsMap = new Map(
+    data?.projects?.items.map((pj: ProjectData) => [pj.name, pj]),
+  );
+  const mergedProjectData = additionalData?.cv?.projects.map(
+    (pj: ProjectData) => ({
+      ...pj,
+      ...(projectsMap.get(pj.name) ?? {}),
+    }),
+  );
 
   return (
     <FlexWrapper className="flex-col">

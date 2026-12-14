@@ -1,9 +1,9 @@
 import { TableCell, TableRow } from "@/components/ui/table";
 import type { ProjectData } from "@/types";
+import CvProjectOptionsDropdown from "./CvProjectOptionsDropdown";
 import ResponsibilitySpan from "./ResponsibilitySpan";
 
 function CvProjectTableRow({
-  id,
   name,
   domain,
   start_date,
@@ -18,15 +18,18 @@ function CvProjectTableRow({
         <TableCell>{domain}</TableCell>
         <TableCell>{start_date}</TableCell>
         <TableCell>{end_date}</TableCell>
-        <TableCell>:</TableCell>
+        <TableCell>
+          <CvProjectOptionsDropdown
+            name={name}
+          />
+        </TableCell>
       </TableRow>
       <TableRow className="border-none text-(--main-gray-dark)">
         <TableCell
           colSpan={5}
-          className="whitespace-normal break-words pt-0 pb-4"
+          className="whitespace-normal wrap-break-word pt-0 pb-4"
         >
           <p className="leading-relaxed">{description}</p>
-
           {responsibilities && responsibilities.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
               {responsibilities.map((res) => (
