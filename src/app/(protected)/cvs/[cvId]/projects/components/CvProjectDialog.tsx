@@ -57,14 +57,14 @@ function CvProjectDialog({
               name="Name"
               onValueChange={handleProjectSelection}
               isDisabled={isForUpdate}
-              value={isForUpdate ? name : null}
+              value={isForUpdate ? name : undefined}
             />
           </Field>
           <Field key={domain}>
             <InputField
               isDisabled={true}
               defaultValue={domain}
-              placeholder="Domain"
+              placeholder={domain ?? ""}
               type="text"
             />
           </Field>
@@ -82,7 +82,7 @@ function CvProjectDialog({
         <Field key={description}>
           <TextField
             name="description"
-            placeholder="Description"
+            placeholder={description ?? ""}
             defaultValue={description}
             isDisabled={true}
           />
@@ -92,7 +92,7 @@ function CvProjectDialog({
             selectionItems={[]}
             isDisabled={true}
             name="environment"
-            placeholder="Environment"
+            placeholder={environment ?? ""}
             value={environment}
           />
         </Field>

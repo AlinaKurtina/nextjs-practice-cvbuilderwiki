@@ -50,7 +50,9 @@ function useProjectData(
     data: projectsData,
     loading: projectsLoading,
     error: projectsError,
-  } = useQuery(GET_ALL_CV_PROJECTS, searchParams);
+  } = useQuery(GET_ALL_CV_PROJECTS, {
+    variables: { input: searchParams },
+  });
   const {
     data: cvProjectsData,
     loading: cvProjectsDataLoading,
@@ -65,22 +67,23 @@ function useProjectData(
   );
 
   // full info only on projects ALREADY in CV
-  const mergedCVProjectData = cvProjectsData?.cv?.projects.map(
-    (pj: ProjectData) => ({
-      ...pj,
+  const mergedCVProjectData = cvProjectsData?.cv?.projects
+    .filter((pj: ProjectData) => projectsMap.has(pj.name))
+    .map((pj: ProjectData) => ({
       ...(projectsMap.get(pj.name) ?? {}),
-    }),
-  );
+      ...pj,
+    }));
 
   // full info on ALL projects
+  const cvProjectsMap = new Map(
+    cvProjectsData?.projects?.items.map((pj: ProjectData) => [pj.name, pj]),
+  );
   const mergedAllProjectData = projectsData?.projects?.items.map(
     (pj: ProjectData) => ({
+      ...(cvProjectsMap.get(pj.name) ?? {}),
       ...pj,
-      ...(new Map(
-        projectsData?.projects?.items.map((pj: ProjectData) => [pj.name, pj]),
-      ).get(pj.name) ?? {}),
     }),
-  );
+  ); // maybe i should've left this as bug eye emoji
 
   const findByName = (name: string) => {
     return (

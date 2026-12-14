@@ -88,9 +88,9 @@ function AddCvProjectTrigger({ projects }: Props) {
       handleSubmit={handleAdd}
       projects={extractByKey(projects, "name") as string[]}
       isForUpdate={false}
-      domain={selectedProject?.domain ?? "domain"}
-      description={selectedProject?.description ?? "desc"}
-      environment={selectedProject?.environment ?? "env"}
+      domain={selectedProject?.domain ?? "Domain"}
+      description={selectedProject?.description ?? "Description"}
+      environment={selectedProject?.environment ?? "Environment"}
       roles={extractByKey(data?.positions.item, "name")}
       isLoading={loading || positionsLoading}
       handleProjectSelection={handleProjectSelection}
