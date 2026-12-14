@@ -1,6 +1,7 @@
 import { useState } from "react";
 import OptionsDropdown from "@/components/common/OptionsDropdown";
 import type { Action } from "@/types";
+import RemoveCvProject from "./RemoveCvProject";
 import UpdateCvProjectTrigger from "./UpdateCvProjectTrigger";
 
 interface Props {
@@ -31,7 +32,13 @@ function CvProjectOptionsDropdown({ name }: Props) {
           setOpen={setOpenUpdateDialog}
         />
       )}
-      {}
+      {openDeleteDialog && (
+        <RemoveCvProject
+          name={name}
+          open={openDeleteDialog}
+          setOpen={setOpenDeleteDialog}
+        />
+      )}
       <OptionsDropdown actions={CV_PROJECT_OPTIONS} />
     </>
   );

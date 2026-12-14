@@ -59,7 +59,7 @@ function MyDialog({
               }
             />
             <CommonButton className="w-30" type="submit" disabled={isLoading}>
-              {action}
+              {isLoading ? "PROCESSING..." : action}
             </CommonButton>
           </DialogFooter>
         </form>

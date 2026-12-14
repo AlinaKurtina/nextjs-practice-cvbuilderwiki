@@ -5,8 +5,8 @@ import { type SubmitEvent, useState } from "react";
 import AddButton from "@/app/(protected)/employees/[employeeId]/components/Dialog/AddButton";
 import { extractByKey } from "@/lib/utils";
 import type { ProjectData } from "@/types";
-import CvProjectDialog from "./CvProjectDialog";
 import { normalizeResps } from "../utils";
+import CvProjectDialog from "./CvProjectDialog";
 
 const ADD_CV_PROJECT = gql`
 mutation addCvProject($input: AddCvProjectInput!) {
