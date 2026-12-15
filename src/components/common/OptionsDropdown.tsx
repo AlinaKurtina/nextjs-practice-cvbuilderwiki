@@ -1,5 +1,5 @@
 import { EllipsisVertical } from "lucide-react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, JSX } from "react";
 import type { Action } from "@/types";
 import { Button } from "../ui/button";
 import {
@@ -24,12 +24,15 @@ function DropdownTrigger({ ...props }: ComponentProps<"button">) {
 
 interface Props {
   actions: Action[];
+  buttonTrigger?: JSX.Element;
 }
 
-function OptionsDropdown({ actions }: Props) {
+function OptionsDropdown({ actions, buttonTrigger }: Props) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<DropdownTrigger />}></DropdownMenuTrigger>
+      <DropdownMenuTrigger
+        render={buttonTrigger ? buttonTrigger : <DropdownTrigger />}
+      ></DropdownMenuTrigger>
       <DropdownMenuContent className="rounded-none p-0 border-(--main-gray-dark)/50 border">
         <DropdownMenuGroup>
           {actions.map((action) => (

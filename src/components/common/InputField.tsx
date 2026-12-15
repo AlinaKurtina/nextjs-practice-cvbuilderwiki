@@ -16,6 +16,7 @@ interface Props extends PropsWithPlaceholder {
   name?: string;
   value?: string;
   required?: boolean;
+  className?: string;
 }
 
 function InputField({
@@ -30,12 +31,18 @@ function InputField({
   name,
   value,
   required,
+  className,
   ...props
 }: Props) {
   const displayLabel = label ?? placeholder;
 
   return (
-    <FlexWrapper className="group flex-col items-start relative w-full max-w-140">
+    <FlexWrapper
+      className={cn(
+        "group flex-col items-start relative w-full max-w-140",
+        className,
+      )}
+    >
       {displayLabel && (
         <label
           htmlFor={name}

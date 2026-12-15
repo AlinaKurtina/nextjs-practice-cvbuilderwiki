@@ -12,7 +12,7 @@ import { NavigationMenu } from "@/components/ui/navigation-menu";
 import { ROUTES } from "@/lib/routes";
 import NavItem from "./NavItem";
 import ToggleBar from "./ToggleBar";
-import UserInfo from "./UserInfo";
+import UserInfoOptionsDropdown from "./UserInfo/UserInfoOptionsDropdown";
 
 interface NavLink {
   title: string;
@@ -74,7 +74,7 @@ function NavBar() {
                 ),
               )}
             </NavigationMenu>
-            <UserInfo />
+            <UserInfoOptionsDropdown />
           </>
         )}
       </FlexWrapper>

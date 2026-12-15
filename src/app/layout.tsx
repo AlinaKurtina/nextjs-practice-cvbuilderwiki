@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "next-themes";
 import { ApolloWrapper } from "@/lib/ApolloWrapper";
 import { cn } from "@/lib/utils";
 
@@ -18,9 +19,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn(roboto.className)}>
+    <html lang="en" className={cn(roboto.className)} suppressHydrationWarning>
       <body>
-        <ApolloWrapper>{children}</ApolloWrapper>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <ApolloWrapper>{children}</ApolloWrapper>
+        </ThemeProvider>
       </body>
     </html>
   );
