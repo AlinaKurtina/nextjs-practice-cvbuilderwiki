@@ -3,8 +3,8 @@ import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import Loader from "@/components/common/Loader";
-import AddDialogTrigger from "../../components/Dialog/AddDialogTrigger";
-import type { DialogProps } from "../../components/Dialog/Dialog";
+import AddDialogTrigger from "../../../../../../components/common/Dialog/AddDialogTrigger";
+import type { DialogProps } from "../../../../../../components/common/Dialog/Dialog";
 import useLanguagesData, {
   ALL_PROFICIENCY_LEVELS,
 } from "../hooks/useLanguagesData";
@@ -58,7 +58,6 @@ function UpdateProfileLanguage({ langName, open, setOpen }: Props) {
         selectionItemsValues={ALL_PROFICIENCY_LEVELS}
         dialogTitle="Update languages"
         item={langName}
-        isDisabled={true}
         itemValue="Language Proficiency"
         selectionItems={[]}
         action="UPDATE"

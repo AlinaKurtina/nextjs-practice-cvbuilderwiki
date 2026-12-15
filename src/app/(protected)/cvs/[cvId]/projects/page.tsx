@@ -16,6 +16,7 @@ import type { idType, ProjectData } from "@/types";
 import AddCvProjectTrigger from "./components/AddCvProjectTrigger";
 import CvProjectTableRow from "./components/CvProjectTableRow";
 import useProjectData from "./hooks/useProjectData";
+import EmptyTable from "@/app/(protected)/employees/components/EmptyTable";
 
 const SORTABLE_COLUMNS = ["Name", "Domain", "Start Date", "End Date"];
 
@@ -44,7 +45,7 @@ function CvProjectsPage() {
     <>
       {loading && <Loader />}
       <FlexWrapper className="flex-col">
-        <FlexWrapper className="w-full justify-between pr-15">
+        <FlexWrapper className="w-full justify-between pr-15 mb-1">
           <SearchBar
             placeholder="Search"
             searchValue={visibleInput}
@@ -69,18 +70,22 @@ function CvProjectsPage() {
             ))}
           </MyTableHeader>
           <TableBody>
-            {mergedCVProjectData?.map((pj: ProjectData) => (
-              <CvProjectTableRow
-                key={pj.id}
-                id={pj.id}
-                name={pj.name}
-                domain={pj.domain}
-                start_date={pj.start_date}
-                end_date={pj.end_date}
-                description={pj.description}
-                responsibilities={pj.responsibilities}
-              />
-            ))}
+            {mergedCVProjectData?.length !== 0 ? (
+              mergedCVProjectData?.map((pj: ProjectData) => (
+                <CvProjectTableRow
+                  key={pj.id}
+                  id={pj.id}
+                  name={pj.name}
+                  domain={pj.domain}
+                  start_date={pj.start_date}
+                  end_date={pj.end_date}
+                  description={pj.description}
+                  responsibilities={pj.responsibilities}
+                />
+              ))
+            ) : (
+              <EmptyTable />
+            )}
           </TableBody>
         </MyTable>
       </FlexWrapper>

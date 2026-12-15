@@ -1,8 +1,7 @@
-import AddButton from "@/app/(protected)/employees/[employeeId]/components/Dialog/AddButton";
-import MyDialog, {
-  type DialogProps,
-} from "@/app/(protected)/employees/[employeeId]/components/Dialog/Dialog";
+import type { Key } from "react";
 import DatePickerField from "@/components/common/DatePickerField";
+import AddButton from "@/components/common/Dialog/AddButton";
+import MyDialog, { type DialogProps } from "@/components/common/Dialog/Dialog";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import InputField from "@/components/common/InputField";
 import MultiSelectField from "@/components/common/MultiSelectField";
@@ -64,7 +63,7 @@ function CvProjectDialog({
             <InputField
               isDisabled={true}
               defaultValue={domain}
-              placeholder={domain ?? ""}
+              placeholder="Domain"
               type="text"
             />
           </Field>
@@ -82,18 +81,22 @@ function CvProjectDialog({
         <Field key={description}>
           <TextField
             name="description"
-            placeholder={description ?? ""}
+            placeholder="Description"
             defaultValue={description}
             isDisabled={true}
           />
         </Field>
-        <Field key={environment}>
-          <MySelection
-            selectionItems={[]}
+        <Field key={environment as Key}>
+          <MultiSelectField
             isDisabled={true}
             name="environment"
-            placeholder={environment ?? ""}
-            value={environment}
+            placeholder="Environment"
+            defaultValue={
+              environment === "Environment"
+                ? undefined
+                : (environment as string[])
+            }
+            items={[]}
           />
         </Field>
         <Field>

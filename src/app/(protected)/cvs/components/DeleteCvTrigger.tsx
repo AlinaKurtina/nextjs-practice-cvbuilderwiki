@@ -4,7 +4,7 @@ import FlexWrapper from "@/components/common/FlexWrapper";
 import type { CvData } from "@/types";
 import MyDialog, {
   type DialogProps,
-} from "../../employees/[employeeId]/components/Dialog/Dialog";
+} from "../../../../components/common/Dialog/Dialog";
 
 const DELETE_CV = gql`
 mutation deleteCv($input: DeleteCvInput!) {
@@ -20,6 +20,7 @@ function DeleteCvTrigger({ name, id, open, setOpen }: Props) {
   const [deleteCv, { loading, error }] = useMutation(DELETE_CV);
 
   function handleDelete() {
+    // FIXME: try catch блоки тут бесполезны, так как кроме мутации ничего нету. Пройтись по приложению и почистить все места
     try {
       deleteCv({
         variables: {

@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
-import RemoveButton from "@/app/(protected)/employees/[employeeId]/components/Dialog/RemoveButton";
 import { useSkillsStore } from "@/app/(protected)/employees/[employeeId]/skills/stores";
+import RemoveButton from "@/components/common/Dialog/RemoveButton";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import type { CvId } from "./AddCvSkill";
 

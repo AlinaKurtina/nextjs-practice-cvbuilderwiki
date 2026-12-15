@@ -1,10 +1,10 @@
 import InputField from "@/components/common/InputField";
 import TextField from "@/components/common/TextField";
-import AddButton from "../../employees/[employeeId]/components/Dialog/AddButton";
-import type { AddDialogProps } from "../../employees/[employeeId]/components/Dialog/AddDialogTrigger";
+import AddButton from "../../../../components/common/Dialog/AddButton";
+import type { AddDialogProps } from "../../../../components/common/Dialog/AddDialogTrigger";
 import MyDialog, {
   type DialogProps,
-} from "../../employees/[employeeId]/components/Dialog/Dialog";
+} from "../../../../components/common/Dialog/Dialog";
 
 interface Props extends Partial<DialogProps>, Partial<AddDialogProps> {
   defaultNameValue?: string;

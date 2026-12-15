@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
-import type { LanguageData, Mastery } from "@/types";
-import SelectableWrapper from "../../components/Dialog/SelectableWrapper";
-import ProgressBar from "../../skills/components/ProgressBar";
+import type { LanguageData, Proficiency } from "@/types";
+import SelectableWrapper from "../../../../../../components/common/Dialog/SelectableWrapper";
+import ProgressBar, {
+  type IndicatorValuesType,
+} from "../../../../../../components/common/ProgressBar";
 import useLanguagesStore from "../stores";
 import UpdateProfileLanguage from "./UpdateProfileLanguage";
 
@@ -11,14 +13,14 @@ interface Props {
   langCategory: string;
 }
 
-const PROFICIENCY_TO_MASTERY = {
-  A1: "Novice",
-  A2: "Novice",
-  B1: "Advanced",
-  B2: "Competent",
-  C1: "Competent",
-  C2: "Proficient",
-  Native: "Expert",
+const PROFICIENCY_TO_INDICATOR_VALUE: Record<Proficiency, IndicatorValuesType> = {
+  A1: 1,
+  A2: 1,
+  B1: 2,
+  B2: 3,
+  C1: 3,
+  C2: 4,
+  Native: 5,
 };
 
 function LanguageCategory({ langArr, langCategory }: Props) {
@@ -38,7 +40,7 @@ function LanguageCategory({ langArr, langCategory }: Props) {
             >
               <ProgressBar
                 name={lang.name}
-                mastery={PROFICIENCY_TO_MASTERY[lang.proficiency] as Mastery}
+                indicatorValue={PROFICIENCY_TO_INDICATOR_VALUE[lang.proficiency]}
               />
             </SelectableWrapper>
             <UpdateProfileLanguage

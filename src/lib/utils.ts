@@ -1,5 +1,48 @@
 export { cn } from "cn";
 
+async function refreshTokens(): Promise<string> {
+  const raw = localStorage.getItem("userData");
+  const userData = raw ? JSON.parse(raw) : null;
+  const refreshToken = userData?.refresh_token;
+
+  if (!refreshToken) throw new Error("No refresh token");
+
+  // biome-ignore lint/style/noNonNullAssertion: there's no way it would be null
+  const res = await fetch(process.env.NEXT_PUBLIC_GRAPHQL_URL!, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${refreshToken}`,
+    },
+    body: JSON.stringify({
+      query: `
+        mutation updateToken {
+          updateToken {
+            access_token
+            refresh_token
+          }
+        }
+      `,
+    }),
+  });
+
+  const { data, errors } = await res.json();
+  if (errors || !data?.updateToken?.access_token) {
+    throw new Error("Refresh failed");
+  }
+
+  localStorage.setItem(
+    "userData",
+    JSON.stringify({
+      ...userData,
+      access_token: data.updateToken.access_token,
+      refresh_token: data.updateToken.refresh_token,
+    }),
+  );
+
+  return data.updateToken.access_token;
+}
+
 function catchError<T extends Record<string, string>>(
   errorMessage: string,
   map: T,
@@ -49,4 +92,5 @@ export {
   fileToBase64,
   getCurrentUserId,
   extractByKey,
+  refreshTokens,
 };

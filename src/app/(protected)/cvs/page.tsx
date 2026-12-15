@@ -103,6 +103,7 @@ function CVPage() {
             <EmptyTable />
           )}
         </TableBody>
+        {/*   FIXME: пагинацию вынести из таблицы */}
       </MyTable>
     </FlexWrapper>
   );

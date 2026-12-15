@@ -2,9 +2,7 @@ import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import type { SubmitEvent } from "react";
-import MyDialog, {
-  type DialogProps,
-} from "@/app/(protected)/employees/[employeeId]/components/Dialog/Dialog";
+import MyDialog, { type DialogProps } from "@/components/common/Dialog/Dialog";
 import useProjectData, {
   GET_ALL_CV_PROJECTS,
   GET_USER_CV_PROJECTS,

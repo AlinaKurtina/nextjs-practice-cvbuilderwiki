@@ -22,7 +22,7 @@ function AllSkillsPage({
   isCurrentUser = true,
   addSkillButton,
   removeSkillsButton,
-  isProfile
+  isProfile,
 }: Props) {
   return (
     <FlexWrapper className="flex-col overflow-y-scroll max-h-[80dvh]">

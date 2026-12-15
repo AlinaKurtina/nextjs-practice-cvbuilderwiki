@@ -1,10 +1,15 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
-import { useMutation, useQuery } from "@apollo/client/react";
+import { gql } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
-import AddButton from "@/app/(protected)/employees/[employeeId]/components/Dialog/AddButton";
+import AddButton from "@/components/common/Dialog/AddButton";
 import { extractByKey } from "@/lib/utils";
 import type { ProjectData } from "@/types";
+import usePositionsData from "../hooks/usePositionsData";
+import useProjectData, {
+  GET_ALL_CV_PROJECTS,
+  GET_USER_CV_PROJECTS,
+} from "../hooks/useProjectData";
 import { normalizeResps } from "../utils";
 import CvProjectDialog from "./CvProjectDialog";
 
@@ -26,36 +31,23 @@ mutation addCvProject($input: AddCvProjectInput!) {
 }
 `;
 
-const POSITIONS: TypedDocumentNode = gql`
-query positions($input: SearchPaginationInput) {
-  positions(params: $input) {
-    items {
-      id
-      name
-    }
-  }
-}
-`;
-
 interface Props {
   projects: ProjectData[];
 }
 
 function AddCvProjectTrigger({ projects }: Props) {
-  const [addCvProject, { loading, error }] = useMutation(ADD_CV_PROJECT);
-  const {
-    data,
-    loading: positionsLoading,
-    error: positionsError,
-  } = useQuery(POSITIONS);
+  const [addCvProject, { loading, error }] = useMutation(ADD_CV_PROJECT, {
+    refetchQueries: [GET_ALL_CV_PROJECTS, GET_USER_CV_PROJECTS],
+  });
+  const { positions, positionsLoading, positionsError } = usePositionsData();
   const params = useParams();
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(
     null,
   );
+  const { findByName } = useProjectData();
 
   function handleProjectSelection(value: string) {
-    const selectedProjectData =
-      projects?.find((pj: ProjectData) => pj.name === value) ?? null;
+    const selectedProjectData = findByName(value);
     setSelectedProject(selectedProjectData);
   }
 
@@ -84,14 +76,16 @@ function AddCvProjectTrigger({ projects }: Props) {
     <CvProjectDialog
       dialogTitle="Add project"
       action="ADD"
-      buttonTrigger={<AddButton item="PROJECT" className="text-(--main-red)" />}
+      buttonTrigger={
+        <AddButton item="PROJECT" className="text-button-primary" />
+      }
       handleSubmit={handleAdd}
       projects={extractByKey(projects, "name") as string[]}
       isForUpdate={false}
       domain={selectedProject?.domain ?? "Domain"}
       description={selectedProject?.description ?? "Description"}
       environment={selectedProject?.environment ?? "Environment"}
-      roles={extractByKey(data?.positions.item, "name")}
+      roles={positions}
       isLoading={loading || positionsLoading}
       handleProjectSelection={handleProjectSelection}
     />

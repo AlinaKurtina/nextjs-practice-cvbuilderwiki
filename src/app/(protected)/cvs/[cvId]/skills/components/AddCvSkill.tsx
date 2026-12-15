@@ -1,10 +1,10 @@
 import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
-import AddDialogTrigger from "@/app/(protected)/employees/[employeeId]/components/Dialog/AddDialogTrigger";
 import useSkillData, {
   ALL_MASTERY_LEVELS,
 } from "@/app/(protected)/employees/[employeeId]/skills/hooks/useSkillData";
+import AddDialogTrigger from "@/components/common/Dialog/AddDialogTrigger";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import type { idType } from "@/types";
 import { GET_CV_SKILLS } from "../page";

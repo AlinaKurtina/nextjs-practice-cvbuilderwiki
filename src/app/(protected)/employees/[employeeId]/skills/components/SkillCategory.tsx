@@ -3,10 +3,12 @@ import { useQuery } from "@apollo/client/react";
 import React, { useState } from "react";
 import UpdateCvSkill from "@/app/(protected)/cvs/[cvId]/skills/components/UpdateCvSkill";
 import FlexWrapper from "@/components/common/FlexWrapper";
-import type { SkillData } from "@/types";
-import SelectableWrapper from "../../components/Dialog/SelectableWrapper";
+import type { Mastery, SkillData } from "@/types";
+import SelectableWrapper from "../../../../../../components/common/Dialog/SelectableWrapper";
+import ProgressBar, {
+  type IndicatorValuesType,
+} from "../../../../../../components/common/ProgressBar";
 import { useSkillsStore } from "../stores";
-import ProgressBar from "./ProgressBar";
 import UpdateProfileSkill from "./UpdateProfileSkill";
 
 interface Props {
@@ -24,6 +26,14 @@ query skillCategories {
   }
 }
 `;
+
+const MASTERY_TO_INDICATOR_VALUES: Record<Mastery, IndicatorValuesType> = {
+  Novice: 1,
+  Competent: 2,
+  Advanced: 3,
+  Proficient: 4,
+  Expert: 5,
+};
 
 function SkillCategory({ skillCategory, skillsArr, isProfile }: Props) {
   const { data, loading } = useQuery(GET_CATEGORIES);
@@ -52,7 +62,10 @@ function SkillCategory({ skillCategory, skillsArr, isProfile }: Props) {
               areSelectable={areSelectable}
               handleUpdate={() => setOpenDialog(true)}
             >
-              <ProgressBar name={skill.name} mastery={skill.mastery} />
+              <ProgressBar
+                name={skill.name}
+                indicatorValue={MASTERY_TO_INDICATOR_VALUES[skill.mastery]}
+              />
             </SelectableWrapper>
             {isProfile ? (
               <UpdateProfileSkill

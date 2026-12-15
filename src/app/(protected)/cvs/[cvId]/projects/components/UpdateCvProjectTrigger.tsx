@@ -2,7 +2,7 @@ import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import type { SubmitEvent } from "react";
-import type { DialogProps } from "@/app/(protected)/employees/[employeeId]/components/Dialog/Dialog";
+import type { DialogProps } from "@/components/common/Dialog/Dialog";
 import type { idType } from "@/types";
 import usePositionsData from "../hooks/usePositionsData";
 import useProjectData, {

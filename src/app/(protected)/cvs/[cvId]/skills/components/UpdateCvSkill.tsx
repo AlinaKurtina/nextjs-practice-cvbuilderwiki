@@ -2,11 +2,11 @@ import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import type { SubmitEvent } from "react";
-import AddDialogTrigger from "@/app/(protected)/employees/[employeeId]/components/Dialog/AddDialogTrigger";
 import type { UpdateSkillProps } from "@/app/(protected)/employees/[employeeId]/skills/components/UpdateProfileSkill";
 import useSkillData, {
   ALL_MASTERY_LEVELS,
 } from "@/app/(protected)/employees/[employeeId]/skills/hooks/useSkillData";
+import AddDialogTrigger from "@/components/common/Dialog/AddDialogTrigger";
 import ErrorSpan from "@/components/common/ErrorSpan";
 
 const UPDATE_CV_SKILL = gql`

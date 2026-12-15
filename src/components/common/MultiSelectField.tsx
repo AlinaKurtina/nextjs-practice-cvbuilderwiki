@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { Check, ChevronDown, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import {
@@ -18,7 +18,7 @@ import type { PropsWithPlaceholder } from "@/types";
 
 interface Props extends PropsWithPlaceholder {
   name: string;
-  items: string[];
+  items: string[] | undefined;
   defaultValue?: string[];
   isDisabled?: boolean;
   error?: string;
@@ -64,7 +64,7 @@ export default function MultiSelectField({
         <ComboboxChips
           aria-invalid={Boolean(error)}
           className={cn(
-            "flex items-center justify-between w-full min-h-11 px-3 py-1.5 rounded-none bg-transparent shadow-none",
+            "flex items-center justify-between w-full min-h-11 px-2 py-1.5 rounded-none bg-transparent shadow-none",
             "border border-(--input-border) transition-colors focus-within:ring-0",
             "hover:border-(--input-border-hover) focus-within:border-(--input-border-hover)",
             isDisabled &&
@@ -81,16 +81,13 @@ export default function MultiSelectField({
                     <ComboboxChip
                       key={item}
                       className={cn(
-                        "inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs border transition-colors",
+                        "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs border transition-colors",
                         isDisabled
                           ? "border-(--input-disabled-text) text-(--input-disabled-text) bg-transparent"
                           : "border-(--input-border-hover) text-(--input-text) bg-white",
                       )}
                     >
                       <span>{item}</span>
-                      {!isDisabled && (
-                        <X className="size-3.5 text-(--main-gray-dark) hover:text-(--input-text) cursor-pointer" />
-                      )}
                     </ComboboxChip>
                   ))}
                   <ComboboxChipsInput
@@ -140,15 +137,6 @@ export default function MultiSelectField({
                   "data-selected:bg-(--select-option-active) data-selected:text-white",
                 )}
               >
-                <span
-                  className={cn(
-                    "grid place-items-center size-4 rounded-xs border transition-colors shrink-0",
-                    "border-(--main-gray-dark) bg-transparent",
-                    "group-data-selected/item:border-white",
-                  )}
-                >
-                  <Check className="size-3 text-white opacity-0 group-data-selected/item:opacity-100" />
-                </span>
                 <span>{item}</span>
               </ComboboxItem>
             )}

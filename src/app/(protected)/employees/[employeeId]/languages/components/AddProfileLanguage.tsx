@@ -1,10 +1,10 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
-import AddDialogTrigger from "../../components/Dialog/AddDialogTrigger";
-import useLanguagesData from "../hooks/useLanguagesData";
-import Loader from "@/components/common/Loader";
 import ErrorSpan from "@/components/common/ErrorSpan";
+import Loader from "@/components/common/Loader";
+import AddDialogTrigger from "../../../../../../components/common/Dialog/AddDialogTrigger";
+import useLanguagesData, { ALL_PROFICIENCY_LEVELS } from "../hooks/useLanguagesData";
 import { GET_USER_LANGUAGES } from "../page";
 
 const ADD_PROFILE_LANGUAGE: TypedDocumentNode = gql`
@@ -17,8 +17,6 @@ mutation addProfileLanguage($input: AddProfileLanguageInput!) {
   }
 }
 `;
-
-const ALL_PROFICIENCY_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", "Native"];
 
 function AddProfileLanguage() {
   const [addProfileLanguage, { loading, error }] = useMutation(

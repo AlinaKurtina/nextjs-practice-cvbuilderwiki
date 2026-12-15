@@ -29,7 +29,7 @@ function RemoveTrigger({ count, setSelectable, isDisabled, ...props }: Props) {
     >
       <span>REMOVE</span>
       {count !== 0 && (
-        <span className="bg-white rounded-full px-1 text-(--main-red)">
+        <span className="bg-white rounded-full px-1 text-button-primary">
           {count}
         </span>
       )}
@@ -72,7 +72,7 @@ function RemoveButton({
     <Button
       type="button"
       variant="ghost"
-      className="text-(--main-red) p-5 flex gap-2 items-center cursor-pointer"
+      className="text-button-primary p-5 flex gap-2 items-center cursor-pointer"
       {...props}
       onClick={() => setSelectable(true)}
     >

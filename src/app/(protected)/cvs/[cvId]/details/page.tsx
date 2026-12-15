@@ -32,25 +32,22 @@ function CvDetailsPage() {
   });
   const [updateCv] = useMutation(UPDATE_CV);
 
-  if (loading) return <Loader />;
-
   function handleUpdate(e: SubmitEvent<HTMLFormElement>) {
     const formData = new FormData(e.currentTarget);
-    try {
-      updateCv({
-        variables: {
-          input: {
-            cvId: params.cvId,
-            name: formData.get("Name"),
-            education: formData.get("Education"),
-            description: formData.get("Description"),
-          },
+
+    updateCv({
+      variables: {
+        input: {
+          cvId: params.cvId,
+          name: formData.get("Name"),
+          education: formData.get("Education"),
+          description: formData.get("Description"),
         },
-      });
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
   }
+
+  if (loading) return <Loader />;
 
   return (
     <FlexWrapper className="w-full">

@@ -4,7 +4,7 @@ import type { SubmitEvent } from "react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import Loader from "@/components/common/Loader";
 import { getCurrentUserId } from "@/lib/utils";
-import RemoveButton from "../../components/Dialog/RemoveButton";
+import RemoveButton from "../../../../../../components/common/Dialog/RemoveButton";
 import { GET_USER_SKILLS } from "../page";
 import { useSkillsStore } from "../stores";
 

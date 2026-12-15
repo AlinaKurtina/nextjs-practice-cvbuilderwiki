@@ -1,44 +1,53 @@
 import { Progress, ProgressLabel } from "@/components/ui/progress";
-import type { SkillData } from "@/types";
 
-const MASTERY_VALUES = {
-  Novice: {
+const INDICATOR_VALUES = {
+  1: {
     value: 20,
     track: "var(--mastery-novice-track)",
     indicator: "var(--mastery-novice-fill)",
   },
-  Advanced: {
+  2: {
     value: 40,
     track: "var(--mastery-advanced-track)",
     indicator: "var(--mastery-advanced-fill)",
   },
-  Competent: {
+  3: {
     value: 60,
     track: "var(--mastery-competent-track)",
     indicator: "var(--mastery-competent-fill)",
   },
-  Proficient: {
+  4: {
     value: 80,
     track: "var(--mastery-proficient-track)",
     indicator: "var(--mastery-proficient-fill)",
   },
-  Expert: {
+  5: {
     value: 100,
     track: "var(--mastery-expert-track)",
     indicator: "var(--mastery-expert-fill)",
   },
 } as const;
 
-function ProgressBar({ name, mastery }: Partial<SkillData>) {
-  const currentSkill = MASTERY_VALUES[mastery!];
+export type IndicatorValuesType = keyof typeof INDICATOR_VALUES;
+
+interface Props {
+  name: string;
+  indicatorValue: IndicatorValuesType;
+}
+
+function ProgressBar({
+  name,
+  indicatorValue,
+}: Props) {
+  const currentIndicator = INDICATOR_VALUES[indicatorValue];
 
   return (
     <Progress
-      value={currentSkill.value}
+      value={currentIndicator.value}
       className="flex-row-reverse flex-nowrap items-center justify-end gap-3 p-5"
       trackClassName="h-1 w-14 shrink-0"
-      trackStyle={{ backgroundColor: currentSkill.track }}
-      indicatorStyle={{ backgroundColor: currentSkill.indicator }}
+      trackStyle={{ backgroundColor: currentIndicator.track }}
+      indicatorStyle={{ backgroundColor: currentIndicator.indicator }}
     >
       <ProgressLabel className="font-normal text-(--main-gray-dark)">
         {name}
@@ -48,4 +57,3 @@ function ProgressBar({ name, mastery }: Partial<SkillData>) {
 }
 
 export default ProgressBar;
-

@@ -74,7 +74,7 @@ interface ProjectData {
   start_date: string;
   end_date: string;
   description: string;
-  environment?: string;
+  environment?: string | string[];
   roles?: string[];
   responsibilities?: string[];
 }

@@ -4,7 +4,7 @@ import type { SubmitEvent } from "react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import Loader from "@/components/common/Loader";
 import type { SkillData } from "@/types";
-import AddDialogTrigger from "../../components/Dialog/AddDialogTrigger";
+import AddDialogTrigger from "../../../../../../components/common/Dialog/AddDialogTrigger";
 import useSkillData, { ALL_MASTERY_LEVELS } from "../hooks/useSkillData";
 import { GET_USER_SKILLS } from "../page";
 
