@@ -32,22 +32,18 @@ function UpdateCvProjectTrigger({ name, open, setOpen }: Props) {
   function handleUpdate(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    try {
-      updateCvProject({
-        variables: {
-          input: {
-            cvId: params.cvId,
-            projectId: currentProjectData?.id,
-            start_date: formData.get("start_date"),
-            end_date: formData.get("end_date"),
-            roles: formData.get("roles"),
-            responsibilities: normalizeResps(formData.get("responsibilities")),
-          },
+    updateCvProject({
+      variables: {
+        input: {
+          cvId: params.cvId,
+          projectId: currentProjectData?.id,
+          start_date: formData.get("start_date"),
+          end_date: formData.get("end_date"),
+          roles: formData.get("roles"),
+          responsibilities: normalizeResps(formData.get("responsibilities")),
         },
-      });
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
   }
 
   return (

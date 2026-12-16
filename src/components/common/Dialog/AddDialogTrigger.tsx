@@ -25,6 +25,7 @@ function AddDialogTrigger({
   action,
   isForUpdate,
   isLoading,
+  error,
 }: AddDialogProps) {
   const [itemState, setItemState] = useState<string | number | null>("");
   const [itemValueState, setItemValueState] = useState<string | number | null>(
@@ -40,6 +41,7 @@ function AddDialogTrigger({
       open={open}
       setOpen={setOpen}
       isLoading={isLoading}
+      error={error}
     >
       <Field>
         <MySelection

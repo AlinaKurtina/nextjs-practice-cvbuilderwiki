@@ -46,7 +46,8 @@ function RemoveButton({
   count,
   setSelectable,
   isDisabled,
-  isLoading
+  isLoading,
+  error,
 }: RemoveButtonProps) {
   if (areSelectable) {
     return (
@@ -64,6 +65,7 @@ function RemoveButton({
         handleSubmit={handleSubmit}
         action="CONFIRM"
         isLoading={isLoading}
+        error={error}
       />
     );
   }

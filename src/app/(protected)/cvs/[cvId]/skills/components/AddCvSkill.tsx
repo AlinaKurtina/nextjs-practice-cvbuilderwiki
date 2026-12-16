@@ -1,4 +1,3 @@
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
 import useSkillData, {
@@ -6,22 +5,15 @@ import useSkillData, {
 } from "@/app/(protected)/employees/[employeeId]/skills/hooks/useSkillData";
 import AddDialogTrigger from "@/components/common/Dialog/AddDialogTrigger";
 import ErrorSpan from "@/components/common/ErrorSpan";
+import { ADD_CV_SKILL } from "@/gql/mutations/cvs/mutations";
 import type { idType } from "@/types";
 import { GET_CV_SKILLS } from "../page";
 
-const ADD_CV_SKILL = gql`
-mutation addCvSkill($input: AddCvSkillInput!) {
-  addCvSkill(skill: $input) {
-    id
-  }
-}
-`;
-
-export interface CvId {
+interface Props {
   id: idType;
 }
 
-function AddCvSkill({ id }: CvId) {
+function AddCvSkill({ id }: Props) {
   const { availableCvSkills, categoryBySkillArr } = useSkillData({ cvId: id });
   const [addCvSkill, { loading, error }] = useMutation(ADD_CV_SKILL, {
     refetchQueries: [GET_CV_SKILLS],
@@ -30,20 +22,16 @@ function AddCvSkill({ id }: CvId) {
   function handleAddSkill(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    try {
-      addCvSkill({
-        variables: {
-          input: {
-            cvId: id,
-            name: formData.get("skill"),
-            categoryId: categoryBySkillArr[formData.get("skill") as string],
-            mastery: formData.get("skill mastery"),
-          },
+    addCvSkill({
+      variables: {
+        input: {
+          cvId: id,
+          name: formData.get("skill"),
+          categoryId: categoryBySkillArr[formData.get("skill") as string],
+          mastery: formData.get("skill mastery"),
         },
-      });
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
   }
 
   return (
@@ -54,10 +42,11 @@ function AddCvSkill({ id }: CvId) {
         itemValue="Skill Mastery"
         dialogTitle="Add skill"
         selectionItems={availableCvSkills}
-        selectionItemsValues={ALL_MASTERY_LEVELS} // FIXME: I DON'T THINK ALL MASTERY LEVELS SHOULD BE AVAILABLE FOE SELECTION...
+        selectionItemsValues={ALL_MASTERY_LEVELS}
         handleAdd={handleAddSkill}
         action="ADD"
         isLoading={loading}
+        error={error?.message}
       />
     </>
   );

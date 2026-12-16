@@ -37,22 +37,18 @@ function AddCvProjectTrigger({ projects }: Props) {
   function handleAdd(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    try {
-      addCvProject({
-        variables: {
-          input: {
-            cvId: params.cvId,
-            projectId: selectedProject?.id,
-            start_date: formData.get("start_date"),
-            end_date: formData.get("end_date"),
-            roles: formData.get("roles"),
-            responsibilities: normalizeResps(formData.get("responsibilities")),
-          },
+    addCvProject({
+      variables: {
+        input: {
+          cvId: params.cvId,
+          projectId: selectedProject?.id,
+          start_date: formData.get("start_date"),
+          end_date: formData.get("end_date"),
+          roles: formData.get("roles"),
+          responsibilities: normalizeResps(formData.get("responsibilities")),
         },
-      });
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
   }
 
   return (

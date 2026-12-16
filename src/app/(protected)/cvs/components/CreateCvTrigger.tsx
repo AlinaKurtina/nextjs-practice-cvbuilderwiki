@@ -1,19 +1,10 @@
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import Loader from "@/components/common/Loader";
+import { CREATE_CV } from "@/gql/mutations/cvs/mutations";
 import { getCurrentUserId } from "@/lib/utils";
 import CvDialog from "./CvDialog";
-
-const CREATE_CV = gql`
-mutation createCv($input: CreateCvInput!) {
-  createCv(cv: $input) {
-    id
-    name
-  }
-}
-`;
 
 function CreateCvTrigger() {
   const [createCv, { loading, error }] = useMutation(CREATE_CV);

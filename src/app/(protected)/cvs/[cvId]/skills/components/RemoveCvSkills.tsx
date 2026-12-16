@@ -1,22 +1,14 @@
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useSkillsStore } from "@/app/(protected)/employees/[employeeId]/skills/stores";
 import RemoveButton from "@/components/common/Dialog/RemoveButton";
-import ErrorSpan from "@/components/common/ErrorSpan";
-import type { CvId } from "./AddCvSkill";
+import { DELETE_CV_SKILL } from "@/gql/mutations/cvs/mutations";
+import type { idType } from "@/types";
 
-const DELETE_CV_SKILL = gql`
-mutation deleteCvSkill($input: DeleteCvSkillInput!) {
-  deleteCvSkill(skill: $input) {
-    skills {
-      name
-      categoryId
-    }
-  }
+interface Props {
+  id: idType;
 }
-`;
 
-function RemoveCvSkills({ id }: CvId) {
+function RemoveCvSkills({ id }: Props) {
   const {
     areSelectable,
     setSelectable,
@@ -27,33 +19,28 @@ function RemoveCvSkills({ id }: CvId) {
   const [deleteCvSkill, { error, loading }] = useMutation(DELETE_CV_SKILL);
 
   function handleDelete() {
-    try {
-      deleteCvSkill({
-        variables: {
-          input: {
-            cvId: id,
-            name: selectedItems,
-          },
+    deleteCvSkill({
+      variables: {
+        input: {
+          cvId: id,
+          name: selectedItems,
         },
-      });
-      clearSelection();
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
+    clearSelection();
   }
+  
   return (
-    <>
-      {error && <ErrorSpan errorMessage={error.message} />}
-      <RemoveButton
-        setSelectable={setSelectable}
-        areSelectable={areSelectable}
-        count={selectedItemsCount}
-        item="skills"
-        handleSubmit={handleDelete}
-        dialogTitle="Remove skills"
-        isLoading={loading}
-      />
-    </>
+    <RemoveButton
+      setSelectable={setSelectable}
+      areSelectable={areSelectable}
+      count={selectedItemsCount}
+      item="skills"
+      handleSubmit={handleDelete}
+      dialogTitle="Remove skills"
+      isLoading={loading}
+      error={error?.message}
+    />
   );
 }
 

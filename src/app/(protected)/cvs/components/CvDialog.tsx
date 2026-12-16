@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/style/noNonNullAssertion: these cannot be empty */
 import InputField from "@/components/common/InputField";
 import TextField from "@/components/common/TextField";
 import AddButton from "../../../../components/common/Dialog/AddButton";
@@ -22,6 +23,8 @@ function CvDialog({
   isForUpdate,
   open,
   setOpen,
+  error,
+  isLoading,
 }: Props) {
   return (
     <MyDialog
@@ -35,6 +38,8 @@ function CvDialog({
       handleSubmit={handleSubmit!}
       open={open}
       setOpen={setOpen}
+      error={error}
+      isLoading={isLoading}
     >
       <InputField
         name="Name"

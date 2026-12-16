@@ -9,8 +9,8 @@ import FlexWrapper from "@/components/common/FlexWrapper";
 import InputField from "@/components/common/InputField";
 import Loader from "@/components/common/Loader";
 import TextField from "@/components/common/TextField";
+import { UPDATE_CV } from "@/gql/mutations/cvs/mutations";
 import { GET_CV_DETAILS } from "@/gql/queries/cvs/queries";
-import { UPDATE_CV } from "../../components/UpdateCvTrigger";
 
 function CvDetailsPage() {
   const params = useParams();
@@ -50,17 +50,20 @@ function CvDetailsPage() {
           type="text"
           placeholder="Name"
           defaultValue={data?.cv.name ?? "No name provided"}
+          error={error}
         />
         <InputField
           name="Education"
           type="text"
           placeholder="Education"
           defaultValue={data?.cv.education ?? "No education provided"}
+          error={error}
         />
         <TextField
           name="Description"
           placeholder="Description"
           defaultValue={data?.cv.description ?? "No description provided"}
+          error={error?.message}
         />
         <CommonButton className="ml-[35dvw]" type="submit">
           UPDATE

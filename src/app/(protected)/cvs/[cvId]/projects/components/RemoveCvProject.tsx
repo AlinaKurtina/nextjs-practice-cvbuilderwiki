@@ -23,18 +23,14 @@ function RemoveCvProject({ name, open, setOpen }: Props) {
 
   function handleDelete(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    try {
-      deleteProject({
-        variables: {
-          input: {
-            cvId: params.cvId,
-            projectId: currentProjectData?.id,
-          },
+    deleteProject({
+      variables: {
+        input: {
+          cvId: params.cvId,
+          projectId: currentProjectData?.id,
         },
-      });
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
   }
 
   return (

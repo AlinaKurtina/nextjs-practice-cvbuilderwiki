@@ -21,7 +21,7 @@ function CvTableRow({ name, education, employee, description, id }: CvData) {
       <TableRow className="border-none text-(--main-gray-dark)">
         <TableCell
           colSpan={3}
-          className="whitespace-normal break-words pt-0 pb-4"
+          className="whitespace-normal wrap-break-word pt-0 pb-4"
         >
           <p className="leading-relaxed">{description}</p>
         </TableCell>
