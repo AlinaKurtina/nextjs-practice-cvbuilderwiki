@@ -262,3 +262,9 @@ body {
     @apply font-sans;
   }
 }
+
+@layer styles {
+  .red-border {
+    @apply border-r-(--main-red) border-2 border-t-0 border-l-0 border-b-0;
+  }
+}

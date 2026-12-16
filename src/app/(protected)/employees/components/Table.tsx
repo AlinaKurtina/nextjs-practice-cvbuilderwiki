@@ -1,7 +1,6 @@
 import type { PropsWithChildren } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Table, TableHeader, TableRow } from "@/components/ui/table";
-import MyPagination, { type PaginationProps } from "./Pagination";
 
 function MyTableHeader({ children }: PropsWithChildren) {
   return (
@@ -11,17 +10,10 @@ function MyTableHeader({ children }: PropsWithChildren) {
   );
 }
 
-interface TableProps extends PaginationProps, PropsWithChildren {}
-
-function MyTable({ children, currentPage, setCurrentPage, pages }: TableProps) {
+function MyTable({ children }: PropsWithChildren) {
   return (
     <FlexWrapper className="flex-col max-h-[83dvh]">
       <Table className="text-black text-[13px]">{children}</Table>
-      <MyPagination
-        currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
-        pages={pages}
-      />
     </FlexWrapper>
   );
 }
