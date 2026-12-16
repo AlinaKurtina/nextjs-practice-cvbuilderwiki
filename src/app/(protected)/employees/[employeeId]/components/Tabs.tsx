@@ -4,9 +4,9 @@ import { useQuery } from "@apollo/client/react";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PROFILE_QUERY } from "@/gql/queries/employees/queries";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { ProfileRoute, UserData } from "@/types";
-import { PROFILE_QUERY } from "../profile/page";
 
 interface TabData {
   title: string;

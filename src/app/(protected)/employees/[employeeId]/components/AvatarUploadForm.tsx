@@ -1,4 +1,3 @@
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { Form } from "@base-ui/react";
 import { Upload } from "lucide-react";
@@ -7,16 +6,11 @@ import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
+import { UPLOAD_AVATAR } from "@/gql/mutations/profile/mutations";
+import { PROFILE_QUERY } from "@/gql/queries/employees/queries";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import { fileToBase64 } from "@/lib/utils";
 import type { UserData } from "@/types";
-import { PROFILE_QUERY } from "../profile/page";
-
-const UPLOAD_AVATAR = gql`
-mutation uploadAvatar($input: UploadAvatarInput!) {
-  uploadAvatar(avatar: $input) 
-}
-`;
 
 const MAX_SIZE = 5 * 1024 * 1024;
 

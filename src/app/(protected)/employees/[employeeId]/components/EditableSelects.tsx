@@ -1,54 +1,27 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
+import type { ResultOf } from "@graphql-typed-document-node/core";
 import { useState } from "react";
+import usePositionsData from "@/app/(protected)/cvs/[cvId]/projects/hooks/usePositionsData";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import MySelection from "@/components/common/Selection";
+import { DEPARTMENTS } from "@/gql/queries/departments/queries";
+import type { USER_DETAILS_QUERY } from "@/gql/queries/employees/queries";
 import type { Distribution } from "@/types";
-import type { ProfileFormProps } from "./EditableFieldsForm";
 
-const DEPARTMENTS: TypedDocumentNode = gql`
-query departments {
-  departments {
-    items {
-      name
-    }
-  }
-}`;
-
-const POSITIONS: TypedDocumentNode = gql`
-query positions($input: SearchPaginationInput!) {
-  positions(params: $input) {
-    items {
-      name
-    }
-  }
+interface Props {
+  additionalData: ResultOf<typeof USER_DETAILS_QUERY> | undefined;
+  isCurrentProfile: boolean;
 }
-`;
 
-function EditableSelects({
-  additionalData,
-  isCurrentProfile,
-}: Partial<ProfileFormProps>) {
+function EditableSelects({ additionalData, isCurrentProfile }: Props) {
   const { data: departments } = useQuery(DEPARTMENTS);
-  const { data: positions } = useQuery(POSITIONS, {
-    variables: {
-      input: {
-        search: "",
-        sort_order: "",
-        sort_by: "",
-        page: 1,
-        limit: 50,
-      },
-    },
-  });
+  const { positions } = usePositionsData();
 
   const dist: Distribution = {
     department: departments?.departments.items.map(
       (item: { name: string }) => item.name,
     ),
-    position: positions?.positions.items.map(
-      (item: { name: string }) => item.name,
-    ),
+    position: positions as string[],
   };
 
   const [newDepartment, setNewDepartment] = useState<string | null>(

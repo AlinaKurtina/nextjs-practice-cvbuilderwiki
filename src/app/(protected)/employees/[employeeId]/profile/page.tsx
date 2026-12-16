@@ -12,16 +12,13 @@ import {
   PROFILE_QUERY,
   USER_DETAILS_QUERY,
 } from "@/gql/queries/employees/queries";
-import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
-import type { UserData } from "@/types";
+import { getCurrentUserId } from "@/lib/utils";
 import AvatarUploadForm from "../components/AvatarUploadForm";
 import EditableFieldsForm from "../components/EditableFieldsForm";
 
 function EmployeeProfilePage() {
   const params = useParams();
-  const { getNewItem } = useLocalStorage();
-  const currentUserId = getNewItem<UserData>("userData")?.id;
-  const isCurrentProfile = params.employeeId === currentUserId;
+  const { currentUserId, isCurrentUser } = getCurrentUserId();
 
   const { data, loading, error } = useQuery(PROFILE_QUERY, {
     variables: {
@@ -45,10 +42,10 @@ function EmployeeProfilePage() {
           firstName={data?.profile.first_name}
           className="size-40"
         />
-        {isCurrentProfile && data?.profile.avatar ? (
-          <DeleteAvatar userId={currentUserId} />
+        {isCurrentUser && data?.profile.avatar ? (
+          <DeleteAvatar userId={String(currentUserId)} />
         ) : null}
-        {isCurrentProfile && <AvatarUploadForm />}
+        {isCurrentUser && <AvatarUploadForm />}
       </FlexWrapper>
       <h3 className="text-2xl">
         {data?.profile.full_name ?? "Name is not set"}
@@ -63,7 +60,7 @@ function EmployeeProfilePage() {
       <EditableFieldsForm
         data={data}
         additionalData={additionalData}
-        isCurrentProfile={isCurrentProfile}
+        isCurrentProfile={isCurrentUser}
       />
       {error && (
         <ErrorSpan errorMessage="Failed to fetch profile information." />

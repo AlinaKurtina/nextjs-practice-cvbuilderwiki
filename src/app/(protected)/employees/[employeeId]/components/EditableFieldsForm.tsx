@@ -1,42 +1,29 @@
 "use client";
 
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
-import type {
-  ResultOf,
-  TypedDocumentNode,
-} from "@graphql-typed-document-node/core";
+import type { ResultOf } from "@graphql-typed-document-node/core";
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useRef, useState } from "react";
 import CommonButton from "@/components/common/CommonButton";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { toast } from "@/components/ui/toast";
-import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
+import { UPDATE_PROFILE_QUERY } from "@/gql/mutations/profile/mutations";
+import type {
+  PROFILE_QUERY,
+  USER_DETAILS_QUERY,
+} from "@/gql/queries/employees/queries";
 import { ROUTES } from "@/lib/routes";
-import { catchError } from "@/lib/utils";
-import type { UserData } from "@/types";
+import { catchError, getCurrentUserId } from "@/lib/utils";
 import PROFILE_ERRORS from "../errors";
-import type { PROFILE_QUERY, USER_DETAILS_QUERY } from "../profile/page";
 import EditableInputFields from "./EditableInputFields";
 import EditableSelects from "./EditableSelects";
 
-export interface ProfileFormProps {
+interface ProfileFormProps {
   data: ResultOf<typeof PROFILE_QUERY> | undefined;
   additionalData: ResultOf<typeof USER_DETAILS_QUERY> | undefined;
   isCurrentProfile: boolean;
 }
-
-export const UPDATE_PROFILE_QUERY: TypedDocumentNode = gql`
-mutation updateProfile($input: UpdateProfileInput!) {
-  updateProfile(profile: $input) {
-    id
-    full_name
-    first_name
-    last_name
-  }
-}
-`;
 
 function EditableFieldsForm({
   data,
@@ -46,8 +33,7 @@ function EditableFieldsForm({
   const [updateProfile, { loading, error }] = useMutation(UPDATE_PROFILE_QUERY);
   const [hasChanged, setHasChanged] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-  const { getNewItem } = useLocalStorage();
-  const userId = getNewItem<UserData>("userData")?.id;
+  const { currentUserId } = getCurrentUserId();
   const router = useRouter();
 
   const initialValues = {
@@ -74,7 +60,7 @@ function EditableFieldsForm({
     await updateProfile({
       variables: {
         input: {
-          userId: userId,
+          userId: currentUserId,
           ...formData,
         },
       },
