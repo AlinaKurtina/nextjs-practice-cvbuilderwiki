@@ -1,6 +1,5 @@
 "use client";
 
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation, useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import type { SubmitEvent } from "react";
@@ -10,18 +9,8 @@ import FlexWrapper from "@/components/common/FlexWrapper";
 import InputField from "@/components/common/InputField";
 import Loader from "@/components/common/Loader";
 import TextField from "@/components/common/TextField";
+import { GET_CV_DETAILS } from "@/gql/queries/cvs/queries";
 import { UPDATE_CV } from "../../components/UpdateCvTrigger";
-
-const GET_CV_DETAILS: TypedDocumentNode = gql`
-query cv($input: ID!) {
-  cv(cvId: $input) {
-    id
-    name
-    education
-    description
-  }
-}
-`;
 
 function CvDetailsPage() {
   const params = useParams();

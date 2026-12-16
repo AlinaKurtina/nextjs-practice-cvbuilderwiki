@@ -1,17 +1,6 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
+import { POSITIONS } from "@/gql/queries/cvs/queries";
 import { extractByKey } from "@/lib/utils";
-
-const POSITIONS: TypedDocumentNode = gql`
-query positions($input: SearchPaginationInput) {
-  positions(params: $input) {
-    items {
-      id
-      name
-    }
-  }
-}
-`;
 
 function usePositionsData() {
   const {

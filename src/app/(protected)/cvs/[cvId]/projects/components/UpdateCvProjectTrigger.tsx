@@ -1,30 +1,17 @@
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import type { SubmitEvent } from "react";
 import type { DialogProps } from "@/components/common/Dialog/Dialog";
-import type { idType } from "@/types";
-import usePositionsData from "../hooks/usePositionsData";
-import useProjectData, {
+import { UPDATE_CV_PROJECT } from "@/gql/mutations/cvs/mutations";
+import {
   GET_ALL_CV_PROJECTS,
   GET_USER_CV_PROJECTS,
-} from "../hooks/useProjectData";
+} from "@/gql/queries/cvs/queries";
+import type { idType } from "@/types";
+import usePositionsData from "../hooks/usePositionsData";
+import useProjectData from "../hooks/useProjectData";
 import { normalizeResps } from "../utils";
 import CvProjectDialog from "./CvProjectDialog";
-
-const UPDATE_CV_PROJECT = gql`
-mutation updateCvProject($input: UpdateCvProjectInput!) {
-  updateCvProject(project: $input) {
-    id
-    projects {
-      start_date
-      end_date
-      roles
-      responsibilities
-    }
-  }
-}
-`;
 
 interface Props extends Partial<DialogProps> {
   name: string;
@@ -80,6 +67,7 @@ function UpdateCvProjectTrigger({ name, open, setOpen }: Props) {
       roles={positions}
       open={open}
       setOpen={setOpen}
+      error={error?.message}
     />
   );
 }

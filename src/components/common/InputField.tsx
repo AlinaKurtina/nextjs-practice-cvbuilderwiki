@@ -11,7 +11,7 @@ interface Props extends PropsWithPlaceholder {
   onChange?: ChangeEventHandler<HTMLInputElement>;
   defaultValue?: string;
   minLength?: number;
-  error?: ErrorLike;
+  error?: ErrorLike | string;
   isDisabled?: boolean;
   name?: string;
   value?: string;

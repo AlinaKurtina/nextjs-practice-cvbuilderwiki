@@ -1,35 +1,18 @@
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 import AddButton from "@/components/common/Dialog/AddButton";
+import { ADD_CV_PROJECT } from "@/gql/mutations/cvs/mutations";
+import {
+  GET_ALL_CV_PROJECTS,
+  GET_USER_CV_PROJECTS,
+} from "@/gql/queries/cvs/queries";
 import { extractByKey } from "@/lib/utils";
 import type { ProjectData } from "@/types";
 import usePositionsData from "../hooks/usePositionsData";
-import useProjectData, {
-  GET_ALL_CV_PROJECTS,
-  GET_USER_CV_PROJECTS,
-} from "../hooks/useProjectData";
+import useProjectData from "../hooks/useProjectData";
 import { normalizeResps } from "../utils";
 import CvProjectDialog from "./CvProjectDialog";
-
-const ADD_CV_PROJECT = gql`
-mutation addCvProject($input: AddCvProjectInput!) {
-  addCvProject(project: $input) {
-    id
-    projects {
-      name
-      description
-      domain
-      start_date
-      end_date
-      environment
-      roles
-      responsibilities
-    }
-  }
-}
-`;
 
 interface Props {
   projects: ProjectData[];
@@ -39,7 +22,7 @@ function AddCvProjectTrigger({ projects }: Props) {
   const [addCvProject, { loading, error }] = useMutation(ADD_CV_PROJECT, {
     refetchQueries: [GET_ALL_CV_PROJECTS, GET_USER_CV_PROJECTS],
   });
-  const { positions, positionsLoading, positionsError } = usePositionsData();
+  const { positions, positionsLoading } = usePositionsData();
   const params = useParams();
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(
     null,
@@ -88,6 +71,7 @@ function AddCvProjectTrigger({ projects }: Props) {
       roles={positions}
       isLoading={loading || positionsLoading}
       handleProjectSelection={handleProjectSelection}
+      error={error?.message}
     />
   );
 }

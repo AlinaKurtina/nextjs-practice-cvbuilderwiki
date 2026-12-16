@@ -17,6 +17,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { FieldGroup } from "@/components/ui/field";
+import ErrorSpan from "../ErrorSpan";
 
 export interface DialogProps extends PropsWithChildren {
   buttonTrigger?: JSX.Element;
@@ -26,6 +27,7 @@ export interface DialogProps extends PropsWithChildren {
   open?: boolean;
   setOpen?: Dispatch<SetStateAction<boolean>>;
   isLoading: boolean | undefined;
+  error: string | undefined;
 }
 
 function MyDialog({
@@ -37,6 +39,7 @@ function MyDialog({
   open,
   setOpen,
   isLoading,
+  error,
 }: DialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -58,6 +61,7 @@ function MyDialog({
                 </Button>
               }
             />
+            {error && <ErrorSpan errorMessage={error} />}
             <CommonButton className="w-30" type="submit" disabled={isLoading}>
               {isLoading ? "PROCESSING..." : action}
             </CommonButton>

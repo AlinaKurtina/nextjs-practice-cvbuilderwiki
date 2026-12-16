@@ -2,6 +2,7 @@
 
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import EmptyTable from "@/app/(protected)/employees/components/EmptyTable";
 import SearchBar from "@/app/(protected)/employees/components/Search";
 import SortableTableHead from "@/app/(protected)/employees/components/SortableTableHead";
 import {
@@ -16,7 +17,6 @@ import type { idType, ProjectData } from "@/types";
 import AddCvProjectTrigger from "./components/AddCvProjectTrigger";
 import CvProjectTableRow from "./components/CvProjectTableRow";
 import useProjectData from "./hooks/useProjectData";
-import EmptyTable from "@/app/(protected)/employees/components/EmptyTable";
 
 const SORTABLE_COLUMNS = ["Name", "Domain", "Start Date", "End Date"];
 

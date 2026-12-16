@@ -1,41 +1,9 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { skipToken, useQuery } from "@apollo/client/react";
+import {
+  GET_ALL_CV_PROJECTS,
+  GET_USER_CV_PROJECTS,
+} from "@/gql/queries/cvs/queries";
 import type { idType, ProjectData } from "@/types";
-
-export const GET_ALL_CV_PROJECTS: TypedDocumentNode = gql`
-query projects($input: SearchPaginationInput) {
-  projects(params: $input) {
-    items {
-      id
-      name
-      internal_name
-      domain
-      start_date
-      end_date
-      description
-      environment
-    }
-  }
-}
-`;
-
-export const GET_USER_CV_PROJECTS: TypedDocumentNode = gql`
-query cv($input: ID!) {
-  cv(cvId: $input) {
-    projects {
-      id
-      name
-      description
-      domain
-      start_date
-      end_date
-      environment
-      roles
-      responsibilities
-    }
-  }
-}
-`;
 
 function useProjectData(
   searchParams?:

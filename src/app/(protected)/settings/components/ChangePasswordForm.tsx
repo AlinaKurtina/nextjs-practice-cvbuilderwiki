@@ -3,10 +3,10 @@
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
 import { AUTH_ERROR_MESSAGES } from "@/app/(auth)/errors";
-import { CHANGE_PASSWORD } from "@/app/gql/mutations/user/userQueries";
 import CommonButton from "@/components/common/CommonButton";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import InputField from "@/components/common/InputField";
+import { CHANGE_PASSWORD } from "@/gql/mutations/user/mutations";
 import { catchError } from "@/lib/utils";
 
 function ChangePasswordForm() {

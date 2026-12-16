@@ -1,24 +1,13 @@
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import type { SubmitEvent } from "react";
 import MyDialog, { type DialogProps } from "@/components/common/Dialog/Dialog";
-import useProjectData, {
+import { REMOVE_CV_PROJECT } from "@/gql/mutations/cvs/mutations";
+import {
   GET_ALL_CV_PROJECTS,
   GET_USER_CV_PROJECTS,
-} from "../hooks/useProjectData";
-
-const REMOVE_CV_PROJECT = gql`
-mutation removeCvProject($input: RemoveCvProjectInput!) {
-  removeCvProject(project: $input) {
-    id
-    projects {
-      id
-      name
-    }
-  }
-}
-`;
+} from "@/gql/queries/cvs/queries";
+import useProjectData from "../hooks/useProjectData";
 
 interface Props extends Partial<DialogProps> {
   name: string;
@@ -56,6 +45,7 @@ function RemoveCvProject({ name, open, setOpen }: Props) {
       isLoading={loading}
       open={open}
       setOpen={setOpen}
+      error={error?.message}
     >
       <span>
         Are you sure you want to remove project <strong>{name}</strong>?

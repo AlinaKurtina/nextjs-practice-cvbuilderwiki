@@ -32,6 +32,7 @@ function CvProjectDialog({
   dialogTitle,
   open,
   setOpen,
+  error,
 }: Props) {
   return (
     <MyDialog
@@ -46,6 +47,7 @@ function CvProjectDialog({
       }
       open={open}
       setOpen={setOpen}
+      error={error}
     >
       <FlexWrapper className="flex-col">
         <FlexWrapper className="items-center gap-2">
@@ -57,6 +59,7 @@ function CvProjectDialog({
               onValueChange={handleProjectSelection}
               isDisabled={isForUpdate}
               value={isForUpdate ? name : undefined}
+              error={error}
             />
           </Field>
           <Field key={domain}>
@@ -65,6 +68,7 @@ function CvProjectDialog({
               defaultValue={domain}
               placeholder="Domain"
               type="text"
+              error={error}
             />
           </Field>
         </FlexWrapper>
@@ -84,6 +88,7 @@ function CvProjectDialog({
             placeholder="Description"
             defaultValue={description}
             isDisabled={true}
+            error={error}
           />
         </Field>
         <Field key={environment as Key}>
@@ -97,6 +102,7 @@ function CvProjectDialog({
                 : (environment as string[])
             }
             items={[]}
+            error={error}
           />
         </Field>
         <Field>
@@ -104,6 +110,7 @@ function CvProjectDialog({
             name="roles"
             placeholder="Roles"
             items={roles ?? []}
+            error={error}
           />
         </Field>
         <Field>
@@ -111,6 +118,7 @@ function CvProjectDialog({
             name="responsibilities"
             placeholder="Responsibilities"
             type="text"
+            error={error}
           />
         </Field>
       </FlexWrapper>
