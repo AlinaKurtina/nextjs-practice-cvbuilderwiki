@@ -1,22 +1,11 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
-import ErrorSpan from "@/components/common/ErrorSpan";
-import Loader from "@/components/common/Loader";
+import { ADD_PROFILE_LANGUAGE } from "@/gql/mutations/languages/mutations";
+import { GET_USER_LANGUAGES } from "@/gql/queries/languages/queries";
 import AddDialogTrigger from "../../../../../../components/common/Dialog/AddDialogTrigger";
-import useLanguagesData, { ALL_PROFICIENCY_LEVELS } from "../hooks/useLanguagesData";
-import { GET_USER_LANGUAGES } from "../page";
-
-const ADD_PROFILE_LANGUAGE: TypedDocumentNode = gql`
-mutation addProfileLanguage($input: AddProfileLanguageInput!) {
-  addProfileLanguage(language: $input) {
-    full_name
-    languages {
-      name
-    }
-  }
-}
-`;
+import useLanguagesData, {
+  ALL_PROFICIENCY_LEVELS,
+} from "../hooks/useLanguagesData";
 
 function AddProfileLanguage() {
   const [addProfileLanguage, { loading, error }] = useMutation(
@@ -41,21 +30,18 @@ function AddProfileLanguage() {
     });
   }
 
-  if (loading) return <Loader />;
-
   return (
-    <>
-      {error && <ErrorSpan errorMessage={error.message} />}
-      <AddDialogTrigger
-        dialogTitle="Add language"
-        item="Languages"
-        itemValue="Proficiency"
-        selectionItems={availableLanguages as string[]}
-        selectionItemsValues={ALL_PROFICIENCY_LEVELS}
-        handleAdd={handleAddLanguage}
-        action="ADD"
-      />
-    </>
+    <AddDialogTrigger
+      dialogTitle="Add language"
+      item="Languages"
+      itemValue="Proficiency"
+      selectionItems={availableLanguages as string[]}
+      selectionItemsValues={ALL_PROFICIENCY_LEVELS}
+      handleAdd={handleAddLanguage}
+      action="ADD"
+      error={error?.message}
+      isLoading={loading}
+    />
   );
 }
 

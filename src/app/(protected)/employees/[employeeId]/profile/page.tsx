@@ -1,48 +1,21 @@
 "use client";
 
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import AvatarWithFallback from "@/components/common/AvatarWithFallback";
+import DeleteAvatar from "@/components/common/DeleteAvatar";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
 import { Toaster } from "@/components/ui/toast";
+import {
+  PROFILE_QUERY,
+  USER_DETAILS_QUERY,
+} from "@/gql/queries/employees/queries";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import type { UserData } from "@/types";
 import AvatarUploadForm from "../components/AvatarUploadForm";
 import EditableFieldsForm from "../components/EditableFieldsForm";
-import { X } from "lucide-react";
-import DeleteAvatar from "@/components/common/DeleteAvatar";
-
-export const PROFILE_QUERY: TypedDocumentNode = gql`
-query profile($input: ID!) {
-  profile(userId: $input) {
-    id
-    avatar
-    first_name
-    last_name
-    full_name
-    created_at
-  }
-}
-`;
-
-export const USER_DETAILS_QUERY: TypedDocumentNode = gql`
-query user($input: ID!) {
-  user(userId: $input) {
-  id
-  email
-  is_verified
-  department {
-  name
-  }
-  position {
-  name
-  }
-  }
-}
-`;
 
 function EmployeeProfilePage() {
   const params = useParams();

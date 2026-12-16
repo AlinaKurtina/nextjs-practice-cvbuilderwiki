@@ -1,17 +1,9 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
+import {
+  GET_ALL_LANGUAGES,
+  GET_USER_LANGUAGES,
+} from "@/gql/queries/languages/queries";
 import { extractByKey, getCurrentUserId } from "@/lib/utils";
-import { GET_USER_LANGUAGES } from "../page";
-
-const GET_ALL_LANGUAGES: TypedDocumentNode = gql`
-query languages($input: SearchPaginationInput) {
-  languages(params: $input) {
-    items {
-      name
-    }
-  }
-}
-`;
 
 export const ALL_PROFICIENCY_LEVELS = [
   "A1",
