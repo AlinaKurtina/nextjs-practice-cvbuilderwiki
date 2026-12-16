@@ -17,4 +17,10 @@ mutation uploadAvatar($input: UploadAvatarInput!) {
 }
 `;
 
-export { UPLOAD_AVATAR, UPDATE_PROFILE_QUERY };
+const DELETE_USER_AVATAR = gql`
+mutation deleteAvatar($input: DeleteAvatarInput!) {
+  deleteAvatar(avatar: $input)
+}
+`;
+
+export { UPLOAD_AVATAR, UPDATE_PROFILE_QUERY, DELETE_USER_AVATAR };

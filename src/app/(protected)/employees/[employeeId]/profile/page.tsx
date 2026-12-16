@@ -3,7 +3,7 @@
 import { useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import AvatarWithFallback from "@/components/common/AvatarWithFallback";
-import DeleteAvatar from "@/components/common/DeleteAvatar";
+import DeleteAvatar from "@/app/(protected)/employees/[employeeId]/components/DeleteAvatar";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
@@ -18,7 +18,7 @@ import EditableFieldsForm from "../components/EditableFieldsForm";
 
 function EmployeeProfilePage() {
   const params = useParams();
-  const { currentUserId, isCurrentUser } = getCurrentUserId();
+  const { currentUserId, isCurrentUser } = getCurrentUserId(params.employeeId);
 
   const { data, loading, error } = useQuery(PROFILE_QUERY, {
     variables: {

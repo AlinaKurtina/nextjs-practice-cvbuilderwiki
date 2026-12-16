@@ -1,20 +1,12 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import Loader from "@/components/common/Loader";
+import { UPDATE_PROFILE_SKILL } from "@/gql/mutations/skills/mutations";
+import { GET_USER_SKILLS } from "@/gql/queries/skills/queries";
 import AddDialogTrigger from "../../../../../../components/common/Dialog/AddDialogTrigger";
 import type { DialogProps } from "../../../../../../components/common/Dialog/Dialog";
 import useSkillData, { ALL_MASTERY_LEVELS } from "../hooks/useSkillData";
-import { GET_USER_SKILLS } from "../page";
-
-const UPDATE_PROFILE_SKILL: TypedDocumentNode = gql`
-mutation updateProfileSkill($input: UpdateProfileSkillInput!) {
-  updateProfileSkill(skill: $input) {
-    id
-  }
-}
-`;
 
 export interface UpdateSkillProps extends Partial<DialogProps> {
   skillName: string;
@@ -31,20 +23,16 @@ function UpdateProfileSkill({ skillName, open, setOpen }: UpdateSkillProps) {
   function handleUpdate(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    try {
-      updateProfileSkill({
-        variables: {
-          input: {
-            userId: currentUserId,
-            name: skillName,
-            categoryId: categoryBySkillArr[skillName],
-            mastery: formData.get("skill mastery"),
-          },
+    updateProfileSkill({
+      variables: {
+        input: {
+          userId: currentUserId,
+          name: skillName,
+          categoryId: categoryBySkillArr[skillName],
+          mastery: formData.get("skill mastery"),
         },
-      });
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
   }
 
   if (loading) return <Loader />;

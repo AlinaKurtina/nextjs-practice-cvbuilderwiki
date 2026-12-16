@@ -1,24 +1,8 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { GET_CV_SKILLS } from "@/app/(protected)/cvs/[cvId]/skills/page";
+import { GET_ALL_SKILLS, GET_USER_SKILLS } from "@/gql/queries/skills/queries";
 import { extractByKey, getCurrentUserId } from "@/lib/utils";
 import type { idType, SkillData } from "@/types";
-import { GET_USER_SKILLS } from "../page";
-
-export const GET_ALL_SKILLS: TypedDocumentNode = gql`
-query skills {
-  skills {
-    items {
-      id
-      name
-      category_name
-      category {
-        id
-      }
-    }
-  }
-}
-`;
 
 export const ALL_MASTERY_LEVELS = [
   "Novice",

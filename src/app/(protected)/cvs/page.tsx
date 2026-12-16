@@ -3,12 +3,14 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { useState } from "react";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
+import Loader from "@/components/common/Loader";
 import { TableBody, TableHead } from "@/components/ui/table";
+import { USER_DETAILS_QUERY } from "@/gql/queries/employees/queries";
 import { useDelaySearch } from "@/hooks/helpers/useDelaySearch";
 import { getCurrentUserId } from "@/lib/utils";
 import type { CvData } from "@/types";
-import { USER_DETAILS_QUERY } from "../employees/[employeeId]/profile/page";
 import EmptyTable from "../employees/components/EmptyTable";
 import SearchBar from "../employees/components/Search";
 import SortableTableHead from "../employees/components/SortableTableHead";
@@ -59,6 +61,8 @@ function CVPage() {
     },
   });
 
+  if (loading) return <Loader />;
+
   return (
     <FlexWrapper className="p-7 px-15 flex-col gap-8">
       <FlexWrapper className="w-full justify-between">
@@ -72,6 +76,7 @@ function CVPage() {
         />
         <CreateCvTrigger />
       </FlexWrapper>
+      {error && <ErrorSpan errorMessage={error.message} />}
       <MyTable>
         <MyTableHeader>
           {SORTABLE_COLUMNS.map((col) => (

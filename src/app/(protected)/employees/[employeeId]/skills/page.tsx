@@ -1,27 +1,15 @@
 "use client";
 
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import type { ParamValue } from "next/dist/server/request/params";
 import { useParams } from "next/navigation";
 import AllSkillsPage from "@/app/(protected)/components/SkillPage/AllSkillsPage";
 import Loader from "@/components/common/Loader";
+import { GET_USER_SKILLS } from "@/gql/queries/skills/queries";
 import { getCurrentUserId } from "@/lib/utils";
 import AddProfileSkill from "./components/AddProfileSkill";
 import RemoveProfileSkill from "./components/RemoveProfileSkill";
 import { normalizeSkills } from "./utils";
-
-export const GET_USER_SKILLS: TypedDocumentNode = gql`
-query profile($input: ID!) {
-  profile(userId: $input) {
-    skills {
-      name
-      categoryId
-      mastery 
-    }
-  }
-}
-`;
 
 function SkillsPage() {
   const params = useParams();
@@ -32,11 +20,11 @@ function SkillsPage() {
   });
   const { isCurrentUser } = getCurrentUserId<ParamValue>(params.employeeId);
 
-  if (loading) return <Loader />;
-
   const skills = data?.profile.skills ?? [];
 
   const { categories, skillByCategoryArr } = normalizeSkills(skills);
+
+  if (loading) return <Loader />;
 
   return (
     <AllSkillsPage

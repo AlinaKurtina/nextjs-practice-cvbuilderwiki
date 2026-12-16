@@ -1,24 +1,12 @@
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import Loader from "@/components/common/Loader";
+import { DELETE_PROFILE_SKILL } from "@/gql/mutations/skills/mutations";
+import { GET_USER_SKILLS } from "@/gql/queries/skills/queries";
 import { getCurrentUserId } from "@/lib/utils";
 import RemoveButton from "../../../../../../components/common/Dialog/RemoveButton";
-import { GET_USER_SKILLS } from "../page";
 import { useSkillsStore } from "../stores";
-
-export const DELETE_PROFILE_SKILL = gql`
-mutation deleteProfileSkill($input: DeleteProfileSkillInput!) {
-  deleteProfileSkill(skill: $input) {
-    id
-    full_name
-    skills {
-      name
-    }
-  }
-}
-`;
 
 function RemoveProfileSkill() {
   const { areSelectable, selectedItems, setSelectable, clearSelection } =
@@ -34,19 +22,15 @@ function RemoveProfileSkill() {
 
   function handleRemove(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    try {
-      deleteProfileSkill({
-        variables: {
-          input: {
-            userId: currentUserId,
-            name: selectedItems,
-          },
+    deleteProfileSkill({
+      variables: {
+        input: {
+          userId: currentUserId,
+          name: selectedItems,
         },
-      });
-      clearSelection();
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
+    clearSelection();
   }
 
   if (loading) return <Loader />;

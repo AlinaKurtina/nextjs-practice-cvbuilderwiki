@@ -1,12 +1,10 @@
 "use client";
 
-import { useQuery } from "@apollo/client/react";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { PROFILE_QUERY } from "@/gql/queries/employees/queries";
-import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
-import type { ProfileRoute, UserData } from "@/types";
+import { getCurrentUserId } from "@/lib/utils";
+import type { ProfileRoute } from "@/types";
 
 interface TabData {
   title: string;
@@ -25,25 +23,18 @@ function MyTabs({ tabs }: Props) {
   const currentTab = pathArr[pathArr.length - 1];
   const [mounted, setMounted] = useState(false);
 
-  const { data } = useQuery(PROFILE_QUERY, {
-    variables: { input: params.employeeId },
-    fetchPolicy: "cache-first",
-  });
-  const { getNewItem } = useLocalStorage();
-
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const userId = mounted ? getNewItem<UserData>("userData")?.id : undefined;
-  const isCurrentProfile = Boolean(userId && userId === data?.profile.id);
+  const { isCurrentUser } = getCurrentUserId(params.employeeId);
 
   function handleTabClick(value: ProfileRoute) {
     router.push(value);
   }
 
   const visibleTabs = tabs.filter(
-    (tab) => !tab.currentUser || isCurrentProfile,
+    (tab) => !tab.currentUser || (mounted && isCurrentUser),
   );
 
   return (

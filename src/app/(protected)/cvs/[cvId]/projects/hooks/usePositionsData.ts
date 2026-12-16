@@ -1,5 +1,5 @@
 import { useQuery } from "@apollo/client/react";
-import { POSITIONS } from "@/gql/queries/cvs/queries";
+import { POSITIONS } from "@/gql/queries/positions/queries";
 import { extractByKey } from "@/lib/utils";
 
 function usePositionsData() {

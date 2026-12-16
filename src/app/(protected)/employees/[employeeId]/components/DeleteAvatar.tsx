@@ -1,13 +1,7 @@
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { X } from "lucide-react";
-import { PROFILE_QUERY } from "@/app/(protected)/employees/[employeeId]/profile/page";
-
-const DELETE_USER_AVATAR = gql`
-mutation deleteAvatar($input: DeleteAvatarInput!) {
-  deleteAvatar(avatar: $input)
-}
-`;
+import { DELETE_USER_AVATAR } from "@/gql/mutations/profile/mutations";
+import { PROFILE_QUERY } from "@/gql/queries/employees/queries";
 
 interface Props {
   userId: string | undefined;

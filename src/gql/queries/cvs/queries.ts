@@ -46,16 +46,4 @@ query cv($input: ID!) {
 }
 `;
 
-const POSITIONS: TypedDocumentNode = gql`
-query positions($input: SearchPaginationInput) {
-  positions(params: $input) {
-    items {
-      id
-      name
-    }
-  }
-}
-`;
-
-
-export { GET_CV_DETAILS, GET_ALL_CV_PROJECTS, GET_USER_CV_PROJECTS, POSITIONS };
+export { GET_CV_DETAILS, GET_ALL_CV_PROJECTS, GET_USER_CV_PROJECTS };
