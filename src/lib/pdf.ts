@@ -1,12 +1,13 @@
-export function buildPrintableHtml(element: HTMLElement): string {
-  const styles = Array.from(
-    document.querySelectorAll('style, link[rel="stylesheet"]'),
-  )
-    .map((node) => {
-      if (node instanceof HTMLLinkElement && node.href) {
-        return `<link rel="stylesheet" href="${node.href}" />`;
+function buildPrintableHtml(element: HTMLElement): string {
+  const inlineCss = Array.from(document.styleSheets)
+    .map((sheet) => {
+      try {
+        return Array.from(sheet.cssRules)
+          .map((rule) => rule.cssText)
+          .join("\n");
+      } catch {
+        return sheet.href ? `@import url("${sheet.href}");` : "";
       }
-      return node.outerHTML;
     })
     .join("\n");
 
@@ -15,10 +16,17 @@ export function buildPrintableHtml(element: HTMLElement): string {
     <html>
       <head>
         <meta charset="utf-8" />
-        ${styles}
         <style>
-          body { background: #ffffff !important; color: #1f1f1f !important; }
-          .print\\:hidden { display: none !important; }
+          ${inlineCss}
+          body {
+            background: #ffffff !important;
+            color: #1f1f1f !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+          .print\\:hidden {
+            display: none !important;
+          }
         </style>
       </head>
       <body>
@@ -28,7 +36,7 @@ export function buildPrintableHtml(element: HTMLElement): string {
   `;
 }
 
-export function downloadBase64Pdf(base64: string, filename = "cv.pdf") {
+function downloadBase64Pdf(base64: string, filename = "cv.pdf") {
   const cleanBase64 = base64.replace(/^data:application\/pdf;base64,/, "");
   const byteCharacters = atob(cleanBase64);
   const byteNumbers = new Array(byteCharacters.length);
@@ -49,3 +57,5 @@ export function downloadBase64Pdf(base64: string, filename = "cv.pdf") {
 
   URL.revokeObjectURL(url);
 }
+
+export { buildPrintableHtml, downloadBase64Pdf };
