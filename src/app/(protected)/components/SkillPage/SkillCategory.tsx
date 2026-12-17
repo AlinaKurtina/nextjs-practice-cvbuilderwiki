@@ -1,31 +1,20 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
-import { useQuery } from "@apollo/client/react";
 import React, { useState } from "react";
 import UpdateCvSkill from "@/app/(protected)/cvs/[cvId]/skills/components/UpdateCvSkill";
 import FlexWrapper from "@/components/common/FlexWrapper";
+import useCategoryData from "@/hooks/data/useCategoryData";
 import type { Mastery, SkillData } from "@/types";
-import SelectableWrapper from "../../../../../../components/common/Dialog/SelectableWrapper";
+import SelectableWrapper from "../../../../components/common/Dialog/SelectableWrapper";
 import ProgressBar, {
   type IndicatorValuesType,
-} from "../../../../../../components/common/ProgressBar";
-import { useSkillsStore } from "../stores";
-import UpdateProfileSkill from "./UpdateProfileSkill";
+} from "../../../../components/common/ProgressBar";
+import UpdateProfileSkill from "../../employees/[employeeId]/skills/components/UpdateProfileSkill";
+import { useSkillsStore } from "../../employees/[employeeId]/skills/stores";
 
 interface Props {
   skillCategory: string;
   skillsArr: SkillData[];
   isProfile: boolean;
 }
-
-export const GET_CATEGORIES: TypedDocumentNode = gql`
-query skillCategories {
-  skillCategories {
-    id
-    name
-    order
-  }
-}
-`;
 
 const MASTERY_TO_INDICATOR_VALUES: Record<Mastery, IndicatorValuesType> = {
   Novice: 1,
@@ -36,17 +25,9 @@ const MASTERY_TO_INDICATOR_VALUES: Record<Mastery, IndicatorValuesType> = {
 };
 
 function SkillCategory({ skillCategory, skillsArr, isProfile }: Props) {
-  const { data, loading } = useQuery(GET_CATEGORIES);
+  const { categoriesById, loading } = useCategoryData();
   const { toggleItem, areSelectable, selectedItems } = useSkillsStore();
   const [openDialog, setOpenDialog] = useState(false);
-
-  const categoriesById = data?.skillCategories.reduce(
-    (obj: Record<string, string>, cat: Record<string, string>) => {
-      obj[cat.id] = cat.name;
-      return obj;
-    },
-    {},
-  );
 
   return (
     <FlexWrapper className="p-10 flex-col flex-1 h-50 w-fit">

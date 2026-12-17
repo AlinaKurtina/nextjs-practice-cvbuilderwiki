@@ -6,10 +6,9 @@ import { useParams } from "next/navigation";
 import AllSkillsPage from "@/app/(protected)/components/SkillPage/AllSkillsPage";
 import Loader from "@/components/common/Loader";
 import { GET_USER_SKILLS } from "@/gql/queries/skills/queries";
-import { getCurrentUserId } from "@/lib/utils";
+import { getCurrentUserId, normalizeSkills } from "@/lib/utils";
 import AddProfileSkill from "./components/AddProfileSkill";
 import RemoveProfileSkill from "./components/RemoveProfileSkill";
-import { normalizeSkills } from "./utils";
 
 function SkillsPage() {
   const params = useParams();

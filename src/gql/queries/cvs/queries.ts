@@ -1,4 +1,9 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
+import {
+  CV_PERSONAL_FIELDS,
+  CV_PROJECTS_FIELDS,
+  CV_SKILLS_FIELDS,
+} from "@/gql/fragments/cvFragments";
 
 const GET_CV_DETAILS: TypedDocumentNode = gql`
 query cv($input: ID!) {
@@ -31,6 +36,7 @@ query projects($input: SearchPaginationInput) {
 const GET_USER_CV_PROJECTS: TypedDocumentNode = gql`
 query cv($input: ID!) {
   cv(cvId: $input) {
+  id
     projects {
       id
       name
@@ -46,4 +52,23 @@ query cv($input: ID!) {
 }
 `;
 
-export { GET_CV_DETAILS, GET_ALL_CV_PROJECTS, GET_USER_CV_PROJECTS };
+const GET_FULL_CV_DATA: TypedDocumentNode = gql`
+  query GetFullCvData($input: ID!) {
+    cv(cvId: $input) {
+      id
+      ...CvPersonalFields
+      ...CvProjectsFields
+      ...CvSkillsFields
+    }
+  }
+  ${CV_PERSONAL_FIELDS}
+  ${CV_PROJECTS_FIELDS}
+  ${CV_SKILLS_FIELDS}
+`;
+
+export {
+  GET_CV_DETAILS,
+  GET_ALL_CV_PROJECTS,
+  GET_USER_CV_PROJECTS,
+  GET_FULL_CV_DATA,
+};

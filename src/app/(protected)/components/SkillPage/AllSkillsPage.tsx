@@ -3,7 +3,7 @@ import type { JSX, Key } from "react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import type { SkillData } from "@/types";
-import SkillCategory from "../../employees/[employeeId]/skills/components/SkillCategory";
+import SkillCategory from "./SkillCategory";
 
 interface Props {
   error: ErrorLike | undefined;
