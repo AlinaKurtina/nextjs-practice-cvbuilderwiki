@@ -1,6 +1,7 @@
 "use client";
 
 import { useFragment } from "@apollo/client/react";
+import type { RefObject } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { CV_PERSONAL_FIELDS } from "@/gql/fragments/cvFragments";
 import useCategoryData from "@/hooks/data/useCategoryData";
@@ -15,9 +16,10 @@ import CvSubheader from "../CvSubheader";
 
 interface Props {
   cvId: idType;
+  contentRef: RefObject<HTMLDivElement | null>;
 }
 
-function CvPersonalData({ cvId }: Props) {
+function CvPersonalData({ cvId, contentRef }: Props) {
   const { data: cv, complete } = useFragment({
     fragment: CV_PERSONAL_FIELDS,
     fragmentName: "CvPersonalFields",
@@ -46,7 +48,7 @@ function CvPersonalData({ cvId }: Props) {
           <CvHeader title={cv.user?.profile?.full_name ?? "No name yet"} />
           <CvSubheader title={cv.user?.position?.name ?? "No position yet"} />
         </FlexWrapper>
-        <CvExportButton />
+        <CvExportButton contentRef={contentRef} />
       </FlexWrapper>
 
       <FlexWrapper className="w-full gap-10">

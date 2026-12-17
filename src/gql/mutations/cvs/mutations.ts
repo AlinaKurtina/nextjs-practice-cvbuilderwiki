@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import { gql, type TypedDocumentNode } from "@apollo/client";
 
 const CREATE_CV = gql`
 mutation createCv($input: CreateCvInput!) {
@@ -59,8 +59,6 @@ mutation updateCvSkill($input: UpdateCvSkillInput!) {
 }
 `;
 
-
-
 const ADD_CV_PROJECT = gql`
 mutation addCvProject($input: AddCvProjectInput!) {
   addCvProject(project: $input) {
@@ -105,6 +103,12 @@ mutation removeCvProject($input: RemoveCvProjectInput!) {
 }
 `;
 
+const EXPORT_PDF_MUTATION: TypedDocumentNode = gql`
+  mutation ExportPdf($input: ExportPdfInput!) {
+    exportPdf(pdf: $input)
+  }
+`;
+
 export {
   CREATE_CV,
   DELETE_CV,
@@ -115,4 +119,5 @@ export {
   ADD_CV_PROJECT,
   UPDATE_CV_PROJECT,
   REMOVE_CV_PROJECT,
+  EXPORT_PDF_MUTATION,
 };
