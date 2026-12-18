@@ -21,12 +21,12 @@ function CvExportButton({ contentRef, fileName = "cv.pdf" }: Props) {
       variables: {
         input: {
           html,
-          margin: {
-            top: "20px",
-            bottom: "20px",
-            left: "20px",
-            right: "20px",
-          },
+          // margin: {
+          //   top: "20px",
+          //   bottom: "20px",
+          //   left: "20px",
+          //   right: "20px",
+          // },
         },
       },
     });
