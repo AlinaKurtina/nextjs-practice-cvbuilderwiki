@@ -50,7 +50,7 @@ function useSkillData({ cvId }: Props = {}) {
 
   return {
     userSkillsArr,
-    // currentUserId,
+    currentUserId,
     availableSkills,
     categoryBySkillArr,
     availableCvSkills,

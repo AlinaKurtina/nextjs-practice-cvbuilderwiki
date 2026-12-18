@@ -7,7 +7,7 @@ function SettingsPage() {
   return (
     <FlexWrapper className="flex-col gap-2 items-center px-25">
       <ChangeThemeSelection />
-      <MySelection placeholder="Language" />
+      <MySelection placeholder="Language" selectionItems={[]} />
       <ChangePasswordForm />
     </FlexWrapper>
   );

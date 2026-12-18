@@ -3,8 +3,8 @@
 import { useQuery } from "@apollo/client/react";
 import type { ParamValue } from "next/dist/server/request/params";
 import { useParams } from "next/navigation";
-import AllSkillsPage from "@/app/(protected)/components/SkillPage/AllSkillsPage";
 import Loader from "@/components/common/Loader";
+import AllSkillsPage from "@/components/common/SkillPage/AllSkillsPage";
 import { GET_USER_SKILLS } from "@/gql/queries/skills/queries";
 import { getCurrentUserId, normalizeSkills } from "@/lib/utils";
 import AddProfileSkill from "./components/AddProfileSkill";

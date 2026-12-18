@@ -6,7 +6,9 @@ function parseStringArr(str: string[]) {
 }
 
 function calculateExperience(skill: string, projectData: ProjectData[]) {
-  const projectEnvironments = projectData?.reduce((obj, pj) => {
+  const projectEnvironments = projectData?.reduce<
+    Record<string, string | string[] | undefined>
+  >((obj, pj) => {
     obj[pj.name] = pj.environment;
     return obj;
   }, {});
@@ -15,8 +17,9 @@ function calculateExperience(skill: string, projectData: ProjectData[]) {
 
   for (const env in projectEnvironments) {
     // we assume that the project we get first is the earliest one... cuz its probably logical due to data storage mechanics hd
-    if (projectEnvironments[env].includes(skill)) {
+    if (projectEnvironments[env]?.includes(skill)) {
       const matchedProject = projectData?.find((pj) => pj.name === env);
+      if (!matchedProject) return;
       const startDate = new Date(matchedProject.start_date);
       const currentDate = new Date(Date.now());
       const diff = Number(

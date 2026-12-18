@@ -5,8 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { GraphQLError } from "graphql";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import AddProfileSkill from "@/app/(protected)/employees/[employeeId]/skills/components/AddProfileSkill";
-import { GET_ALL_SKILLS } from "@/app/(protected)/employees/[employeeId]/skills/hooks/useSkillData";
-import { GET_USER_SKILLS } from "@/app/(protected)/employees/[employeeId]/skills/page";
+import { GET_ALL_SKILLS, GET_USER_SKILLS } from "@/gql/queries/skills/queries";
 
 vi.mock("@/lib/utils", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/utils")>();

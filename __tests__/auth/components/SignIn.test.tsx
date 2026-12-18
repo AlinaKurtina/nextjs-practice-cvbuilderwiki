@@ -2,11 +2,11 @@ import { gql } from "@apollo/client";
 import { MockedProvider } from "@apollo/client/testing/react"; // Use "@apollo/client/testing" if on Apollo v3
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { GraphQLError } from "graphql";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import SignIn from "@/app/(auth)/(auth-layout)/sign-in/page";
 import { AUTH_ERROR_MESSAGES } from "@/app/(auth)/errors";
 import { ROUTES } from "@/lib/routes";
-import { GraphQLError } from "graphql";
 
 // 1. Mock Next.js router
 const mockPush = vi.fn();
@@ -100,7 +100,7 @@ describe("SignIn Component", () => {
       name: /signing in\.\.\./i,
     });
     expect(loadingButton).toHaveProperty("disabled", true);
-    
+
     await waitFor(() => {
       expect(mockPush).toHaveBeenCalledWith(ROUTES.main.employees);
     });

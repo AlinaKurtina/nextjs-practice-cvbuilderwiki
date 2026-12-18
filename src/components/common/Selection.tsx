@@ -19,12 +19,10 @@ interface Props extends PropsWithPlaceholder {
   error?: string;
   isInvalid?: boolean;
   name?: string;
-  onValueChange?:
-    | ((
-        value: string | null | number,
-        eventDetails: SelectRootChangeEventDetails,
-      ) => void)
-    | ((value: string) => void);
+  onValueChange?(
+    value: string | number | null,
+    eventDetails: SelectRootChangeEventDetails,
+  ): void;
   value?: string | null | number;
 }
 

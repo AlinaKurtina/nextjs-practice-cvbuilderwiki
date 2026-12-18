@@ -18,7 +18,11 @@ export interface PaginationProps {
   currentPage: number;
 }
 
-function MyPagination({ pages, setCurrentPage, currentPage }: PaginationProps) {
+function MyPagination({
+  pages = 0,
+  setCurrentPage,
+  currentPage,
+}: PaginationProps) {
   const allPages: number[] = Array.from({ length: pages }, (_, i) => i + 1);
   const pagesArr: (number | "...")[] = buildPagination(pages, currentPage);
 
@@ -67,7 +71,11 @@ function MyPagination({ pages, setCurrentPage, currentPage }: PaginationProps) {
         {pages && (
           <MySelection
             value={currentPage}
-            onValueChange={(value) => setCurrentPage(value)}
+            onValueChange={(value: string | number | null) => {
+              if (value !== null) {
+                setCurrentPage(Number(value));
+              }
+            }}
             selectionItems={allPages}
             className="h-9! w-16"
             placeholder=""
