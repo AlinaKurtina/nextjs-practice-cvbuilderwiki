@@ -11,14 +11,15 @@ import {
 } from "@/app/(protected)/employees/components/Table";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
-import { TableBody } from "@/components/ui/table";
+import MyPagination from "@/components/common/Pagination/Pagination";
+import { TableBody, TableHead } from "@/components/ui/table";
 import { useDelaySearch } from "@/hooks/helpers/useDelaySearch";
 import type { idType, ProjectData } from "@/types";
 import AddCvProjectTrigger from "./components/AddCvProjectTrigger";
 import CvProjectTableRow from "./components/CvProjectTableRow";
 import useProjectData from "./hooks/useProjectData";
 
-const SORTABLE_COLUMNS = ["Name", "Domain", "Start Date", "End Date"];
+const SORTABLE_COLUMNS = ["Name", "Domain"];
 
 function CvProjectsPage() {
   const params = useParams();
@@ -30,16 +31,18 @@ function CvProjectsPage() {
   });
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const [sortBy, setSortBy] = useState("");
-  const { mergedCVProjectData, mergedAllProjectData, loading } = useProjectData(
-    {
-      search: searchValue,
-      sort_order: sortOrder,
-      sort_by: sortBy,
-      page: 1,
-      limit: 100,
-    },
-    params.cvId as idType,
-  );
+  const { mergedCVProjectData, mergedAllProjectData, loading, pages } =
+    useProjectData(
+      {
+        search: searchValue,
+        sort_order: sortOrder,
+        sort_by: sortBy,
+        page: 1,
+        limit: 100,
+      },
+      params.cvId as idType,
+    );
+  const [currentPage, setCurrentPage] = useState(1);
 
   return (
     <>
@@ -68,6 +71,8 @@ function CvProjectsPage() {
                 isVisible={sortBy === col}
               />
             ))}
+            <TableHead>Start Date</TableHead>
+            <TableHead>End Date</TableHead>
           </MyTableHeader>
           <TableBody>
             {mergedCVProjectData?.length !== 0 ? (
@@ -88,6 +93,11 @@ function CvProjectsPage() {
             )}
           </TableBody>
         </MyTable>
+        <MyPagination
+          pages={pages}
+          currentPage={currentPage}
+          setCurrentPage={setCurrentPage}
+        />
       </FlexWrapper>
     </>
   );

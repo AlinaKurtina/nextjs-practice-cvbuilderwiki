@@ -1,37 +1,18 @@
 "use client";
 
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { useState } from "react";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
-import { TableBody, TableHead } from "@/components/ui/table";
+import MyPagination from "@/components/common/Pagination/Pagination";
+import { GET_USER_CVS } from "@/gql/queries/cvs/queries";
 import { USER_DETAILS_QUERY } from "@/gql/queries/employees/queries";
 import { useDelaySearch } from "@/hooks/helpers/useDelaySearch";
 import { getCurrentUserId } from "@/lib/utils";
-import type { CvData } from "@/types";
-import EmptyTable from "../employees/components/EmptyTable";
 import SearchBar from "../employees/components/Search";
-import SortableTableHead from "../employees/components/SortableTableHead";
-import { MyTable, MyTableHeader } from "../employees/components/Table";
 import CreateCvTrigger from "./components/CreateCvTrigger";
-import CvTableRow from "./components/CvTableRow";
-
-const GET_USER_CVS: TypedDocumentNode = gql`
-query cvsByUserId($id: ID!, $input: SearchPaginationInput!) {
-  cvsByUserId(userId: $id, params: $input) {
-    items {
-      id
-      name
-      education
-      description
-    }
-  }
-}
-`;
-
-const SORTABLE_COLUMNS = ["Name", "Education"];
+import CvTable from "./components/CvTable";
 
 function CVPage() {
   const { currentUserId } = getCurrentUserId();
@@ -48,6 +29,8 @@ function CVPage() {
   });
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const [sortBy, setSortBy] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
   const { data, loading, error } = useQuery(GET_USER_CVS, {
     variables: {
       id: currentUserId,
@@ -77,39 +60,19 @@ function CVPage() {
         <CreateCvTrigger />
       </FlexWrapper>
       {error && <ErrorSpan errorMessage={error.message} />}
-      <MyTable>
-        <MyTableHeader>
-          {SORTABLE_COLUMNS.map((col) => (
-            <SortableTableHead
-              sortValue={col}
-              key={col}
-              setSortBy={setSortBy}
-              setSortOrder={setSortOrder}
-              orderValue={sortOrder}
-              isVisible={sortBy === col}
-            />
-          ))}
-          <TableHead>Employee</TableHead>
-          <TableHead></TableHead>
-        </MyTableHeader>
-        <TableBody>
-          {data?.cvsByUserId.items.length !== 0 ? (
-            data?.cvsByUserId.items.map((cv: CvData) => (
-              <CvTableRow
-                key={cv.id}
-                name={cv.name}
-                education={cv.education}
-                employee={profileData?.user.email}
-                description={cv.description}
-                id={cv.id}
-              />
-            ))
-          ) : (
-            <EmptyTable />
-          )}
-        </TableBody>
-        {/*   FIXME: пагинацию вынести из таблицы */}
-      </MyTable>
+      <CvTable
+        data={data}
+        profileData={profileData}
+        setSortBy={setSortBy}
+        setSortOrder={setSortOrder}
+        sortBy={sortBy}
+        sortOrder={sortOrder}
+      />
+      <MyPagination
+        pages={data?.cvsByUserId.total_pages}
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+      />
     </FlexWrapper>
   );
 }

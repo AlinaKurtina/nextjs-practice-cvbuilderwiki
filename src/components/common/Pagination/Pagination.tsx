@@ -4,11 +4,13 @@ import MySelection from "@/components/common/Selection";
 import {
   Pagination,
   PaginationContent,
+  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { buildPagination } from "./utils";
 
 export interface PaginationProps {
   pages: number | undefined;
@@ -17,9 +19,8 @@ export interface PaginationProps {
 }
 
 function MyPagination({ pages, setCurrentPage, currentPage }: PaginationProps) {
-  const pagesArr: number[] = pages
-    ? Array.from({ length: pages }).map((_, i) => i + 1)
-    : [];
+  const allPages: number[] = Array.from({ length: pages }, (_, i) => i + 1);
+  const pagesArr: (number | "...")[] = buildPagination(pages, currentPage);
 
   return (
     <Card className="h-fit w-full justify-center items-center border-t border-(--main-gray) pb-0 pt-0.5">
@@ -32,21 +33,33 @@ function MyPagination({ pages, setCurrentPage, currentPage }: PaginationProps) {
             }
           />
           {pages &&
-            pagesArr.map((page) => (
-              <PaginationItem key={page}>
-                <PaginationLink
-                  className="rounded-full hover:border hover:border-(--main-gray)"
-                  onClick={() => setCurrentPage(page)}
+            pagesArr.map((page, i) =>
+              page === "..." ? (
+                <PaginationItem
+                  key={`ellipsis-${
+                    // biome-ignore lint/suspicious/noArrayIndexKey: i swear these are safe, biome
+                    i
+                  }`}
                 >
-                  {page}
-                </PaginationLink>
-              </PaginationItem>
-            ))}
+                  <PaginationEllipsis />
+                </PaginationItem>
+              ) : (
+                <PaginationItem key={page}>
+                  <PaginationLink
+                    className="cursor-pointer rounded-full hover:border hover:border-(--main-gray)"
+                    onClick={() => setCurrentPage(page)}
+                    isActive={currentPage === page}
+                  >
+                    {page}
+                  </PaginationLink>
+                </PaginationItem>
+              ),
+            )}
           <PaginationNext
             className="rounded-full cursor-pointer pl-1 hover:border hover:border-(--main-gray) text-(--main-gray-darker)"
             onClick={() =>
               setCurrentPage((prev) =>
-                prev < pagesArr.length ? prev + 1 : prev,
+                prev < allPages?.length ? prev + 1 : prev,
               )
             }
           />
@@ -55,7 +68,7 @@ function MyPagination({ pages, setCurrentPage, currentPage }: PaginationProps) {
           <MySelection
             value={currentPage}
             onValueChange={(value) => setCurrentPage(value)}
-            selectionItems={pagesArr}
+            selectionItems={allPages}
             className="h-9! w-16"
             placeholder=""
           />

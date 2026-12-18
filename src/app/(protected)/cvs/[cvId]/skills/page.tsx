@@ -3,9 +3,9 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
-import AllSkillsPage from "@/app/(protected)/components/SkillPage/AllSkillsPage";
-import { normalizeSkills } from "@/app/(protected)/employees/[employeeId]/skills/utils";
 import Loader from "@/components/common/Loader";
+import AllSkillsPage from "@/components/common/SkillPage/AllSkillsPage";
+import { normalizeSkills } from "@/lib/utils";
 import AddCvSkill from "./components/AddCvSkill";
 import RemoveCvSkills from "./components/RemoveCvSkills";
 

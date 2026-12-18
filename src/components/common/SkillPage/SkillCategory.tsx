@@ -1,14 +1,12 @@
 import React, { useState } from "react";
 import UpdateCvSkill from "@/app/(protected)/cvs/[cvId]/skills/components/UpdateCvSkill";
+import UpdateProfileSkill from "@/app/(protected)/employees/[employeeId]/skills/components/UpdateProfileSkill";
+import { useSkillsStore } from "@/app/(protected)/employees/[employeeId]/skills/stores";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import useCategoryData from "@/hooks/data/useCategoryData";
 import type { Mastery, SkillData } from "@/types";
-import SelectableWrapper from "../../../../components/common/Dialog/SelectableWrapper";
-import ProgressBar, {
-  type IndicatorValuesType,
-} from "../../../../components/common/ProgressBar";
-import UpdateProfileSkill from "../../employees/[employeeId]/skills/components/UpdateProfileSkill";
-import { useSkillsStore } from "../../employees/[employeeId]/skills/stores";
+import SelectableWrapper from "../Dialog/SelectableWrapper";
+import ProgressBar, { type IndicatorValuesType } from "./ProgressBar";
 
 interface Props {
   skillCategory: string;

@@ -1,15 +1,15 @@
 import type { ErrorLike } from "@apollo/client";
 import type { Dispatch, SetStateAction } from "react";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import { TableBody, TableHead } from "@/components/ui/table";
 import type { EmployeeData } from "@/types";
+import type { PaginationProps } from "../../../../components/common/Pagination/Pagination";
+import MyPagination from "../../../../components/common/Pagination/Pagination";
 import type { UsersQueryData } from "../page";
 import EmployeeTableRow from "./EmployeeTableRow";
 import EmptyTable from "./EmptyTable";
-import type { PaginationProps } from "./Pagination";
 import SortableTableHead from "./SortableTableHead";
 import { MyTable, MyTableHeader } from "./Table";
-
-// import Loader from "@/components/common/Loader";
 
 interface Props extends PaginationProps {
   data: UsersQueryData | undefined;
@@ -35,49 +35,50 @@ function EmployeeTable({
   pages,
   currentPage,
 }: Props) {
-  
-  if (error) return <div>Error</div>;
-
   // if (loading) return <Loader />
 
   return (
-    <MyTable
-      pages={pages}
-      setCurrentPage={setCurrentPage}
-      currentPage={currentPage}
-    >
-      <MyTableHeader>
-        <TableHead></TableHead>
-        {cols.map((col) => (
-          <SortableTableHead
-            key={col}
-            sortValue={col}
-            orderValue={orderValue}
-            setSortBy={setSortBy}
-            setSortOrder={setSortOrder}
-            isVisible={sortBy === col}
-          />
-        ))}
-      </MyTableHeader>
-      <TableBody>
-        {data?.users.items.length !== 0 ? (
-          data?.users.items.map((emp: EmployeeData) => (
-            <EmployeeTableRow
-              key={emp.profile.id}
-              firstName={emp.profile.first_name}
-              lastName={emp.profile.last_name}
-              email={emp.email}
-              department={emp.department?.name}
-              position={emp.position?.name}
-              avatar={emp.profile.avatar}
-              id={emp.profile.id}
+    <>
+      {error && <ErrorSpan errorMessage={error.message} />}
+      <MyTable>
+        <MyTableHeader>
+          <TableHead></TableHead>
+          {cols.map((col) => (
+            <SortableTableHead
+              key={col}
+              sortValue={col}
+              orderValue={orderValue}
+              setSortBy={setSortBy}
+              setSortOrder={setSortOrder}
+              isVisible={sortBy === col}
             />
-          ))
-        ) : (
-          <EmptyTable />
-        )}
-      </TableBody>
-    </MyTable>
+          ))}
+        </MyTableHeader>
+        <TableBody>
+          {data?.users.items.length !== 0 ? (
+            data?.users.items.map((emp: EmployeeData) => (
+              <EmployeeTableRow
+                key={emp.profile.id}
+                firstName={emp.profile.first_name}
+                lastName={emp.profile.last_name}
+                email={emp.email}
+                department={emp.department?.name}
+                position={emp.position?.name}
+                avatar={emp.profile.avatar}
+                id={emp.profile.id}
+              />
+            ))
+          ) : (
+            <EmptyTable />
+          )}
+        </TableBody>
+      </MyTable>
+      <MyPagination
+        pages={pages}
+        setCurrentPage={setCurrentPage}
+        currentPage={currentPage}
+      />
+    </>
   );
 }
 

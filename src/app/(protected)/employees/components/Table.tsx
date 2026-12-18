@@ -13,7 +13,9 @@ function MyTableHeader({ children }: PropsWithChildren) {
 function MyTable({ children }: PropsWithChildren) {
   return (
     <FlexWrapper className="flex-col max-h-[83dvh]">
-      <Table className="text-black text-[13px]">{children}</Table>
+      <Table className="text-black text-[13px]">
+        {children}
+      </Table>
     </FlexWrapper>
   );
 }

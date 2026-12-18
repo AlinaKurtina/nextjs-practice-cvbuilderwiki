@@ -51,7 +51,7 @@ function useProjectData(
       ...(cvProjectsMap.get(pj.name) ?? {}),
       ...pj,
     }),
-  ); // maybe i should've left this as bug eye emoji
+  );
 
   const findByName = (name: string) => {
     return (
@@ -61,6 +61,7 @@ function useProjectData(
 
   const error = projectsError || cvProjectsDataError;
   const loading = projectsLoading || cvProjectsDataLoading;
+  const pages = projectsData?.projects?.total_pages;
 
   return {
     findByName,
@@ -69,6 +70,7 @@ function useProjectData(
     mergedAllProjectData,
     error,
     loading,
+    pages,
   };
 }
 

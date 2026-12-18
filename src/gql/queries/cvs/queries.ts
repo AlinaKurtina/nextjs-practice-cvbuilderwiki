@@ -5,6 +5,20 @@ import {
   CV_SKILLS_FIELDS,
 } from "@/gql/fragments/cvFragments";
 
+const GET_USER_CVS: TypedDocumentNode = gql`
+query cvsByUserId($id: ID!, $input: SearchPaginationInput!) {
+  cvsByUserId(userId: $id, params: $input) {
+    items {
+      id
+      name
+      education
+      description
+    }
+    total_pages
+  }
+}
+`;
+
 const GET_CV_NAME_BY_ID: TypedDocumentNode = gql`
 query cv($input: ID!) {
   cv(cvId: $input) {
@@ -37,6 +51,7 @@ query projects($input: SearchPaginationInput) {
       description
       environment
     }
+    total_pages
   }
 }
 `;
@@ -75,6 +90,7 @@ const GET_FULL_CV_DATA: TypedDocumentNode = gql`
 `;
 
 export {
+  GET_USER_CVS,
   GET_CV_NAME_BY_ID,
   GET_CV_DETAILS,
   GET_ALL_CV_PROJECTS,
