@@ -1,5 +1,13 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 
+const GET_USER_NAME_BY_ID: TypedDocumentNode = gql`
+query profile($input: ID!) {
+  profile(userId: $input) {
+    full_name
+  }
+}
+`;
+
 const PROFILE_QUERY: TypedDocumentNode = gql`
 query profile($input: ID!) {
   profile(userId: $input) {
@@ -29,4 +37,4 @@ query user($input: ID!) {
 }
 `;
 
-export { PROFILE_QUERY, USER_DETAILS_QUERY };
+export { GET_USER_NAME_BY_ID, PROFILE_QUERY, USER_DETAILS_QUERY };

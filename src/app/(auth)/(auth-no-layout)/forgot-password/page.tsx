@@ -1,6 +1,5 @@
 "use client";
 
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -9,16 +8,11 @@ import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
+import { FORGOT_PASSWORD } from "@/gql/mutations/auth/mutations";
 import { ROUTES } from "@/lib/routes";
 import { catchError } from "@/lib/utils";
 import InputField from "../../../../components/common/InputField";
 import { AUTH_ERROR_MESSAGES } from "../../errors";
-
-const FORGOT_PASSWORD = gql`
-mutation forgotPassword($input: ForgotPasswordInput!) {
-  forgotPassword(auth: $input)
-}
-`;
 
 function ForgotPasswordPage() {
   const [email, setEmail] = useState("");

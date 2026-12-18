@@ -13,17 +13,13 @@ function DeleteAvatar({ userId }: Props) {
   });
   function handleDelete() {
     if (!userId) return;
-    try {
-      deleteAvatar({
-        variables: {
-          input: {
-            userId: userId,
-          },
+    deleteAvatar({
+      variables: {
+        input: {
+          userId: userId,
         },
-      });
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
   }
   return (
     <X

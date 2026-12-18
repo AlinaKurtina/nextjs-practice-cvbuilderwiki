@@ -12,20 +12,16 @@ function CreateCvTrigger() {
   function handleCreate(e: SubmitEvent<HTMLFormElement>) {
     const { currentUserId } = getCurrentUserId();
     const formData = new FormData(e.currentTarget);
-    try {
-      createCv({
-        variables: {
-          input: {
-            name: formData.get("Name"),
-            education: formData.get("Education"),
-            description: formData.get("Description"),
-            userId: currentUserId,
-          },
+    createCv({
+      variables: {
+        input: {
+          name: formData.get("Name"),
+          education: formData.get("Education"),
+          description: formData.get("Description"),
+          userId: currentUserId,
         },
-      });
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
   }
 
   return (

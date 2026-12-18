@@ -1,6 +1,5 @@
 "use client";
 
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -9,16 +8,11 @@ import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLabel, FieldSet } from "@/components/ui/field";
+import { RESET_PASSWORD } from "@/gql/mutations/auth/mutations";
 import { ROUTES } from "@/lib/routes";
 import { catchError } from "@/lib/utils";
 import InputField from "../../../../components/common/InputField";
 import { AUTH_ERROR_MESSAGES } from "../../errors";
-
-const RESET_PASSWORD = gql`
-  mutation resetPassword($input: ResetPasswordInput!) {
-    resetPassword(auth: $input)
-  }
-`;
 
 function ResetPasswordForm() {
   const [password, setPassword] = useState("");
@@ -29,23 +23,19 @@ function ResetPasswordForm() {
   const token = searchParams.get("token");
 
   async function handleReset() {
-    try {
-      return await resetPassword({
-        variables: {
-          input: {
-            newPassword: password,
-            confirmPassword: confirmPassword,
-          },
+    return await resetPassword({
+      variables: {
+        input: {
+          newPassword: password,
+          confirmPassword: confirmPassword,
         },
-        context: {
-          headers: {
-            Authorization: token ? `Bearer ${token}` : "",
-          },
+      },
+      context: {
+        headers: {
+          Authorization: token ? `Bearer ${token}` : "",
         },
-      });
-    } catch (err) {
-      console.log(err);
-    }
+      },
+    });
   }
 
   function handleRedirect() {

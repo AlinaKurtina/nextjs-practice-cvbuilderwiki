@@ -5,6 +5,14 @@ import {
   CV_SKILLS_FIELDS,
 } from "@/gql/fragments/cvFragments";
 
+const GET_CV_NAME_BY_ID: TypedDocumentNode = gql`
+query cv($input: ID!) {
+  cv(cvId: $input) {
+    name
+  }
+}
+`;
+
 const GET_CV_DETAILS: TypedDocumentNode = gql`
 query cv($input: ID!) {
   cv(cvId: $input) {
@@ -67,6 +75,7 @@ const GET_FULL_CV_DATA: TypedDocumentNode = gql`
 `;
 
 export {
+  GET_CV_NAME_BY_ID,
   GET_CV_DETAILS,
   GET_ALL_CV_PROJECTS,
   GET_USER_CV_PROJECTS,

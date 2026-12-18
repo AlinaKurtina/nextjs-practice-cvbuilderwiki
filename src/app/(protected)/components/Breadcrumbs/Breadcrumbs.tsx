@@ -1,6 +1,5 @@
 "use client";
 
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { skipToken, useQuery } from "@apollo/client/react";
 import { User } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -13,22 +12,8 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-
-const GET_USER_NAME_BY_ID: TypedDocumentNode = gql`
-query profile($input: ID!) {
-  profile(userId: $input) {
-    full_name
-  }
-}
-`;
-
-const GET_CV_NAME_BY_ID: TypedDocumentNode = gql`
-query cv($input: ID!) {
-  cv(cvId: $input) {
-    name
-  }
-}
-`;
+import { GET_CV_NAME_BY_ID } from "@/gql/queries/cvs/queries";
+import { GET_USER_NAME_BY_ID } from "@/gql/queries/employees/queries";
 
 function Breadcrumbs() {
   const pathname = usePathname();

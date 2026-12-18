@@ -38,7 +38,6 @@ function CvPersonalData({ cvId, contentRef }: Props) {
   ] as string[];
 
   const skillsData = cv?.user?.profile?.skills;
-  console.log(skillsData, "SKILLS DATA");
   const { categories, skillByCategoryArr } = normalizeSkills(skillsData);
 
   return (

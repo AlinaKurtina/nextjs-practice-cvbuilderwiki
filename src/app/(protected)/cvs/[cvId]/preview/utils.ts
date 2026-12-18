@@ -38,9 +38,7 @@ function calculateLastUsed(skill: string, projectData: ProjectData[]) {
   );
   // we're making similar assumption that projects are sorted based on relevance
   if (projectsIncludeSkill.length === 0) return "Wasn't used.";
-  console.log(projectsIncludeSkill);
   const latestProject = projectsIncludeSkill[projectsIncludeSkill.length - 1];
-  console.log(latestProject);
   const endDate = new Date(latestProject.end_date);
   const lastUsedYear = endDate.getFullYear();
 

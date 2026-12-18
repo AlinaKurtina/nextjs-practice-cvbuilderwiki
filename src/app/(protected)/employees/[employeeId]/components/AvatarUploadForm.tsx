@@ -20,13 +20,14 @@ function AvatarUploadForm() {
   const [updateAvatar, { loading, error }] = useMutation(UPLOAD_AVATAR, {
     refetchQueries: [{ query: PROFILE_QUERY, variables: { input: userId } }],
   });
+  let fileSizeError = "";
 
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.currentTarget.files?.[0];
     if (!file) return;
 
     if (file.size > MAX_SIZE) {
-      console.log("File too big.");
+      fileSizeError = "File too big.";
       return;
     }
 
@@ -64,6 +65,7 @@ function AvatarUploadForm() {
             onChange={handleUpload}
           />
           {error && <ErrorSpan errorMessage={error.message} />}
+          {fileSizeError && <ErrorSpan errorMessage={fileSizeError} />}
         </span>
         <span className="text-xs text-(--main-gray-dark)">
           png, jpg or gif no more than 5MB

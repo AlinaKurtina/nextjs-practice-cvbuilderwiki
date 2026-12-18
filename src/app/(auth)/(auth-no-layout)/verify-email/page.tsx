@@ -1,6 +1,5 @@
 "use client";
 
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -14,15 +13,10 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
+import { VERIFY_EMAIL } from "@/gql/mutations/auth/mutations";
 import { ROUTES } from "@/lib/routes";
 import { catchError } from "@/lib/utils";
 import { AUTH_ERROR_MESSAGES } from "../../errors";
-
-const VERIFY_EMAIL = gql`
-  mutation verifyEmail($input: VerifyMailInput!) {
-    verifyMail(mail: $input) 
-}
-`;
 
 function VerifyEmailPage() {
   const [otp, setOtp] = useState("");
@@ -35,14 +29,13 @@ function VerifyEmailPage() {
 
   async function handleConfirm() {
     try {
-      const data = await verifyEmail({
+      await verifyEmail({
         variables: {
           input: {
             otp: otp,
           },
         },
       });
-      console.log(data);
       router.push(ROUTES.main.employees);
     } catch (err) {
       console.log(err);

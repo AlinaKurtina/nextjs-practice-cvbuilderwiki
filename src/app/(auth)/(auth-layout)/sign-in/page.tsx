@@ -1,6 +1,5 @@
 "use client";
 
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -9,25 +8,12 @@ import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
+import { LOGIN } from "@/gql/mutations/auth/mutations";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import { ROUTES } from "@/lib/routes";
 import { catchError } from "@/lib/utils";
 import InputField from "../../../../components/common/InputField";
 import { AUTH_ERROR_MESSAGES } from "../../errors";
-
-const LOGIN: TypedDocumentNode = gql`
-mutation login($input: AuthInput!) {
-  login(auth: $input) {
-    user {
-      id
-    }
-    access_token
-    refresh_token
-  }
-}
-`;
-
-// FIXME: TURN WHOLE THING INTO A !FORM! LATER
 
 function SignIn() {
   const [email, setEmail] = useState("");

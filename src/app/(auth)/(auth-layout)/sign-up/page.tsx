@@ -1,6 +1,5 @@
 "use client";
 
-import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -9,25 +8,12 @@ import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldLegend, FieldSet } from "@/components/ui/field";
+import { SIGNUP } from "@/gql/mutations/auth/mutations";
 import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
 import { ROUTES } from "@/lib/routes";
 import { catchError } from "@/lib/utils";
 import InputField from "../../../../components/common/InputField";
 import { AUTH_ERROR_MESSAGES } from "../../errors";
-
-const SIGNUP = gql`
-  mutation signup($input: SignupInput!) {
-  signup(auth: $input) {
-    user {
-      id
-    }
-    access_token
-    refresh_token
-  }
-} 
-`;
-
-// FIXME: TURN WHOLE THING INTO A !FORM! LATER
 
 function SignUp() {
   const [email, setEmail] = useState("");
@@ -48,8 +34,7 @@ function SignUp() {
           },
         },
       });
-      console.log(data);
-      const userData = await data.signup;
+      const userData = await data?.signup;
       setNewItem("userData", {
         id: userData.user.id,
         access_token: userData.access_token,
