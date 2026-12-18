@@ -4,7 +4,7 @@ import type { LanguageData, Proficiency } from "@/types";
 import SelectableWrapper from "../../../../../../components/common/Dialog/SelectableWrapper";
 import ProgressBar, {
   type IndicatorValuesType,
-} from "../../../../../../components/common/ProgressBar";
+} from "../../../../../../components/common/SkillPage/ProgressBar";
 import useLanguagesStore from "../stores";
 import UpdateProfileLanguage from "./UpdateProfileLanguage";
 

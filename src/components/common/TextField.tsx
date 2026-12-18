@@ -46,7 +46,7 @@ function TextField({
           "border border-(--input-border) shadow-none outline-none ring-0 focus-visible:ring-0",
           "placeholder:text-(--input-border)",
           "hover:border-(--input-border-hover) focus:border-(--input-border-hover)",
-          "disabled:bg-(--input-disabled-bg) disabled:border-(--input-border) disabled:text-(--input-disabled-text) disabled:opacity-100 disabled:cursor-not-allowed",
+          "disabled:bg-(--input-border) disabled:border-(--input-border) disabled:text-(--input-disabled-text) disabled:opacity-100 disabled:cursor-not-allowed",
           "aria-invalid:border-(--input-error) aria-invalid:hover:border-(--input-error) aria-invalid:focus:border-(--input-error)",
         )}
       />
