@@ -24,6 +24,15 @@ function buildPrintableHtml(element: HTMLElement): string {
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
           }
+          .overflow-y-scroll,
+          .overflow-auto,
+          .overflow-hidden,
+          .h-screen,
+          .min-h-screen {
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+          }
           .print\\:hidden {
             display: none !important;
           }
