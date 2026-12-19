@@ -3,7 +3,8 @@
 import { useMutation } from "@apollo/client/react";
 import type { ResultOf } from "@graphql-typed-document-node/core";
 import { useRouter } from "next/navigation";
-import { type SubmitEvent, useRef, useState } from "react";
+import { useMemo } from "react";
+import { FormProvider, useForm } from "react-hook-form";
 import CommonButton from "@/components/common/CommonButton";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
@@ -19,49 +20,48 @@ import PROFILE_ERRORS from "../errors";
 import EditableInputFields from "./EditableInputFields";
 import EditableSelects from "./EditableSelects";
 
-interface ProfileFormProps {
+interface ProfileFormFields {
+  first_name: string;
+  last_name: string;
+  department: string;
+  position: string;
+}
+
+interface Props {
   data: ResultOf<typeof PROFILE_QUERY> | undefined;
   additionalData: ResultOf<typeof USER_DETAILS_QUERY> | undefined;
   isCurrentProfile: boolean;
 }
 
-function EditableFieldsForm({
-  data,
-  additionalData,
-  isCurrentProfile,
-}: ProfileFormProps) {
+function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
   const [updateProfile, { loading, error }] = useMutation(UPDATE_PROFILE_QUERY);
-  const [hasChanged, setHasChanged] = useState(false);
-  const formRef = useRef<HTMLFormElement>(null);
   const { currentUserId } = getCurrentUserId();
   const router = useRouter();
 
-  const initialValues = {
-    first_name: data?.profile?.first_name ?? "",
-    last_name: data?.profile?.last_name ?? "",
-    department: additionalData?.user?.department?.name ?? "",
-    position: additionalData?.user?.position?.name ?? "",
-  };
+  const values = useMemo(
+    () => ({
+      first_name: data?.profile?.first_name ?? "",
+      last_name: data?.profile?.last_name ?? "",
+      department: additionalData?.user?.department?.name ?? "",
+      position: additionalData?.user?.position?.name ?? "",
+    }),
+    [data, additionalData],
+  );
+  const methods = useForm({
+    values,
+  });
+  const {
+    handleSubmit,
+    formState: { isDirty },
+  } = methods;
 
-  function checkDirty() {
-    if (!formRef.current) return;
-    const formData = new FormData(formRef.current);
-
-    const isDirty = Object.entries(initialValues).some(
-      ([key, initial]) => (formData.get(key) ?? "") !== initial,
-    );
-
-    setHasChanged(isDirty);
-  }
-
-  async function handleUpdateProfile(e: SubmitEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const formData = Object.fromEntries(new FormData(e.currentTarget));
+  async function handleUpdateProfile(formData: ProfileFormFields) {
     await updateProfile({
       variables: {
         input: {
           userId: currentUserId,
-          ...formData,
+          first_name: formData.first_name,
+          last_name: formData.last_name,
         },
       },
     });
@@ -76,42 +76,42 @@ function EditableFieldsForm({
   }
 
   return (
-    <form
-      className="flex flex-col w-[50dvw]"
-      ref={formRef}
-      onSubmit={handleUpdateProfile}
-      onChange={checkDirty}
-    >
-      {error && (
-        <ErrorSpan errorMessage={catchError(error.message, PROFILE_ERRORS)} />
-      )}
-      <FlexWrapper className="gap-2">
-        <EditableInputFields
-          profileData={data?.profile}
+    <FormProvider {...methods}>
+      <form
+        className="flex flex-col w-[50dvw]"
+        onSubmit={handleSubmit(handleUpdateProfile)}
+      >
+        {error && (
+          <ErrorSpan errorMessage={catchError(error.message, PROFILE_ERRORS)} />
+        )}
+        <FlexWrapper className="gap-2">
+          <EditableInputFields
+            profileData={data?.profile}
+            isCurrentProfile={isCurrentProfile}
+          />
+        </FlexWrapper>
+        <EditableSelects
+          additionalData={additionalData}
           isCurrentProfile={isCurrentProfile}
         />
-      </FlexWrapper>
-      <EditableSelects
-        additionalData={additionalData}
-        isCurrentProfile={isCurrentProfile}
-      />
-      {isCurrentProfile && (
-        <FlexWrapper className="justify-end mt-5 gap-2">
-          {!additionalData?.user.is_verified && (
-            <CommonButton
-              type="button"
-              className="bg-transparent border-(--main-gray-dark) text-(--main-gray-dark) hover:text-white"
-              handleClick={handleRedirect}
-            >
-              VERIFY EMAIL
+        {isCurrentProfile && (
+          <FlexWrapper className="justify-end mt-5 gap-2">
+            {!additionalData?.user.is_verified && (
+              <CommonButton
+                type="button"
+                className="bg-transparent border-(--main-gray-dark) text-(--main-gray-dark) hover:text-white"
+                handleClick={handleRedirect}
+              >
+                VERIFY EMAIL
+              </CommonButton>
+            )}
+            <CommonButton type="submit" disabled={!isDirty || loading}>
+              {loading ? "UPDATING..." : "UPDATE"}
             </CommonButton>
-          )}
-          <CommonButton type="submit" disabled={!hasChanged}>
-            {loading ? "UPDATING..." : "UPDATE"}
-          </CommonButton>
-        </FlexWrapper>
-      )}
-    </form>
+          </FlexWrapper>
+        )}
+      </form>
+    </FormProvider>
   );
 }
 

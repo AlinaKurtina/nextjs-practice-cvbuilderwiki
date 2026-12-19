@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useFormContext } from "react-hook-form";
 import InputField from "@/components/common/InputField";
 import type { Profile } from "@/types";
 
@@ -10,32 +10,38 @@ interface Props {
 }
 
 function EditableInputFields({ isCurrentProfile, profileData }: Props) {
-  const [firstName, setFirstName] = useState(profileData.first_name ?? "");
-  const [lastName, setLastName] = useState(profileData.last_name ?? "");
+  const {
+    register,
+    formState: { errors },
+  } = useFormContext();
 
   return (
     <>
       <InputField
         type="text"
-        name="first_name"
         placeholder={profileData.first_name}
         isDisabled={!isCurrentProfile}
-        defaultValue={firstName}
-        onChange={(e) => setFirstName(e.target.value)}
         minLength={2}
         required={true}
         label="First Name"
+        error={errors.first_name?.message as string}
+        {...register("first_name", {
+          required: "First name is required",
+          minLength: { value: 2, message: "Minimum 2 characters" },
+        })}
       />
       <InputField
         type="text"
-        name="last_name"
         placeholder={profileData.last_name}
         isDisabled={!isCurrentProfile}
-        defaultValue={lastName}
-        onChange={(e) => setLastName(e.target.value)}
         minLength={2}
         required={true}
         label="Last Name"
+        error={errors.first_name?.message as string}
+        {...register("last_name", {
+          required: "Last name is required",
+          minLength: { value: 2, message: "Minimum 2 characters" },
+        })}
       />
     </>
   );
