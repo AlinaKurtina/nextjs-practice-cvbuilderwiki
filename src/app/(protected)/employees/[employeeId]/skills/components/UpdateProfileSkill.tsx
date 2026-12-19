@@ -45,7 +45,7 @@ function UpdateProfileSkill({ skillName, open, setOpen }: UpdateSkillProps) {
         dialogTitle="Update skill"
         item={skillName}
         itemValue="Skill Mastery"
-        selectionItems={[]}
+        selectionItems={[skillName]}
         handleAdd={handleUpdate}
         action="UPDATE"
         setOpen={setOpen}

@@ -71,7 +71,7 @@ function MySelection({
             "hover:border-(--input-border-hover) data-popup-open:border-(--input-border-hover)",
             "data-placeholder:text-(--input-border)",
             "[&>svg]:text-(--input-border-hover) [&>svg]:transition-transform [&>svg]:duration-200 data-popup-open:[&>svg]:rotate-180",
-            "disabled:bg-(--input-border) disabled:border-(--input-border) disabled:text-(--input-disabled-text) disabled:opacity-100 disabled:cursor-not-allowed",
+            "disabled:bg-(--input-border) disabled:border-(--input-border) disabled:text-(--input-disabled-text) disabled:opacity-100 disabled:cursor-not-allowed disabled:data-placeholder:text-(--input-disabled-text)",
             hasError && [
               "border-(--input-error) hover:border-(--input-error) data-popup-open:border-(--input-error)",
               "[&>svg]:text-(--input-error)",
