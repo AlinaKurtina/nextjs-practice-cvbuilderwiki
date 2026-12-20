@@ -1,9 +1,9 @@
 "use client";
 
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { useState } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
+import { USERS } from "@/gql/queries/employees/queries";
 import { useDelaySearch } from "@/hooks/helpers/useDelaySearch";
 import type { EmployeeData } from "@/types";
 import EmployeeTable from "./components/EmployeeTable";
@@ -15,7 +15,7 @@ export interface UsersQueryData {
     total_pages: number;
   };
 }
-interface UsersQueryVariables {
+export interface UsersQueryVariables {
   input: {
     search?: string;
     sort_order?: string;
@@ -25,32 +25,13 @@ interface UsersQueryVariables {
   };
 }
 
-const SORTABLE_COLUMNS = ["first_name", "last_name", "Email", "Department", "Position"];
-
-const USERS: TypedDocumentNode<UsersQueryData, UsersQueryVariables> = gql`
-query users($input: SearchPaginationInput) {
-  users(params: $input) {
-    items {
-      profile {
-        id
-        first_name
-        last_name
-        avatar
-      }
-      email
-      department {
-        name
-      }
-      position {
-        name
-      }
-    }
-    total
-    page
-    total_pages
-  }
-}
-`;
+const SORTABLE_COLUMNS = [
+  "first_name",
+  "last_name",
+  "Email",
+  "Department",
+  "Position",
+];
 
 function EmployeesPage() {
   const [searchQuery, setSearchQuery] = useState("");

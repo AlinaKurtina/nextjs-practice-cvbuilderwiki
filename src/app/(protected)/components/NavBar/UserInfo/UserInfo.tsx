@@ -1,22 +1,11 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import AvatarWithFallback from "@/components/common/AvatarWithFallback";
 import FlexWrapper from "@/components/common/FlexWrapper";
-
-const ME_QUERY: TypedDocumentNode = gql`
-query me {
-  me {
-  id
-  first_name
-  last_name
-  avatar
-  }
-}
-`;
+import { ME_QUERY } from "@/gql/queries/employees/queries";
 
 function UserInfo() {
   const { data } = useQuery(ME_QUERY);
-  const fullName = `${data?.me.first_name} ${data?.me.last_name}`;
+  const fullName = `${data?.me.first_name ?? "Name"} ${data?.me.last_name ?? "is not set"}`;
 
   return (
     <FlexWrapper className="text-sm gap-3 font-secondary pl-5">
@@ -25,7 +14,7 @@ function UserInfo() {
         firstName={data?.me.first_name ?? data?.me.email}
       />
       <FlexWrapper className="flex items-center">
-        <span className="">{fullName ?? "Name is not set"}</span>
+        <span className="">{fullName}</span>
       </FlexWrapper>
     </FlexWrapper>
   );

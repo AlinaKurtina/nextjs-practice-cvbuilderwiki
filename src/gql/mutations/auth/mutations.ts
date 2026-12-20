@@ -42,4 +42,13 @@ const VERIFY_EMAIL = gql`
 }
 `;
 
-export { LOGIN, SIGNUP, FORGOT_PASSWORD, RESET_PASSWORD, VERIFY_EMAIL };
+const REFRESH_TOKEN = gql`
+          mutation updateToken {
+            updateToken {
+              access_token
+              refresh_token
+            }
+          }
+`;
+
+export { LOGIN, SIGNUP, FORGOT_PASSWORD, RESET_PASSWORD, VERIFY_EMAIL, REFRESH_TOKEN };
