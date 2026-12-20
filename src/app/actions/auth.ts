@@ -110,6 +110,7 @@ async function signUpAction(
       refresh_token: data.signup.refresh_token,
     });
   } catch (err) {
+    console.error("SIGN_IN_ACTION_ERROR:", err);
     const rawMessage = err instanceof Error ? err.message : "";
     return { error: catchError(rawMessage, AUTH_ERROR_MESSAGES) };
   }
