@@ -1,27 +1,25 @@
 "use client";
 
 import { useQuery } from "@apollo/client/react";
+import type { ParamValue } from "next/dist/server/request/params";
 import { useParams } from "next/navigation";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
 import { GET_USER_LANGUAGES } from "@/gql/queries/languages/queries";
-import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
-import type { UserData } from "@/types";
+import { getCurrentUserId } from "@/lib/utils";
 import AddProfileLanguage from "./components/AddProfileLanguage";
 import LanguageCategory from "./components/LanguageCategory";
 import RemoveProfileLanguage from "./components/RemoveProfileLanguage";
 
 function LanguagesPage() {
-  const { getNewItem } = useLocalStorage();
-  const currentId = getNewItem<UserData>("userData")?.id;
   const params = useParams();
+  const { isCurrentUser } = getCurrentUserId<ParamValue>(params.employeeId);
   const { data, loading, error } = useQuery(GET_USER_LANGUAGES, {
     variables: {
       input: params.employeeId,
     },
   });
-  const isCurrentUser = currentId === params.employeeId;
   if (loading) return <Loader />;
   return (
     <>

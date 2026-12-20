@@ -1,18 +1,21 @@
-// biome-ignore lint/style/noNonNullAssertion: <it can't be null i put it there!!
+import { print } from "graphql";
+import { REFRESH_TOKEN } from "@/gql/mutations/auth/mutations";
+
+// biome-ignore lint/style/noNonNullAssertion: it can't be null i put it there!!
 const BACKEND_URL = process.env.NEXT_PUBLIC_GRAPHQL_URL!;
 
-export const BASE_COOKIE_OPTIONS = {
+const BASE_COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax" as const,
   path: "/",
 };
 
-export const ACCESS_TOKEN_MAX_AGE = 60 * 9;
+const ACCESS_TOKEN_MAX_AGE = 60 * 9;
 
-export const REFRESH_TOKEN_MAX_AGE = 60 * 60 * 24 * 7;
+const REFRESH_TOKEN_MAX_AGE = 60 * 60 * 24 * 10;
 
-export async function refreshAccessToken(refreshToken: string): Promise<{
+async function refreshAccessToken(refreshToken: string): Promise<{
   access_token: string;
   refresh_token: string;
 } | null> {
@@ -24,14 +27,7 @@ export async function refreshAccessToken(refreshToken: string): Promise<{
         Authorization: `Bearer ${refreshToken}`,
       },
       body: JSON.stringify({
-        query: `
-          mutation updateToken {
-            updateToken {
-              access_token
-              refresh_token
-            }
-          }
-        `,
+        query: print(REFRESH_TOKEN),
       }),
     });
 
@@ -46,3 +42,10 @@ export async function refreshAccessToken(refreshToken: string): Promise<{
     return null;
   }
 }
+
+export {
+  BASE_COOKIE_OPTIONS,
+  ACCESS_TOKEN_MAX_AGE,
+  REFRESH_TOKEN_MAX_AGE,
+  refreshAccessToken,
+};

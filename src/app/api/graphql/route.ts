@@ -21,7 +21,7 @@ async function forwardGraphQL(body: string, token?: string) {
   });
 }
 
-export async function POST(req: NextRequest) {
+async function POST(req: NextRequest) {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get("access_token")?.value;
   const refreshToken = cookieStore.get("refresh_token")?.value;
@@ -57,3 +57,5 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json(json, { status: backendRes.status });
 }
+
+export { POST };

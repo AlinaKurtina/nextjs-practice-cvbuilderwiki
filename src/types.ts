@@ -1,3 +1,5 @@
+// TODO: SORT ALL THIS STUFF OUT
+
 import type { ROUTES } from "./lib/routes";
 
 interface PropsWithPlaceholder {
@@ -5,7 +7,7 @@ interface PropsWithPlaceholder {
 }
 
 interface User {
-  id?: string;
+  id?: idType;
 }
 
 interface UserData extends User {
@@ -108,5 +110,5 @@ export type {
   CvData,
   idType,
   ProjectData,
-  Action
+  Action,
 };

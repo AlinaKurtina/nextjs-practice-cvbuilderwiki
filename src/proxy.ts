@@ -6,9 +6,9 @@ import {
   refreshAccessToken,
 } from "@/lib/refreshToken";
 
-const PROTECTED_ROUTES = ["/cvs", "/dashboard", "/profile"];
+const PROTECTED_ROUTES = ["/cvs", "/employees"];
 
-export async function proxy(req: NextRequest) {
+async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const isProtected = PROTECTED_ROUTES.some((route) =>
     pathname.startsWith(route),
@@ -47,6 +47,8 @@ export async function proxy(req: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = {
+const _config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico|api).*)"],
 };
+
+export { proxy };
