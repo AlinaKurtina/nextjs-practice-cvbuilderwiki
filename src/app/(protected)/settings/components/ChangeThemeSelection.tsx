@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import Loader from "@/components/common/Loader";
 import MySelection from "@/components/common/Selection";
 
-// FIXME: MAKE USEMOUNTED() HELPER HOOK
 function ChangeThemeSelection() {
   const { theme, setTheme, systemTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
