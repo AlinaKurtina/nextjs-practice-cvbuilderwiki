@@ -1,3 +1,5 @@
+"use client";
+
 import { useMutation } from "@apollo/client/react";
 import { useParams } from "next/navigation";
 import type { SubmitEvent } from "react";

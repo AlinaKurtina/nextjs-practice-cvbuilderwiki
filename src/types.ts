@@ -91,6 +91,7 @@ interface SearchSortProps {
   sortBy: string;
   sortOrder: "asc" | "desc";
   page: number;
+  cvId?: idType;
 }
 
 interface TablePageProps {
