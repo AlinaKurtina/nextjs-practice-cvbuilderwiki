@@ -6,7 +6,7 @@ import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
 import { USERS } from "@/gql/queries/employees/queries";
 import { query } from "@/lib/ApolloClient";
-import type { EmployeeData } from "@/types";
+import type { EmployeeData, SearchSortProps, TablePageProps } from "@/types";
 import SearchBar from "../../../components/common/Search";
 import EmployeeTable from "./components/EmployeeTable";
 
@@ -25,25 +25,6 @@ export interface UsersQueryVariables {
     limit: number;
   };
 }
-
-interface SearchSortProps {
-  search: string;
-  sortBy: string;
-  sortOrder: "asc" | "desc";
-  page: number;
-}
-
-interface PageProps {
-  searchParams: Promise<SearchSortProps>;
-}
-
-const SORTABLE_COLUMNS = [
-  "first_name",
-  "last_name",
-  "Email",
-  "Department",
-  "Position",
-];
 
 async function EmployeesPageSuspended({
   search,
@@ -69,7 +50,6 @@ async function EmployeesPageSuspended({
       {error && <ErrorSpan errorMessage={error.message} />}
       <EmployeeTable
         data={data}
-        cols={SORTABLE_COLUMNS}
         orderValue={sortOrder}
         sortBy={sortBy}
         pages={data?.users.total_pages}
@@ -80,7 +60,7 @@ async function EmployeesPageSuspended({
   );
 }
 
-async function EmployeesPage({ searchParams }: PageProps) {
+async function EmployeesPage({ searchParams }: TablePageProps) {
   const params = await searchParams;
   const search = params.search ?? "";
   const sortBy = params.sortBy ?? "";

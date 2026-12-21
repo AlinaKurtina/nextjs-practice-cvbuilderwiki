@@ -17,15 +17,21 @@ interface Props extends PaginationProps {
   data: UsersQueryData | undefined;
   error: ErrorLike | undefined;
   orderValue: "asc" | "desc";
-  cols: string[];
   sortBy: string;
 }
+
+const SORTABLE_COLUMNS = [
+  "first_name",
+  "last_name",
+  "Email",
+  "Department",
+  "Position",
+];
 
 function EmployeeTable({
   data,
   error,
   orderValue,
-  cols,
   sortBy,
   pages,
   currentPage,
@@ -37,7 +43,7 @@ function EmployeeTable({
       <MyTable>
         <MyTableHeader>
           <TableHead></TableHead>
-          {cols.map((col) => (
+          {SORTABLE_COLUMNS.map((col) => (
             <SortableTableHead
               key={col}
               sortValue={col}

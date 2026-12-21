@@ -1,3 +1,5 @@
+"use client";
+
 import { useMutation } from "@apollo/client/react";
 import type { SubmitEvent } from "react";
 import ErrorSpan from "@/components/common/ErrorSpan";
