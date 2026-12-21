@@ -86,6 +86,18 @@ interface Action {
   callback: () => void;
 }
 
+interface SearchSortProps {
+  search: string;
+  sortBy: string;
+  sortOrder: "asc" | "desc";
+  page: number;
+  cvId?: idType;
+}
+
+interface TablePageProps {
+  searchParams: Promise<SearchSortProps>;
+}
+
 type AuthRoute = "signIn" | "signUp";
 
 type ProfileRoute = keyof typeof ROUTES.profile;
@@ -111,4 +123,6 @@ export type {
   idType,
   ProjectData,
   Action,
+  SearchSortProps,
+  TablePageProps
 };

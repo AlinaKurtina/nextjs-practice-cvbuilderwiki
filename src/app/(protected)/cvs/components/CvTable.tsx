@@ -1,18 +1,21 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: it mirrors the apollo query type definitions */
-import type { Dispatch, SetStateAction } from "react";
+import MyPagination, {
+  type PaginationProps,
+} from "@/components/common/Pagination/Pagination";
 import { TableBody, TableHead } from "@/components/ui/table";
 import type { CvData } from "@/types";
-import EmptyTable from "../../employees/components/EmptyTable";
-import SortableTableHead from "../../employees/components/SortableTableHead";
-import { MyTable, MyTableHeader } from "../../employees/components/Table";
+import EmptyTable from "../../../../components/common/Table/EmptyTable";
+import SortableTableHead from "../../../../components/common/Table/SortableTableHead";
+import {
+  MyTable,
+  MyTableHeader,
+} from "../../../../components/common/Table/Table";
 import CvTableRow from "./CvTableRow";
 
 const SORTABLE_COLUMNS = ["Name", "Education"];
 
-interface Props {
+interface Props extends PaginationProps {
   data: { [key: string]: any } | undefined;
-  setSortBy: Dispatch<SetStateAction<string>>;
-  setSortOrder: Dispatch<SetStateAction<"asc" | "desc">>;
   sortBy: string;
   profileData: { [key: string]: any } | undefined;
   sortOrder: "asc" | "desc";
@@ -20,45 +23,46 @@ interface Props {
 
 function CvTable({
   data,
-  setSortBy,
-  setSortOrder,
   sortBy,
   profileData,
   sortOrder,
+  pages,
+  currentPage,
 }: Props) {
   return (
-    <MyTable>
-      <MyTableHeader>
-        {SORTABLE_COLUMNS.map((col) => (
-          <SortableTableHead
-            sortValue={col}
-            key={col}
-            setSortBy={setSortBy}
-            setSortOrder={setSortOrder}
-            orderValue={sortOrder}
-            isVisible={sortBy === col}
-          />
-        ))}
-        <TableHead>Employee</TableHead>
-        <TableHead></TableHead>
-      </MyTableHeader>
-      <TableBody>
-        {data?.cvsByUserId.items.length !== 0 ? (
-          data?.cvsByUserId.items.map((cv: CvData) => (
-            <CvTableRow
-              key={cv.id}
-              name={cv.name}
-              education={cv.education}
-              employee={profileData?.user.email}
-              description={cv.description}
-              id={cv.id}
+    <>
+      <MyTable>
+        <MyTableHeader>
+          {SORTABLE_COLUMNS.map((col) => (
+            <SortableTableHead
+              sortValue={col}
+              key={col}
+              orderValue={sortOrder}
+              isVisible={sortBy === col}
             />
-          ))
-        ) : (
-          <EmptyTable />
-        )}
-      </TableBody>
-    </MyTable>
+          ))}
+          <TableHead>Employee</TableHead>
+          <TableHead></TableHead>
+        </MyTableHeader>
+        <TableBody>
+          {data?.cvsByUserId.items.length !== 0 ? (
+            data?.cvsByUserId.items.map((cv: CvData) => (
+              <CvTableRow
+                key={cv.id}
+                name={cv.name}
+                education={cv.education}
+                employee={profileData?.user.email}
+                description={cv.description}
+                id={cv.id}
+              />
+            ))
+          ) : (
+            <EmptyTable />
+          )}
+        </TableBody>
+      </MyTable>
+      <MyPagination pages={pages} currentPage={currentPage} />
+    </>
   );
 }
 

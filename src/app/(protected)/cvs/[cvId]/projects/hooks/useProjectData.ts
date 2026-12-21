@@ -4,6 +4,7 @@ import {
   GET_USER_CV_PROJECTS,
 } from "@/gql/queries/cvs/queries";
 import type { idType, ProjectData } from "@/types";
+import { normalizeProjectData } from "../utils";
 
 function useProjectData(
   searchParams?:
@@ -30,28 +31,8 @@ function useProjectData(
     cvId ? { variables: { input: cvId } } : skipToken,
   );
 
-  const projectsMap = new Map(
-    projectsData?.projects?.items.map((pj: ProjectData) => [pj.name, pj]),
-  );
-
-  // full info only on projects ALREADY in CV
-  const mergedCVProjectData = cvProjectsData?.cv?.projects
-    .filter((pj: ProjectData) => projectsMap.has(pj.name))
-    .map((pj: ProjectData) => ({
-      ...(projectsMap.get(pj.name) ?? {}),
-      ...pj,
-    }));
-
-  // full info on ALL projects
-  const cvProjectsMap = new Map(
-    cvProjectsData?.projects?.items.map((pj: ProjectData) => [pj.name, pj]),
-  );
-  const mergedAllProjectData = projectsData?.projects?.items.map(
-    (pj: ProjectData) => ({
-      ...(cvProjectsMap.get(pj.name) ?? {}),
-      ...pj,
-    }),
-  );
+  const { projectsMap, mergedAllProjectData, mergedCVProjectData, pages } =
+    normalizeProjectData(projectsData, cvProjectsData);
 
   const findByName = (name: string) => {
     return (
@@ -61,7 +42,6 @@ function useProjectData(
 
   const error = projectsError || cvProjectsDataError;
   const loading = projectsLoading || cvProjectsDataLoading;
-  const pages = projectsData?.projects?.total_pages;
 
   return {
     findByName,

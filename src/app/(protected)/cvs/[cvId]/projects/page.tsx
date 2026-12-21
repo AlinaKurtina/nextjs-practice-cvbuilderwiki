@@ -1,105 +1,100 @@
-"use client";
+export const instant = false;
 
-import { useParams } from "next/navigation";
-import { useState } from "react";
-import EmptyTable from "@/app/(protected)/employees/components/EmptyTable";
-import SearchBar from "@/app/(protected)/employees/components/Search";
-import SortableTableHead from "@/app/(protected)/employees/components/SortableTableHead";
-import {
-  MyTable,
-  MyTableHeader,
-} from "@/app/(protected)/employees/components/Table";
+import { Suspense } from "react";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
-import MyPagination from "@/components/common/Pagination/Pagination";
-import { TableBody, TableHead } from "@/components/ui/table";
-import { useDelaySearch } from "@/hooks/helpers/useDelaySearch";
-import type { idType, ProjectData } from "@/types";
+import SearchBar from "@/components/common/Search";
+import {
+  GET_ALL_CV_PROJECTS,
+  GET_USER_CV_PROJECTS,
+} from "@/gql/queries/cvs/queries";
+import { query } from "@/lib/ApolloClient";
+import type {
+  idType,
+  SearchSortProps,
+  TablePageProps,
+} from "@/types";
 import AddCvProjectTrigger from "./components/AddCvProjectTrigger";
-import CvProjectTableRow from "./components/CvProjectTableRow";
-import useProjectData from "./hooks/useProjectData";
+import CvProjectsTable from "./components/CvProjectsTable";
+import { normalizeProjectData } from "./utils";
 
-const SORTABLE_COLUMNS = ["Name", "Domain"];
+interface Props extends SearchSortProps {
+  cvId: idType;
+}
 
-function CvProjectsPage() {
-  const params = useParams();
-  const [searchValue, setSearchValue] = useState("");
-  const [visibleInput, setVisibleInput] = useState(""); // FIXME: I DON'T LIKE THIS SOLUTION. CHANGE IT LATER!!!!!
-  const { handleSearch } = useDelaySearch({
-    setSearchQuery: setSearchValue,
-    delay: 200,
-  });
-  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
-  const [sortBy, setSortBy] = useState("");
-  const { mergedCVProjectData, mergedAllProjectData, loading, pages } =
-    useProjectData(
-      {
-        search: searchValue,
+async function CvPageSuspended({
+  search,
+  page,
+  sortBy,
+  sortOrder,
+  cvId,
+}: Props) {
+  const { data: projectsData, error } = await query({
+    query: GET_ALL_CV_PROJECTS,
+    variables: {
+      input: {
+        search: search,
         sort_order: sortOrder,
         sort_by: sortBy,
-        page: 1,
+        page: page,
         limit: 100,
       },
-      params.cvId as idType,
-    );
-  const [currentPage, setCurrentPage] = useState(1);
+    },
+  });
+
+  const { data: cvProjectsData } = await query({
+    query: GET_USER_CV_PROJECTS,
+    variables: {
+      input: cvId,
+    },
+  });
+
+  const { mergedCVProjectData, mergedAllProjectData, pages } =
+    normalizeProjectData(projectsData, cvProjectsData);
 
   return (
     <>
-      {loading && <Loader />}
-      <FlexWrapper className="flex-col">
-        <FlexWrapper className="w-full justify-between pr-15 mb-1">
-          <SearchBar
-            placeholder="Search"
-            searchValue={visibleInput}
-            onSearch={(e) => {
-              setVisibleInput(e.currentTarget.value);
-              handleSearch(e);
-            }}
-          />
-          <AddCvProjectTrigger projects={mergedAllProjectData} />
-        </FlexWrapper>
-        <MyTable>
-          <MyTableHeader>
-            {SORTABLE_COLUMNS.map((col) => (
-              <SortableTableHead
-                key={col}
-                sortValue={col}
-                setSortBy={setSortBy}
-                setSortOrder={setSortOrder}
-                orderValue={sortOrder}
-                isVisible={sortBy === col}
-              />
-            ))}
-            <TableHead>Start Date</TableHead>
-            <TableHead>End Date</TableHead>
-          </MyTableHeader>
-          <TableBody>
-            {mergedCVProjectData?.length !== 0 ? (
-              mergedCVProjectData?.map((pj: ProjectData) => (
-                <CvProjectTableRow
-                  key={pj.id}
-                  id={pj.id}
-                  name={pj.name}
-                  domain={pj.domain}
-                  start_date={pj.start_date}
-                  end_date={pj.end_date}
-                  description={pj.description}
-                  responsibilities={pj.responsibilities}
-                />
-              ))
-            ) : (
-              <EmptyTable />
-            )}
-          </TableBody>
-        </MyTable>
-        <MyPagination
-          pages={pages}
-          currentPage={currentPage}
-          setCurrentPage={setCurrentPage}
-        />
+      <FlexWrapper className="w-full justify-between pr-15 mb-1">
+        <SearchBar placeholder="Search" searchValue={search} />
+        <AddCvProjectTrigger projects={mergedAllProjectData} />
       </FlexWrapper>
+      {error && <ErrorSpan errorMessage={error.message} />}
+      <CvProjectsTable
+        sortOrder={sortOrder}
+        currentPage={page}
+        sortBy={sortBy}
+        pages={pages}
+        mergedCVProjectData={mergedCVProjectData}
+      />
     </>
+  );
+}
+
+interface CvTableProps extends TablePageProps {
+  params: Promise<{ cvId: idType }>;
+}
+
+async function CvProjectsPage({ searchParams, params }: CvTableProps) {
+  const [paramsOfSearch, { cvId }] = await Promise.all([searchParams, params]);
+
+  const page = Number(paramsOfSearch.page) || 1;
+  const sortBy = paramsOfSearch.sortBy ?? "";
+  const sortOrder = paramsOfSearch.sortOrder ?? "";
+  const search = paramsOfSearch.search ?? "";
+
+  return (
+    <FlexWrapper className="flex-col">
+      <Suspense fallback={<Loader />}>
+        <CvPageSuspended
+          search={search}
+          cvId={cvId ?? ""}
+          page={page}
+          sortBy={sortBy}
+          sortOrder={sortOrder}
+        />
+      </Suspense>
+    </FlexWrapper>
   );
 }
 

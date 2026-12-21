@@ -1,9 +1,6 @@
 import { useFragment } from "@apollo/client/react";
-import {
-  MyTable,
-  MyTableHeader,
-} from "@/app/(protected)/employees/components/Table";
 import FlexWrapper from "@/components/common/FlexWrapper";
+import { MyTable, MyTableHeader } from "@/components/common/Table/Table";
 import {
   TableBody,
   TableCell,

@@ -1,9 +1,5 @@
-import { type Dispatch, type SetStateAction, useEffect, useMemo } from "react";
-
-interface hookProps {
-  setSearchQuery: Dispatch<SetStateAction<string>>;
-  delay?: number;
-}
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo } from "react";
 
 function debounce<T extends (...args: never[]) => void>(
   func: T,
@@ -21,22 +17,39 @@ function debounce<T extends (...args: never[]) => void>(
   return fn;
 }
 
-export function useDelaySearch({ setSearchQuery, delay = 300 }: hookProps) {
-  const setDebouncedSearchQuery = useMemo(
-    () =>
-      debounce((value: string) => {
-        setSearchQuery(value);
-      }, delay),
-    [setSearchQuery, delay],
+function useDelaySearch(paramKey = "search", delay = 300) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const updateURL = useCallback(
+    (value: string) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (value) {
+        params.set(paramKey, value);
+      } else {
+        params.delete(paramKey);
+      }
+      params.set("page", "1");
+      router.replace(`${pathname}?${params.toString()}`);
+    },
+    [paramKey, pathname, router, searchParams],
+  );
+
+  const debouncedSearch = useMemo(
+    () => debounce(updateURL, delay),
+    [updateURL, delay],
   );
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: setAction() functions are omitted from dep array
   useEffect(() => {
-    return () => setDebouncedSearchQuery.cancel();
+    return () => debouncedSearch.cancel();
   }, []);
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) =>
-    setDebouncedSearchQuery(e.currentTarget.value);
+    debouncedSearch(e.currentTarget.value);
 
   return { handleSearch };
 }
+
+export default useDelaySearch;
