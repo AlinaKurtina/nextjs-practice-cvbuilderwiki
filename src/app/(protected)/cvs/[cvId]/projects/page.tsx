@@ -2,16 +2,13 @@
 
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import EmptyTable from "@/app/(protected)/employees/components/EmptyTable";
-import SearchBar from "@/app/(protected)/employees/components/Search";
-import SortableTableHead from "@/app/(protected)/employees/components/SortableTableHead";
-import {
-  MyTable,
-  MyTableHeader,
-} from "@/app/(protected)/employees/components/Table";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
 import MyPagination from "@/components/common/Pagination/Pagination";
+import SearchBar from "@/components/common/Search";
+import EmptyTable from "@/components/common/Table/EmptyTable";
+import SortableTableHead from "@/components/common/Table/SortableTableHead";
+import { MyTable, MyTableHeader } from "@/components/common/Table/Table";
 import { TableBody, TableHead } from "@/components/ui/table";
 import { useDelaySearch } from "@/hooks/helpers/useDelaySearch";
 import type { idType, ProjectData } from "@/types";

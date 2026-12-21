@@ -10,7 +10,7 @@ import { GET_USER_CVS } from "@/gql/queries/cvs/queries";
 import { USER_DETAILS_QUERY } from "@/gql/queries/employees/queries";
 import { useDelaySearch } from "@/hooks/helpers/useDelaySearch";
 import { getCurrentUserId } from "@/lib/utils";
-import SearchBar from "../employees/components/Search";
+import SearchBar from "../../../components/common/Search";
 import CreateCvTrigger from "./components/CreateCvTrigger";
 import CvTable from "./components/CvTable";
 

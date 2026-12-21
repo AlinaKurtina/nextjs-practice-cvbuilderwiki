@@ -1,26 +1,27 @@
+"use client";
+
 import { ArrowUp } from "lucide-react";
-import type { Dispatch, SetStateAction } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { TableHead } from "@/components/ui/table";
 import { parseColumn } from "@/lib/utils";
 
 interface Props {
   sortValue: string;
   orderValue: "asc" | "desc";
-  setSortBy: Dispatch<SetStateAction<string>>;
-  setSortOrder: Dispatch<SetStateAction<"asc" | "desc">>;
   isVisible: boolean;
 }
 
-function SortableTableHead({
-  sortValue,
-  orderValue,
-  setSortBy,
-  setSortOrder,
-  isVisible,
-}: Props) {
+function SortableTableHead({ sortValue, orderValue, isVisible }: Props) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
   function handleSort() {
-    setSortBy(sortValue);
-    orderValue === "asc" ? setSortOrder("desc") : setSortOrder("asc");
+    const sortOrder = orderValue === "asc" ? "desc" : "asc";
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("sortBy", sortValue);
+    params.set("sortOrder", sortOrder);
+    router.replace(`${pathname}?${params.toString()}`);
   }
 
   return (

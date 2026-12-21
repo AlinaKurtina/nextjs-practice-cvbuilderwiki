@@ -2,9 +2,12 @@
 import type { Dispatch, SetStateAction } from "react";
 import { TableBody, TableHead } from "@/components/ui/table";
 import type { CvData } from "@/types";
-import EmptyTable from "../../employees/components/EmptyTable";
-import SortableTableHead from "../../employees/components/SortableTableHead";
-import { MyTable, MyTableHeader } from "../../employees/components/Table";
+import EmptyTable from "../../../../components/common/Table/EmptyTable";
+import SortableTableHead from "../../../../components/common/Table/SortableTableHead";
+import {
+  MyTable,
+  MyTableHeader,
+} from "../../../../components/common/Table/Table";
 import CvTableRow from "./CvTableRow";
 
 const SORTABLE_COLUMNS = ["Name", "Education"];
