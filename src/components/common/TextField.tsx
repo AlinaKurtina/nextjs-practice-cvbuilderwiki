@@ -1,14 +1,15 @@
 import { cn } from "cn";
+import type { ComponentProps } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
-import type { PropsWithPlaceholder } from "@/types";
 import { Textarea } from "../ui/textarea";
 
-interface Props extends PropsWithPlaceholder {
+interface Props extends ComponentProps<"textarea"> {
   name: string;
   defaultValue?: string;
   isDisabled?: boolean;
   error?: string;
   isInvalid?: boolean;
+  value?: string;
 }
 
 function TextField({
@@ -18,6 +19,8 @@ function TextField({
   isDisabled,
   error,
   isInvalid,
+  value,
+  ...props
 }: Props) {
   const hasError = Boolean(error) || isInvalid;
 
@@ -49,12 +52,12 @@ function TextField({
           "disabled:bg-(--input-border) disabled:border-(--input-border) disabled:text-(--input-disabled-text) disabled:opacity-100 disabled:cursor-not-allowed",
           "aria-invalid:border-(--input-error) aria-invalid:hover:border-(--input-error) aria-invalid:focus:border-(--input-error)",
         )}
+        value={value}
+        {...props}
       />
 
       {error && (
-        <span className="block text-xs text-(--input-error) mt-1">
-          {error}
-        </span>
+        <span className="block text-xs text-(--input-error) mt-1">{error}</span>
       )}
     </FlexWrapper>
   );

@@ -2,7 +2,8 @@
 
 import { useMutation, useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
-import type { SubmitEvent } from "react";
+import { useMemo } from "react";
+import { FormProvider, useForm } from "react-hook-form";
 import CommonButton from "@/components/common/CommonButton";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
@@ -11,26 +12,54 @@ import Loader from "@/components/common/Loader";
 import TextField from "@/components/common/TextField";
 import { UPDATE_CV } from "@/gql/mutations/cvs/mutations";
 import { GET_CV_DETAILS } from "@/gql/queries/cvs/queries";
+import type { idType } from "@/types";
+
+interface CvDetailsFormFields {
+  cvId?: idType;
+  name: string;
+  education: string;
+  description: string;
+}
 
 function CvDetailsPage() {
   const params = useParams();
-  const { data, loading, error } = useQuery(GET_CV_DETAILS, {
+  const {
+    data,
+    loading,
+    error: dataError,
+  } = useQuery(GET_CV_DETAILS, {
     variables: {
       input: params.cvId,
     },
   });
-  const [updateCv] = useMutation(UPDATE_CV);
+  const [updateCv, { loading: updateLoading, error: updateError }] =
+    useMutation(UPDATE_CV);
 
-  function handleUpdate(e: SubmitEvent<HTMLFormElement>) {
-    const formData = new FormData(e.currentTarget);
+  const values = useMemo(
+    () => ({
+      name: data?.cv.name ?? "",
+      education: data?.cv.education ?? "",
+      description: data?.cv.description ?? "",
+    }),
+    [data],
+  );
+  const methods = useForm<CvDetailsFormFields>({
+    values,
+  });
+  const {
+    handleSubmit,
+    register,
+    formState: { isDirty, errors },
+  } = methods;
 
-    updateCv({
+  async function handleUpdate(formData: CvDetailsFormFields) {
+    await updateCv({
       variables: {
         input: {
           cvId: params.cvId,
-          name: formData.get("Name"),
-          education: formData.get("Education"),
-          description: formData.get("Description"),
+          name: formData.name,
+          education: formData.education,
+          description: formData.description,
         },
       },
     });
@@ -40,35 +69,51 @@ function CvDetailsPage() {
 
   return (
     <FlexWrapper className="w-full">
-      {error && <ErrorSpan errorMessage={error.message} />}
-      <form
-        className="w-full flex flex-col items-center gap-5"
-        onSubmit={handleUpdate}
-      >
-        <InputField
-          name="Name"
-          type="text"
-          placeholder="Name"
-          defaultValue={data?.cv.name ?? "No name provided"}
-          error={error}
+      {(dataError || updateError) && (
+        <ErrorSpan
+          errorMessage={(dataError || updateError)?.message as string}
         />
-        <InputField
-          name="Education"
-          type="text"
-          placeholder="Education"
-          defaultValue={data?.cv.education ?? "No education provided"}
-          error={error}
-        />
-        <TextField
-          name="Description"
-          placeholder="Description"
-          defaultValue={data?.cv.description ?? "No description provided"}
-          error={error?.message}
-        />
-        <CommonButton className="ml-[35dvw]" type="submit">
-          UPDATE
-        </CommonButton>
-      </form>
+      )}
+      <FormProvider {...methods}>
+        <form
+          className="w-full flex flex-col items-center gap-5"
+          onSubmit={handleSubmit(handleUpdate)}
+        >
+          <InputField
+            type="text"
+            placeholder="Name"
+            error={errors.name?.message}
+            required
+            {...register("name", {
+              required: "Name is required",
+            })}
+          />
+          <InputField
+            type="text"
+            placeholder="Education"
+            error={errors.education?.message}
+            required
+            {...register("education", {
+              required: "Education is required",
+            })}
+          />
+          <TextField
+            placeholder="Description"
+            error={errors.description?.message}
+            required
+            {...register("description", {
+              required: "Description is required",
+            })}
+          />
+          <CommonButton
+            className="ml-[35dvw]"
+            type="submit"
+            disabled={!isDirty}
+          >
+            {updateLoading ? "UPDATING..." : "UPDATE"}
+          </CommonButton>
+        </form>
+      </FormProvider>
     </FlexWrapper>
   );
 }
