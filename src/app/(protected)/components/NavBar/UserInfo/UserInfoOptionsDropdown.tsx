@@ -1,22 +1,32 @@
 "use client";
 
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
+import type { PropsWithChildren } from "react";
+import { clearAuthSession } from "@/app/actions/auth";
 import OptionsDropdown from "@/components/common/OptionsDropdown";
 import { Button } from "@/components/ui/button";
 import { getCurrentUserId } from "@/lib/utils";
 import type { Action } from "@/types";
-import UserInfo from "./UserInfo";
 
-function UserInfoOptionsDropdown() {
+function UserInfoOptionsDropdown({ children }: PropsWithChildren) {
+  const router = useRouter();
   const { currentUserId } = getCurrentUserId();
-
   const USER_INFO_ACTIONS: Action[] = [
     {
       title: "Profile",
-      callback: () => redirect(`/employees/${currentUserId}/profile`),
+      callback: () => router.push(`/employees/${currentUserId}/profile`),
     },
-    { title: "Settings", callback: () => redirect("/settings") },
-    { title: "Logout", callback: () => redirect("/logout") },
+    {
+      title: "Settings",
+      callback: () => router.push("/settings"),
+    },
+    {
+      title: "Logout",
+      callback: async () => {
+        await clearAuthSession();
+        router.replace("/sign-in");
+      },
+    },
   ];
 
   return (
@@ -24,7 +34,7 @@ function UserInfoOptionsDropdown() {
       actions={USER_INFO_ACTIONS}
       buttonTrigger={
         <Button variant="ghost" className="font-extralight">
-          <UserInfo />
+          {children}
         </Button>
       }
     />

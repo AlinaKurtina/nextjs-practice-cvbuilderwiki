@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import OptionsDropdown from "@/components/common/OptionsDropdown";
 import type { Action } from "@/types";

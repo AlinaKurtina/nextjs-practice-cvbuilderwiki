@@ -2,60 +2,11 @@ import type { SkillData } from "@/types";
 
 export { cn } from "cn";
 
-async function refreshTokens(): Promise<string> {
-  const raw = localStorage.getItem("userData");
-  const userData = raw ? JSON.parse(raw) : null;
-  const refreshToken = userData?.refresh_token;
-
-  if (!refreshToken) throw new Error("No refresh token");
-
-  // biome-ignore lint/style/noNonNullAssertion: there's no way it would be null
-  const res = await fetch(process.env.NEXT_PUBLIC_GRAPHQL_URL!, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${refreshToken}`,
-    },
-    body: JSON.stringify({
-      query: `
-        mutation updateToken {
-          updateToken {
-            access_token
-            refresh_token
-          }
-        }
-      `,
-    }),
-  });
-
-  const { data, errors } = await res.json();
-  if (errors || !data?.updateToken?.access_token) {
-    throw new Error("Refresh failed");
-  }
-
-  localStorage.setItem(
-    "userData",
-    JSON.stringify({
-      ...userData,
-      access_token: data.updateToken.access_token,
-      refresh_token: data.updateToken.refresh_token,
-    }),
-  );
-
-  return data.updateToken.access_token;
-}
-
 function catchError<T extends Record<string, string>>(
   errorMessage: string,
   map: T,
 ) {
-  return map[errorMessage] ?? "Something went wrong.";
-}
-
-function logout() {
-  if (typeof window === "undefined") return;
-  localStorage.removeItem("userData");
-  window.location.replace("/sign-in");
+  return map[errorMessage] ?? errorMessage;
 }
 
 function parseColumn(str: string) {
@@ -73,12 +24,18 @@ async function fileToBase64(file: File): Promise<string> {
 }
 
 function getCurrentUserId<T>(userId?: T) {
-  const userData =
-    typeof window !== "undefined"
-      ? (localStorage.getItem("userData") ?? "{}")
-      : "{}";
-  const currentUserId: number = Number(JSON.parse(userData)?.id);
+  if (typeof document === "undefined") {
+    return { currentUserId: NaN, isCurrentUser: false };
+  }
+
+  const rawValue = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("user_id="))
+    ?.split("=")[1];
+
+  const currentUserId = rawValue ? Number(rawValue) : NaN;
   const isCurrentUser = currentUserId === Number(userId);
+
   return { currentUserId, isCurrentUser };
 }
 
@@ -108,11 +65,9 @@ function normalizeSkills(skillData: SkillData[] = []) {
 
 export {
   catchError,
-  logout,
   parseColumn,
   fileToBase64,
   getCurrentUserId,
   extractByKey,
-  refreshTokens,
   normalizeSkills,
 };

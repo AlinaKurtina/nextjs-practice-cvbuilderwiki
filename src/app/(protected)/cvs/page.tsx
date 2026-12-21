@@ -1,78 +1,83 @@
-"use client";
+export const instant = false;
 
-import { useQuery } from "@apollo/client/react";
-import { useState } from "react";
+import { Suspense } from "react";
+import { getServerUserId } from "@/app/actions/auth";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";
-import MyPagination from "@/components/common/Pagination/Pagination";
+import { USER_EMAIL } from "@/gql/fragments/userDataFragments";
 import { GET_USER_CVS } from "@/gql/queries/cvs/queries";
-import { USER_DETAILS_QUERY } from "@/gql/queries/employees/queries";
-import { useDelaySearch } from "@/hooks/helpers/useDelaySearch";
-import { getCurrentUserId } from "@/lib/utils";
-import SearchBar from "../employees/components/Search";
+import { query } from "@/lib/ApolloClient";
+import type { SearchSortProps, TablePageProps } from "@/types";
+import SearchBar from "../../../components/common/Search";
 import CreateCvTrigger from "./components/CreateCvTrigger";
 import CvTable from "./components/CvTable";
 
-function CVPage() {
-  const { currentUserId } = getCurrentUserId();
-  const { data: profileData } = useQuery(USER_DETAILS_QUERY, {
+async function CvPageSuspended({
+  search,
+  sortBy,
+  sortOrder,
+  page,
+}: SearchSortProps) {
+  const currentUserId = await getServerUserId();
+  console.log(currentUserId);
+  const { data: profileData } = await query({
+    query: USER_EMAIL,
     variables: {
       input: currentUserId,
     },
   });
-  const [searchValue, setSearchValue] = useState("");
-  const [visibleInput, setVisibleInput] = useState(""); // FIXME: I DON'T LIKE THIS SOLUTION. CHANGE IT LATER!!!!!
-  const { handleSearch } = useDelaySearch({
-    setSearchQuery: setSearchValue,
-    delay: 200,
-  });
-  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
-  const [sortBy, setSortBy] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const { data, loading, error } = useQuery(GET_USER_CVS, {
+  const { data, error } = await query({
+    query: GET_USER_CVS,
     variables: {
       id: currentUserId,
       input: {
-        search: searchValue,
+        search: search,
         sort_order: sortOrder,
         sort_by: sortBy,
-        page: 1,
-        limit: 100,
+        page: page,
+        limit: 10,
       },
     },
   });
-
-  if (loading) return <Loader />;
-
   return (
-    <FlexWrapper className="p-7 px-15 flex-col gap-8">
-      <FlexWrapper className="w-full justify-between">
-        <SearchBar
-          placeholder="Search"
-          searchValue={visibleInput}
-          onSearch={(e) => {
-            setVisibleInput(e.currentTarget.value);
-            handleSearch(e);
-          }}
-        />
-        <CreateCvTrigger />
-      </FlexWrapper>
+    <>
       {error && <ErrorSpan errorMessage={error.message} />}
       <CvTable
         data={data}
         profileData={profileData}
-        setSortBy={setSortBy}
-        setSortOrder={setSortOrder}
         sortBy={sortBy}
         sortOrder={sortOrder}
-      />
-      <MyPagination
         pages={data?.cvsByUserId.total_pages}
-        currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
+        currentPage={page}
       />
+    </>
+  );
+}
+
+async function CVPage({ searchParams }: TablePageProps) {
+  const params = await searchParams;
+  const search = params.search ?? "";
+  const page = Number(params.page) || 1;
+  const sortBy = params.sortBy ?? "";
+  const sortOrder = params.sortOrder === "desc" ? "desc" : "asc";
+
+  return (
+    <FlexWrapper className="p-7 px-15 flex-col gap-8">
+      <Suspense>
+        <FlexWrapper className="w-full justify-between">
+          <SearchBar placeholder="Search" searchValue={search} />
+          <CreateCvTrigger />
+        </FlexWrapper>
+      </Suspense>
+      <Suspense fallback={<Loader />}>
+        <CvPageSuspended
+          search={search}
+          page={page}
+          sortBy={sortBy}
+          sortOrder={sortOrder}
+        />
+      </Suspense>
     </FlexWrapper>
   );
 }

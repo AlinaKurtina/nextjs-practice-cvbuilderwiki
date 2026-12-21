@@ -1,3 +1,5 @@
+// TODO: SORT ALL THIS STUFF OUT
+
 import type { ROUTES } from "./lib/routes";
 
 interface PropsWithPlaceholder {
@@ -5,7 +7,7 @@ interface PropsWithPlaceholder {
 }
 
 interface User {
-  id?: string;
+  id?: idType;
 }
 
 interface UserData extends User {
@@ -84,6 +86,18 @@ interface Action {
   callback: () => void;
 }
 
+interface SearchSortProps {
+  search: string;
+  sortBy: string;
+  sortOrder: "asc" | "desc";
+  page: number;
+  cvId?: idType;
+}
+
+interface TablePageProps {
+  searchParams: Promise<SearchSortProps>;
+}
+
 type AuthRoute = "signIn" | "signUp";
 
 type ProfileRoute = keyof typeof ROUTES.profile;
@@ -108,5 +122,7 @@ export type {
   CvData,
   idType,
   ProjectData,
-  Action
+  Action,
+  SearchSortProps,
+  TablePageProps
 };

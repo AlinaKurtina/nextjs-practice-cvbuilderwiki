@@ -8,17 +8,16 @@ import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
 import { UPLOAD_AVATAR } from "@/gql/mutations/profile/mutations";
 import { PROFILE_QUERY } from "@/gql/queries/employees/queries";
-import { useLocalStorage } from "@/hooks/helpers/useLocalStorage";
-import { fileToBase64 } from "@/lib/utils";
-import type { UserData } from "@/types";
+import { fileToBase64, getCurrentUserId } from "@/lib/utils";
 
 const MAX_SIZE = 5 * 1024 * 1024;
 
 function AvatarUploadForm() {
-  const { getNewItem } = useLocalStorage();
-  const userId = getNewItem<UserData>("userData")?.id;
+  const { currentUserId } = getCurrentUserId();
   const [updateAvatar, { loading, error }] = useMutation(UPLOAD_AVATAR, {
-    refetchQueries: [{ query: PROFILE_QUERY, variables: { input: userId } }],
+    refetchQueries: [
+      { query: PROFILE_QUERY, variables: { input: currentUserId } },
+    ],
   });
   let fileSizeError = "";
 
@@ -36,7 +35,7 @@ function AvatarUploadForm() {
     await updateAvatar({
       variables: {
         input: {
-          userId: userId,
+          userId: currentUserId,
           base64: base64Link,
           size: file.size,
           type: file.type,

@@ -1,13 +1,14 @@
-"use client";
+export const instant = false;
 
-import { gql, type TypedDocumentNode } from "@apollo/client";
-import { useQuery } from "@apollo/client/react";
-import { useState } from "react";
+import { Suspense } from "react";
+import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
-import { useDelaySearch } from "@/hooks/helpers/useDelaySearch";
-import type { EmployeeData } from "@/types";
+import Loader from "@/components/common/Loader";
+import { USERS } from "@/gql/queries/employees/queries";
+import { query } from "@/lib/ApolloClient";
+import type { EmployeeData, SearchSortProps, TablePageProps } from "@/types";
+import SearchBar from "../../../components/common/Search";
 import EmployeeTable from "./components/EmployeeTable";
-import SearchBar from "./components/Search";
 
 export interface UsersQueryData {
   users: {
@@ -15,7 +16,7 @@ export interface UsersQueryData {
     total_pages: number;
   };
 }
-interface UsersQueryVariables {
+export interface UsersQueryVariables {
   input: {
     search?: string;
     sort_order?: string;
@@ -25,76 +26,60 @@ interface UsersQueryVariables {
   };
 }
 
-const SORTABLE_COLUMNS = ["first_name", "last_name", "Email", "Department", "Position"];
-
-const USERS: TypedDocumentNode<UsersQueryData, UsersQueryVariables> = gql`
-query users($input: SearchPaginationInput) {
-  users(params: $input) {
-    items {
-      profile {
-        id
-        first_name
-        last_name
-        avatar
-      }
-      email
-      department {
-        name
-      }
-      position {
-        name
-      }
-    }
-    total
-    page
-    total_pages
-  }
-}
-`;
-
-function EmployeesPage() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [visibleInput, setVisibleInput] = useState("");
-  const { handleSearch } = useDelaySearch({ setSearchQuery, delay: 500 });
-  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
-  const [sortBy, setSortBy] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const { data, loading, error } = useQuery(USERS, {
+async function EmployeesPageSuspended({
+  search,
+  sortBy,
+  sortOrder,
+  page,
+}: SearchSortProps) {
+  const { data, error } = await query({
+    query: USERS,
     variables: {
       input: {
-        search: searchQuery,
+        search: search,
         sort_order: sortOrder,
         sort_by: sortBy,
-        page: currentPage,
+        page: page,
         limit: 10,
       },
     },
   });
 
   return (
-    <FlexWrapper className="w-full flex-col gap-5">
-      <SearchBar
-        placeholder="Search"
-        onSearch={(e) => {
-          setVisibleInput(e.currentTarget.value);
-          handleSearch(e);
-        }}
-        searchValue={visibleInput}
-      />
+    <>
+      {error && <ErrorSpan errorMessage={error.message} />}
       <EmployeeTable
         data={data}
-        loading={loading}
-        error={error}
-        cols={SORTABLE_COLUMNS}
-        setSortBy={setSortBy}
-        setSortOrder={setSortOrder}
         orderValue={sortOrder}
         sortBy={sortBy}
         pages={data?.users.total_pages}
-        currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
+        currentPage={page}
+        error={error}
       />
+    </>
+  );
+}
+
+async function EmployeesPage({ searchParams }: TablePageProps) {
+  const params = await searchParams;
+  const search = params.search ?? "";
+  const sortBy = params.sortBy ?? "";
+  const sortOrder = params.sortOrder === "desc" ? "desc" : "asc";
+  const currentPage = Number(params.page) || 1;
+
+  return (
+    <FlexWrapper className="w-full flex-col gap-5">
+      <Suspense fallback={null}>
+        <SearchBar placeholder="Search" searchValue={search} />
+      </Suspense>
+      <Suspense fallback={<Loader />}>
+        <EmployeesPageSuspended
+          search={search}
+          sortBy={sortBy}
+          sortOrder={sortOrder}
+          page={currentPage}
+        />
+      </Suspense>
     </FlexWrapper>
   );
 }
