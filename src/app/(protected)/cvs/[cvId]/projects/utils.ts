@@ -8,8 +8,20 @@ function normalizeResps(resps: FormDataEntryValue | null) {
 }
 
 function normalizeProjectData(
-  projectsData: { projects: { items: ProjectData[] } },
-  cvProjectsData: { cv: { projects: { items: ProjectData[] } } },
+  projectsData: NoInfer<
+    | {
+        // biome-ignore lint/suspicious/noExplicitAny: it mirrors Apollo-Client-assigned type
+        [key: string]: any;
+      }
+    | undefined
+  >,
+  cvProjectsData: NoInfer<
+    | {
+        // biome-ignore lint/suspicious/noExplicitAny: it mirrors Apollo-Client-assigned type
+        [key: string]: any;
+      }
+    | undefined
+  >,
 ) {
   const projectsMap = new Map(
     projectsData?.projects?.items.map((pj: ProjectData) => [pj.name, pj]),

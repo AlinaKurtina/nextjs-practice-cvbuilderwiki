@@ -12,7 +12,6 @@ import {
 import { query } from "@/lib/ApolloClient";
 import type {
   idType,
-  ProjectData,
   SearchSortProps,
   TablePageProps,
 } from "@/types";
@@ -50,31 +49,6 @@ async function CvPageSuspended({
       input: cvId,
     },
   });
-
-  // const projectsMap = new Map(
-  //   projectsData?.projects?.items.map((pj: ProjectData) => [pj.name, pj]),
-  // );
-
-  // full info only on projects ALREADY in CV
-  // const mergedCVProjectData = cvProjectsData?.cv?.projects
-  //   .filter((pj: ProjectData) => projectsMap.has(pj.name))
-  //   .map((pj: ProjectData) => ({
-  //     ...(projectsMap.get(pj.name) ?? {}),
-  //     ...pj,
-  //   }));
-
-  // // full info on ALL projects
-  // const cvProjectsMap = new Map(
-  //   cvProjectsData?.projects?.items.map((pj: ProjectData) => [pj.name, pj]),
-  // );
-  // const mergedAllProjectData = projectsData?.projects?.items.map(
-  //   (pj: ProjectData) => ({
-  //     ...(cvProjectsMap.get(pj.name) ?? {}),
-  //     ...pj,
-  //   }),
-  // );
-
-  // const pages = projectsData?.projects?.total_pages;
 
   const { mergedCVProjectData, mergedAllProjectData, pages } =
     normalizeProjectData(projectsData, cvProjectsData);
