@@ -2,8 +2,8 @@
 
 import { useQuery } from "@apollo/client/react";
 import { useParams } from "next/navigation";
-import AvatarWithFallback from "@/components/common/AvatarWithFallback";
 import DeleteAvatar from "@/app/(protected)/employees/[employeeId]/components/DeleteAvatar";
+import AvatarWithFallback from "@/components/common/AvatarWithFallback";
 import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Loader from "@/components/common/Loader";

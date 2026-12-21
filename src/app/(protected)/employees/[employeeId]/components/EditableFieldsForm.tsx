@@ -10,6 +10,7 @@ import ErrorSpan from "@/components/common/ErrorSpan";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { toast } from "@/components/ui/toast";
 import { UPDATE_PROFILE_QUERY } from "@/gql/mutations/profile/mutations";
+import { SEND_VERIFICATION } from "@/gql/mutations/user/mutations";
 import type {
   PROFILE_QUERY,
   USER_DETAILS_QUERY,
@@ -35,6 +36,8 @@ interface Props {
 
 function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
   const [updateProfile, { loading, error }] = useMutation(UPDATE_PROFILE_QUERY);
+  const [sendVerification, { error: verificationError }] =
+    useMutation(SEND_VERIFICATION);
   const { currentUserId } = getCurrentUserId();
   const router = useRouter();
 
@@ -71,8 +74,16 @@ function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
     });
   }
 
-  function handleRedirect() {
-    return router.push(ROUTES.auth.verifyEmail);
+  async function handleRedirect() {
+    await sendVerification({
+      variables: {
+        input: additionalData?.user.email,
+      },
+    });
+
+    if (!verificationError) {
+      return router.push(ROUTES.auth.verifyEmail);
+    }
   }
 
   return (
@@ -96,15 +107,17 @@ function EditableFieldsForm({ data, additionalData, isCurrentProfile }: Props) {
         />
         {isCurrentProfile && (
           <FlexWrapper className="justify-end mt-5 gap-2">
-            {!additionalData?.user.is_verified && (
-              <CommonButton
-                type="button"
-                className="bg-transparent border-(--main-gray-dark) text-(--main-gray-dark) hover:text-white"
-                handleClick={handleRedirect}
-              >
-                VERIFY EMAIL
-              </CommonButton>
+            {verificationError && (
+              <ErrorSpan errorMessage={verificationError?.message} />
             )}
+            <CommonButton
+              type="button"
+              className="bg-transparent border-(--main-gray-dark) text-(--main-gray-dark) hover:text-white"
+              handleClick={handleRedirect}
+              disabled={additionalData?.user.is_verified}
+            >
+              {additionalData?.user.is_verified ? "VERIFIED" : "VERIFY"}
+            </CommonButton>
             <CommonButton type="submit" disabled={!isDirty || loading}>
               {loading ? "UPDATING..." : "UPDATE"}
             </CommonButton>

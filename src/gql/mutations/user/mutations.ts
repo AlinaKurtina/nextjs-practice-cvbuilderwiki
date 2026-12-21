@@ -8,4 +8,10 @@ mutation changePassword($input: ChangePasswordInput!) {
 }
 `;
 
-export { CHANGE_PASSWORD };
+const SEND_VERIFICATION = gql`
+mutation sendVerification($input: String!) {
+  sendVerification(email: $input)
+}
+`;
+
+export { CHANGE_PASSWORD, SEND_VERIFICATION };
