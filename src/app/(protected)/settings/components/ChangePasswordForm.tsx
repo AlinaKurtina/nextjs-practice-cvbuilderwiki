@@ -50,6 +50,7 @@ function ChangePasswordForm() {
     });
     reset();
     toast.add({
+      type: "success",
       title: "Success",
       description: "Your password has been changed successfully.",
     });

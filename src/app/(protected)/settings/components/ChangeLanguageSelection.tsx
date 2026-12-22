@@ -30,7 +30,7 @@ function ChangeLanguageSelection() {
     return <Loader />;
   }
 
-  const currentUserLanguage = String(getNewItem("language"));
+  const currentUserLanguage = String(getNewItem("language")) ?? "Language";
 
   function handleLanguageChange(value: string) {
     setNewItem("language", value);

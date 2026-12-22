@@ -171,8 +171,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
 }
 
 const toastTypeStyles: Record<string, string> = {
-  success:
-    "bg-(--notif-bg-green) text-(--notif-border-green) border-(--notif-border-green)",
+  success: "bg-[#66bb6a] text-[#335d35] border-[#335d35]",
   info: "bg-[#29B6F6] border-[#145B7B] text-[#145B7B]",
 };
 
@@ -183,7 +182,10 @@ function ToastList() {
     <Toast
       key={toastItem.id}
       toast={toastItem}
-      className={cn(toastItem.type && toastTypeStyles[toastItem.type])}
+      className={cn(
+        "bg-[#66bb6a] text-[#335d35] border-[#335d35]",
+        toastItem.type && toastTypeStyles[toastItem.type],
+      )}
     >
       <ToastContent>
         <ToastIcon type={toastItem.type} />

@@ -44,6 +44,7 @@ function AvatarUploadForm() {
     });
 
     toast.add({
+      type: "success",
       title: "Success",
       description: "Avatar was updated.",
     });
