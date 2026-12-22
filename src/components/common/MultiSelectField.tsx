@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { type ComponentProps, useState } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import {
   Combobox,
@@ -14,14 +14,14 @@ import {
   ComboboxTrigger,
   ComboboxValue,
 } from "@/components/ui/combobox";
-import type { PropsWithPlaceholder } from "@/types";
 
-interface Props extends PropsWithPlaceholder {
+interface Props extends ComponentProps<"input"> {
   name: string;
   items: string[] | undefined;
   defaultValue?: string[];
   isDisabled?: boolean;
   error?: string;
+  isRequired?: boolean;
 }
 
 export default function MultiSelectField({
@@ -31,6 +31,7 @@ export default function MultiSelectField({
   defaultValue = [],
   isDisabled = false,
   error,
+  isRequired,
 }: Props) {
   const [selected, setSelected] = useState<string[]>(defaultValue);
   const [open, setOpen] = useState(false);
@@ -60,6 +61,7 @@ export default function MultiSelectField({
         open={open}
         onOpenChange={setOpen}
         disabled={isDisabled}
+        required={isRequired}
       >
         <ComboboxChips
           aria-invalid={Boolean(error)}
@@ -143,10 +145,7 @@ export default function MultiSelectField({
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-
-      {error && (
-        <span className="mt-1 text-xs text-(--input-error)">{error}</span>
-      )}
+      
       {selected.map((val) => (
         <input
           key={val}

@@ -70,6 +70,8 @@ function AddCvProjectTrigger({ projects }: Props) {
       isLoading={loading || positionsLoading}
       handleProjectSelection={handleProjectSelection}
       error={error?.message}
+      start_date={selectedProject?.start_date}
+      end_date={selectedProject?.end_date}
     />
   );
 }

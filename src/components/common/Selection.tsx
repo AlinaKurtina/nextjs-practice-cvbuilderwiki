@@ -111,10 +111,6 @@ function MySelection({
           </SelectGroup>
         </SelectContent>
       </Select>
-
-      {error && (
-        <span className="block text-xs text-(--input-error) mt-1">{error}</span>
-      )}
     </div>
   );
 }

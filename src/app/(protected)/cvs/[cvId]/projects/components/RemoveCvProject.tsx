@@ -18,6 +18,7 @@ interface Props extends Partial<DialogProps> {
 function RemoveCvProject({ name, open, setOpen }: Props) {
   const [deleteProject, { loading, error }] = useMutation(REMOVE_CV_PROJECT, {
     refetchQueries: [GET_ALL_CV_PROJECTS, GET_USER_CV_PROJECTS],
+    onCompleted: () => setOpen?.(false),
   });
   const { findByName } = useProjectData();
   const currentProjectData = findByName(name);

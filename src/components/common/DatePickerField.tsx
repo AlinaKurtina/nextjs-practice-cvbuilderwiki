@@ -4,7 +4,8 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { useState } from "react";
+import { type SetStateAction, useState } from "react";
+import type { Matcher } from "react-day-picker";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -20,7 +21,8 @@ interface Props extends PropsWithPlaceholder {
   defaultValue?: Date | string;
   isDisabled?: boolean;
   isInvalid?: boolean;
-  disabledDates?: Date[];
+  disabledDates?: Matcher | Matcher[];
+  isRequired?: boolean;
 }
 
 const MONTHS = [
@@ -47,6 +49,7 @@ export function DatePickerField({
   isDisabled = false,
   isInvalid = false,
   disabledDates = [],
+  isRequired,
 }: Props) {
   const [date, setDate] = useState<Date | undefined>(() =>
     defaultValue ? new Date(defaultValue) : undefined,
@@ -100,7 +103,7 @@ export function DatePickerField({
               className={cn(
                 "flex items-center justify-between w-full h-11 px-3 rounded-none bg-transparent text-sm text-left",
                 "border border-(--input-border) transition-colors outline-none",
-                "hover:border-(--input-border-hover) focus:border-(--input-border-hover) data-[popup-open]:border-(--input-border-hover)",
+                "hover:border-(--input-border-hover) focus:border-(--input-border-hover) data-popup-open:border-(--input-border-hover)",
                 "disabled:bg-(--input-border) disabled:border-(--input-border) disabled:text-(--input-disabled-text) disabled:cursor-not-allowed",
                 "aria-invalid:border-(--input-error) aria-invalid:hover:border-(--input-error)",
               )}
@@ -168,6 +171,7 @@ export function DatePickerField({
 
           {view === "days" && (
             <Calendar
+              required={isRequired}
               mode="single"
               month={month}
               onMonthChange={setMonth}
@@ -176,7 +180,7 @@ export function DatePickerField({
               showOutsideDays
               hideNavigation
               formatters={{ formatWeekdayName: (d) => WEEKDAYS[d.getDay()] }}
-              onSelect={(selected) => {
+              onSelect={(selected: SetStateAction<Date | undefined>) => {
                 setDate(selected);
                 if (selected) setOpen(false);
               }}

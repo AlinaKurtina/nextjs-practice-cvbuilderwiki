@@ -55,10 +55,6 @@ function TextField({
         value={value}
         {...props}
       />
-
-      {error && (
-        <span className="block text-xs text-(--input-error) mt-1">{error}</span>
-      )}
     </FlexWrapper>
   );
 }

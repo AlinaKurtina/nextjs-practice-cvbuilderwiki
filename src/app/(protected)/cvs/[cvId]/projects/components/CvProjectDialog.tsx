@@ -33,6 +33,8 @@ function CvProjectDialog({
   open,
   setOpen,
   error,
+  start_date,
+  end_date,
 }: Props) {
   return (
     <MyDialog
@@ -74,10 +76,26 @@ function CvProjectDialog({
         </FlexWrapper>
         <FlexWrapper className="items-center gap-2">
           <Field>
-            <DatePickerField name="start_date" placeholder="Start Date" />
+            <DatePickerField
+              name="start_date"
+              placeholder="Start Date"
+              isRequired={true}
+              disabledDates={[
+                ...(start_date ? [{ before: new Date(start_date) }] : []),
+                ...(end_date ? [{ after: new Date(end_date) }] : []),
+              ]}
+            />
           </Field>
           <Field>
-            <DatePickerField name="end_date" placeholder="End Date" />
+            <DatePickerField
+              name="end_date"
+              placeholder="End Date"
+              isRequired={true}
+              disabledDates={[
+                ...(start_date ? [{ before: new Date(start_date) }] : []),
+                ...(end_date ? [{ after: new Date(end_date) }] : []),
+              ]}
+            />
           </Field>
         </FlexWrapper>
       </FlexWrapper>
@@ -111,6 +129,7 @@ function CvProjectDialog({
             placeholder="Roles"
             items={roles ?? []}
             error={error}
+            isRequired={true}
           />
         </Field>
         <Field>
@@ -119,6 +138,7 @@ function CvProjectDialog({
             placeholder="Responsibilities"
             type="text"
             error={error}
+            required
           />
         </Field>
       </FlexWrapper>

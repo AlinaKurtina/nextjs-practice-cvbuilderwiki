@@ -22,6 +22,9 @@ interface Props extends Partial<DialogProps> {
 function UpdateCvProjectTrigger({ name, open, setOpen }: Props) {
   const [updateCvProject, { loading, error }] = useMutation(UPDATE_CV_PROJECT, {
     refetchQueries: [GET_ALL_CV_PROJECTS, GET_USER_CV_PROJECTS],
+    onCompleted: () => {
+      setOpen?.(false);
+    },
   });
   const params = useParams();
   const { findByName } = useProjectData(
