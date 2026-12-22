@@ -53,6 +53,7 @@ First of all, you need to have the project required backend already running on y
 
 Run the development server:
 ```bash
+npm ci
 npm run dev
 ```
 
