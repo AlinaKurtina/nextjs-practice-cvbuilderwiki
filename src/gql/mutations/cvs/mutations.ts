@@ -64,6 +64,7 @@ mutation addCvProject($input: AddCvProjectInput!) {
   addCvProject(project: $input) {
     id
     projects {
+      id
       name
       description
       domain
@@ -82,6 +83,7 @@ mutation updateCvProject($input: UpdateCvProjectInput!) {
   updateCvProject(project: $input) {
     id
     projects {
+      id
       start_date
       end_date
       roles

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation } from "@apollo/client/react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import type { SubmitEvent } from "react";
 import MyDialog, { type DialogProps } from "@/components/common/Dialog/Dialog";
 import { REMOVE_CV_PROJECT } from "@/gql/mutations/cvs/mutations";
@@ -16,9 +16,13 @@ interface Props extends Partial<DialogProps> {
 }
 
 function RemoveCvProject({ name, open, setOpen }: Props) {
+  const router = useRouter();
   const [deleteProject, { loading, error }] = useMutation(REMOVE_CV_PROJECT, {
     refetchQueries: [GET_ALL_CV_PROJECTS, GET_USER_CV_PROJECTS],
-    onCompleted: () => setOpen?.(false),
+    onCompleted: () => {
+      router.refresh();
+      setOpen?.(false);
+    },
   });
   const { findByName } = useProjectData();
   const currentProjectData = findByName(name);

@@ -1,14 +1,10 @@
 "use client";
 
 import { useMutation } from "@apollo/client/react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 import AddButton from "@/components/common/Dialog/AddButton";
 import { ADD_CV_PROJECT } from "@/gql/mutations/cvs/mutations";
-import {
-  GET_ALL_CV_PROJECTS,
-  GET_USER_CV_PROJECTS,
-} from "@/gql/queries/cvs/queries";
 import { extractByKey } from "@/lib/utils";
 import type { ProjectData } from "@/types";
 import usePositionsData from "../hooks/usePositionsData";
@@ -21,8 +17,9 @@ interface Props {
 }
 
 function AddCvProjectTrigger({ projects }: Props) {
+  const router = useRouter();
   const [addCvProject, { loading, error }] = useMutation(ADD_CV_PROJECT, {
-    refetchQueries: [GET_ALL_CV_PROJECTS, GET_USER_CV_PROJECTS],
+    onCompleted: () => router.refresh(),
   });
   const { positions, positionsLoading } = usePositionsData();
   const params = useParams();

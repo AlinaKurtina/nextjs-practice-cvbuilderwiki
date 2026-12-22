@@ -1,14 +1,10 @@
 "use client";
 
 import { useMutation } from "@apollo/client/react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import type { SubmitEvent } from "react";
 import type { DialogProps } from "@/components/common/Dialog/Dialog";
 import { UPDATE_CV_PROJECT } from "@/gql/mutations/cvs/mutations";
-import {
-  GET_ALL_CV_PROJECTS,
-  GET_USER_CV_PROJECTS,
-} from "@/gql/queries/cvs/queries";
 import type { idType } from "@/types";
 import usePositionsData from "../hooks/usePositionsData";
 import useProjectData from "../hooks/useProjectData";
@@ -20,9 +16,10 @@ interface Props extends Partial<DialogProps> {
 }
 
 function UpdateCvProjectTrigger({ name, open, setOpen }: Props) {
+  const router = useRouter();
   const [updateCvProject, { loading, error }] = useMutation(UPDATE_CV_PROJECT, {
-    refetchQueries: [GET_ALL_CV_PROJECTS, GET_USER_CV_PROJECTS],
     onCompleted: () => {
+      router.refresh();
       setOpen?.(false);
     },
   });
