@@ -7,6 +7,7 @@ import MySelection from "@/components/common/Selection";
 import { DEPARTMENTS } from "@/gql/queries/departments/queries";
 import type { USER_DETAILS_QUERY } from "@/gql/queries/employees/queries";
 import type { Distribution } from "@/types";
+import { toast } from "@/components/ui/toast";
 
 interface Props {
   additionalData: ResultOf<typeof USER_DETAILS_QUERY> | undefined;
@@ -33,10 +34,18 @@ function EditableSelects({ additionalData, isCurrentProfile }: Props) {
 
   function handleDepartmentSelection(value: string | null) {
     setNewDepartment(value);
+    toast.add({
+      type: "info",
+      title: `Your assigned department is ${value}. We will notify you, when this feature will be available.`,
+    });
   }
 
   function handlePositionSelection(value: string | null) {
     setNewPosition(value);
+    toast.add({
+      type: "info",
+      title: `Your assigned position is ${value}. We will notify you, when this feature will be available.`,
+    });
   }
 
   return (

@@ -36,8 +36,8 @@ function ChangeLanguageSelection() {
     setNewItem("language", value);
 
     toast.add({
-      title: `Great! Now your chosen language is ${value}!`,
-      description: "We will notify you, when this feature will be available.",
+      type: "info",
+      title: `Your chosen language is ${value}. We will notify you, when this feature will be available.`,
     });
   }
 

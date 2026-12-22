@@ -10,12 +10,12 @@ import FlexWrapper from "@/components/common/FlexWrapper";
 import Logo from "@/components/common/Logo";
 import { NavigationMenu } from "@/components/ui/navigation-menu";
 import { ROUTES } from "@/lib/routes";
+import { getCurrentUserId } from "@/lib/utils";
 import type { idType } from "@/types";
 import NavItem from "./NavItem";
 import ToggleBar from "./ToggleBar";
 import UserInfo from "./UserInfo/UserInfo";
 import UserInfoOptionsDropdown from "./UserInfo/UserInfoOptionsDropdown";
-import { getCurrentUserId } from "@/lib/utils";
 
 interface NavLink {
   title: string;
@@ -48,7 +48,6 @@ const GENERATE_NAV = (employeeId: idType): NavLink[] => [
 
 function NavBar() {
   const [isShown, setIsShown] = useState(true);
-
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

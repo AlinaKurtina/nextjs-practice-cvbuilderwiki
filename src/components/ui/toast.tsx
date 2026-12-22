@@ -1,18 +1,17 @@
 "use client";
 
-import * as React from "react";
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
 import { cn } from "cn";
-
-import { Button } from "@/components/ui/button";
 import {
-  XIcon,
   CircleCheckIcon,
   InfoIcon,
-  TriangleAlertIcon,
-  OctagonXIcon,
   Loader2Icon,
+  OctagonXIcon,
+  TriangleAlertIcon,
+  XIcon,
 } from "lucide-react";
+import type * as React from "react";
+import { Button } from "@/components/ui/button";
 
 const toast = ToastPrimitive.createToastManager();
 
@@ -126,10 +125,7 @@ function ToastClose({
       data-slot="toast-close"
       aria-label="Close toast"
       render={render}
-      className={cn(
-        "relative shrink-0 text-muted-foreground",
-        className,
-      )}
+      className={cn("relative shrink-0 text-muted-foreground", className)}
       {...props}
     >
       {children ?? <XIcon aria-hidden="true" />}
@@ -174,6 +170,12 @@ function ToastIcon({ type }: { type: string | undefined }) {
   );
 }
 
+const toastTypeStyles: Record<string, string> = {
+  success:
+    "bg-(--notif-bg-green) text-(--notif-border-green) border-(--notif-border-green)",
+  info: "bg-[#29B6F6] border-[#145B7B] text-[#145B7B]",
+};
+
 function ToastList() {
   const { toasts } = ToastPrimitive.useToastManager();
 
@@ -181,7 +183,7 @@ function ToastList() {
     <Toast
       key={toastItem.id}
       toast={toastItem}
-      className="bg-(--notif-bg-green) text-(--notif-border-green) border-(--notif-border-green)"
+      className={cn(toastItem.type && toastTypeStyles[toastItem.type])}
     >
       <ToastContent>
         <ToastIcon type={toastItem.type} />
