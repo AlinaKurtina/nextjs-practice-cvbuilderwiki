@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
-import MyTabs from "../../employees/[employeeId]/components/Tabs";
+import MyTabs from "../../../../components/common/Tabs";
 
 const CV_TABS = [
   { title: "details" },

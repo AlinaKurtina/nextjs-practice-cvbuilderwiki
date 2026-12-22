@@ -1,6 +1,6 @@
 import { type PropsWithChildren, Suspense } from "react";
 import FlexWrapper from "@/components/common/FlexWrapper";
-import MyTabs from "./components/Tabs";
+import MyTabs from "../../../../components/common/Tabs";
 
 const PROFILE_TABS = [
   { title: "profile" },
@@ -12,7 +12,7 @@ const PROFILE_TABS = [
 function EmployeeProfileLayout({ children }: PropsWithChildren) {
   return (
     <FlexWrapper className="flex-col">
-      <MyTabs tabs={PROFILE_TABS}/>
+      <MyTabs tabs={PROFILE_TABS} />
       <Suspense>{children}</Suspense>
     </FlexWrapper>
   );

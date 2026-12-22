@@ -30,6 +30,10 @@ function MyTabs({ tabs }: Props) {
   const { isCurrentUser } = getCurrentUserId(params.employeeId);
 
   function handleTabClick(value: ProfileRoute) {
+    if (value === "cvs") {
+      router.push("/cvs");
+      return;
+    }
     router.push(value);
   }
 

@@ -1,19 +1,21 @@
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: this array won't be ever changed */
 "use client";
 
-import { FileUser, Languages, TrendingUp, Users } from "lucide-react";
+import { FileUser, Languages, Loader, TrendingUp, Users } from "lucide-react";
 import Link from "next/link";
 import type React from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Card from "@/components/common/Card";
 import FlexWrapper from "@/components/common/FlexWrapper";
 import Logo from "@/components/common/Logo";
 import { NavigationMenu } from "@/components/ui/navigation-menu";
 import { ROUTES } from "@/lib/routes";
+import type { idType } from "@/types";
 import NavItem from "./NavItem";
 import ToggleBar from "./ToggleBar";
 import UserInfo from "./UserInfo/UserInfo";
 import UserInfoOptionsDropdown from "./UserInfo/UserInfoOptionsDropdown";
+import { getCurrentUserId } from "@/lib/utils";
 
 interface NavLink {
   title: string;
@@ -21,7 +23,7 @@ interface NavLink {
   link?: string;
 }
 
-const NAV: NavLink[] = [
+const GENERATE_NAV = (employeeId: idType): NavLink[] => [
   {
     title: "Employees",
     component: <Users className="text-(--main-gray-dark)" />,
@@ -30,12 +32,12 @@ const NAV: NavLink[] = [
   {
     title: "Skills",
     component: <TrendingUp className="text-(--main-gray-dark)" />,
-    link: ROUTES.main.skills,
+    link: `/employees/${employeeId}/skills`,
   },
   {
     title: "Languages",
     component: <Languages className="text-(--main-gray-dark)" />,
-    link: ROUTES.main.languages,
+    link: `/employees/${employeeId}/languages`,
   },
   {
     title: "CVs",
@@ -46,6 +48,19 @@ const NAV: NavLink[] = [
 
 function NavBar() {
   const [isShown, setIsShown] = useState(true);
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return <Loader />;
+  }
+
+  const { currentUserId } = getCurrentUserId();
+  const NAV = GENERATE_NAV(currentUserId);
 
   return (
     <Card className="w-fit flex-col h-screen mr-auto px-0 pr-5">

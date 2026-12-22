@@ -16,6 +16,7 @@ export const ROUTES = {
     profile: "employees",
     skills: "skills",
     languages: "languages",
+    cvs: "cvs",
   },
 } as const;
 
