@@ -29,6 +29,7 @@ function calculateExperience(skill: string, projectData: ProjectData[]) {
         ).toFixed(0),
       );
       experience = diff;
+      break;
     }
   }
 
