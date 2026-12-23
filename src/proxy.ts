@@ -47,7 +47,7 @@ async function proxy(req: NextRequest) {
   return NextResponse.next();
 }
 
-const _config = {
+const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico|api).*)"],
 };
 
